@@ -1,0 +1,744 @@
+{
+  "title": "The Lighthouse",
+  "cover": "00.KLA",
+  "intro": "It's your first night as a lighthouse keeper. The last keeper is about to leave for the last time, he can take no more. You need to find out why, and bring peace to the land. At all costs you must keep the light burning. Good luck...",
+  "prompt": "Press SPACE to begin.",
+  "rooms": {
+    "0": {
+      "title": "Lighthouse Steps",
+      "image": "01.KLA",
+      "description": "Jagged rocks rise from the black water, slick with salt and seaweed. Carved into the stone, a narrow flight of steps climbs toward the lighthouse above. Each step is worn smooth by decades of wind, rain, and lonely footsteps.",
+      "exits": {
+        "S": 9,
+        "W": 10,
+        "E": 11,
+        "U": 4
+      },
+      "examine": {
+        "WATER": "Black water, slick with salt and seaweed.",
+        "LIGHTHOUSE": "The lighthouse towers above. From this distance you can see little more than its silhouette.",
+        "ROCKS": "Jagged rocks rise from the black water.",
+        "STEPS": "Worn steps climb toward the lighthouse.",
+        "SEAWEED": "Seaweed clings to the rocks, slick with salt.",
+        "STONE": "Stone carved by wind, rain and countless feet."
+      }
+    },
+    "4": {
+      "title": "Lighthouse Outside Door",
+      "image": "05.KLA",
+      "description": "Before you stands a weathered lighthouse door, its heavy wood scarred by years of salt spray and storms. Brass fittings gleams dully in the dim light, and the keyhole stares back like a dark eye. Behind you, the steps descend to the rocky shore below.",
+      "exits": {
+        "D": 0
+      },
+      "examine": {
+        "LIGHTHOUSE": "The lighthouse tower looms before you. The door is the focus from here.",
+        "STEPS": "The steps descend to the rocky shore below.",
+        "DOOR": "A weathered lighthouse door, scarred by storms.",
+        "HANDLE": "The brass handle gleams dully in the dim light.",
+        "KEYHOLE": "The keyhole stares back like a dark eye.",
+        "SHORE": "The rocky shore lies below, waves against the rocks."
+      }
+    },
+    "5": {
+      "title": "Lighthouse Ground Floor",
+      "image": "08.KLA",
+      "description": "You stand inside the lighthouse. A spiral staircase winds upward into the darkness above. A heavy wooden door stands closed behind you, and a small window lets in dim light from outside. The air is still and heavy with dust.",
+      "exits": {
+        "U": 6
+      },
+      "examine": {
+        "LIGHTHOUSE": "You stand inside the lighthouse. Stone walls enclose you.",
+        "DOOR": "A heavy wooden door stands closed.",
+        "STAIRCASE": "A spiral staircase winds upward into darkness.",
+        "WINDOW": "A small window lets in dim light from outside.",
+        "AIR": "The air is still and heavy with dust.",
+        "DUST": "Dust hangs in the still air."
+      }
+    },
+    "6": {
+      "title": "Lighthouse Bedroom",
+      "image": "09.KLA",
+      "description": "You are in the bedroom of the lighthouse. A simple bed sits against the wall, its linens faded and worn. A small window overlooks the sea below. The spiral staircase continues both up and down. The room feels abandoned yet lived in.",
+      "exits": {
+        "D": 5,
+        "U": 7
+      },
+      "examine": {
+        "LIGHTHOUSE": "The lighthouse bedroom surrounds you - small and abandoned.",
+        "STAIRCASE": "A spiral staircase winds upward into darkness.",
+        "WINDOW": "A small window overlooks the sea below.",
+        "BED": "A simple bed, its linens faded and worn."
+      }
+    },
+    "7": {
+      "title": "Lighthouse Living Room",
+      "image": "04.KLA",
+      "description": "You are in the living room of the lighthouse. A comfortable chair sits near a sturdy wooden table. An old stove stands against the wall, its iron surface cold to the touch. The spiral staircase continues both up and down.",
+      "exits": {
+        "D": 6,
+        "U": 8
+      },
+      "examine": {
+        "LIGHTHOUSE": "You are in the lighthouse living quarters. Cozy but neglected.",
+        "STAIRCASE": "A spiral staircase winds upward into darkness.",
+        "CHAIR": "A comfortable chair sits near the table.",
+        "TABLE": "A sturdy wooden table.",
+        "STOVE": "An old stove, its iron surface cold to the touch."
+      }
+    },
+    "8": {
+      "title": "Lighthouse Top",
+      "image": "03.KLA",
+      "description": "You emerge onto the top of the lighthouse. The wind whips around you, carrying the salty scent of the sea. A metal railing encircles the platform, weathered and rusted from years of exposure. The view stretches endlessly ocean to the horizon and rocky cliffs below. The spiral staircase descends back into the tower.",
+      "exits": {
+        "D": 7
+      },
+      "examine": {
+        "SEA": "The view stretches to the ocean at the horizon.",
+        "LIGHTHOUSE": "You stand at the top of the lighthouse.",
+        "STAIRCASE": "The spiral staircase descends back into the tower.",
+        "RAILING": "A metal railing, weathered and rusted from exposure.",
+        "VIEW": "Rocky cliffs and endless ocean spread below.",
+        "WIND": "The wind whips around you, carrying the scent of the sea.",
+        "TOWER": "You stand within the lighthouse tower.",
+        "PLATFORM": "A metal platform encircled by the railing.",
+        "SKY": "The sky stretches above, misty in the distance."
+      }
+    },
+    "9": {
+      "title": "The Pier",
+      "image": "06B.KLA",
+      "description": "You look out to sea from the weathered pier. The endless expanse of water stretches before you, its surface churned by wind and tide. Seagulls circle overhead, their cries carried away by the breeze. The lighthouse stands tall behind you.",
+      "exits": {
+        "N": 0
+      },
+      "examine": {
+        "PIER": "The wooden pier extends out over the sea.",
+        "BOAT": "The boat has long since disappeared.",
+        "SEA": "The endless sea stretches into the mist.",
+        "WATER": "The water's surface churns with wind.",
+        "SEAGULLS": "Seagulls circle overhead, crying.",
+        "LIGHTHOUSE": "The lighthouse stands tall behind you.",
+        "MIST": "The mist obscures the horizon.",
+        "PILINGS": "Wooden pilings support the pier beneath your feet."
+      },
+      "arrival": {
+        "title": "The Pier",
+        "image": "06A.KLA",
+        "description": "You stand on the pier looking out to sea and the previous Lighthouse keeper is returning to the mainland. The small boat grows smaller as it disappears into the mist. Waves crash against the wooden pilings beneath your feet, and the salt air fills your lungs with each breath."
+      }
+    },
+    "10": {
+      "title": "Empty Beach",
+      "image": "07.KLA",
+      "description": "You stand on an empty beach, the sand stretching wide and pale beneath your feet. The gentle waves whisper secrets as they wash ashore, leaving foam that fades like ghosts. In the distance, a dark cave beckons from the rocky cliffs, its mouth gapes like a wound in stone.",
+      "exits": {
+        "E": 0,
+        "W": 12
+      },
+      "examine": {
+        "WAVES": "Gentle waves whisper as they wash ashore.",
+        "SAND": "Pale sand stretches wide beneath your feet.",
+        "CAVE": "A dark cave beckons from the rocky cliffs.",
+        "CLIFFS": "Rocky cliffs surround the beach.",
+        "FOAM": "Pale foam that fades like ghosts as the waves retreat."
+      }
+    },
+    "11": {
+      "title": "Grassy Land",
+      "image": "10.KLA",
+      "description": "You are on grassy land beyond the beach. A narrow path winds through the verdant meadow before you. To the east, an old church stands in the distance. Behind you, the lighthouse stands tall against the sky, a beacon in the misty distance.",
+      "exits": {
+        "W": 0,
+        "E": 13
+      },
+      "examine": {
+        "LIGHTHOUSE": "The lighthouse stands tall against the sky.",
+        "PATH": "A narrow path winds through the verdant meadow.",
+        "CHURCH": "An old church stands in the distance.",
+        "MEADOW": "A verdant meadow stretches before you.",
+        "SKY": "The sky stretches above, misty in the distance."
+      }
+    },
+    "12": {
+      "title": "Caves Entrance",
+      "image": "12.KLA",
+      "description": "You stand before the cave entry, where the rocky cliffs rise like ancient guardians. The opening yawns dark and mysterious, swallowing the light that dares to venture near. Cool air whispers from within, carrying the scent of damp stone. A cave mouth gapes to the west.",
+      "exits": {
+        "E": 10,
+        "W": 24
+      },
+      "examine": {
+        "ROCKS": "Rocky cliffs rise like ancient guardians.",
+        "CAVE": "The opening yawns dark and mysterious.",
+        "CLIFFS": "Rocky cliffs rise like ancient guardians.",
+        "OPENING": "The cave opening yawns dark and mysterious.",
+        "AIR": "Cool air whispers from within the cave.",
+        "STONE": "Damp stone, secrets long forgotten."
+      }
+    },
+    "13": {
+      "title": "Old Church",
+      "image": "11.KLA",
+      "description": "You stand before the old church, small stone walls weathered by time and the elements. The windows are dark, no lights gleam from within. A simple wooden door stands open, its surface worn smooth by countless hands. The bell tower rises silently above. A doorway leads east.",
+      "exits": {
+        "W": 11,
+        "N": 26,
+        "S": 30,
+        "E": 25
+      },
+      "examine": {
+        "DOOR": "A simple wooden door, worn smooth by countless hands.",
+        "WALLS": "Stone walls weathered by time and elements.",
+        "BELL": "The bell tower rises silently above.",
+        "TOWER": "The tower rises above, its bell silent and still.",
+        "WINDOWS": "Dark windows - no light gleams from within."
+      }
+    },
+    "23": {
+      "title": "Secret Cave",
+      "image": "23.KLA",
+      "description": "A hidden entrance leads into a dark cave. The air is cool and damp. Strange markings cover the walls, carved by unknown hands. A strip of darker stone threads through the wall; something glints feebly within. You hear water dripping ahead. The air feels ancient.",
+      "exits": {},
+      "examine": {
+        "ROCKS": "One vein in the wall holds a faint glint deeper in.",
+        "CAVE": "A hidden cave, ancient and full of secrets.",
+        "WALLS": "Strange markings cover the cave walls.",
+        "MARKINGS": "Strange markings carved by unknown hands.",
+        "PASSAGE": "A passage leads deeper into darkness.",
+        "FLOOR": "Cold stone underfoot, worn smooth.",
+        "AIR": "The air is cool and damp.",
+        "DARKNESS": "Darkness swallows the light below."
+      }
+    },
+    "24": {
+      "title": "Inside Cave",
+      "image": "13.KLA",
+      "description": "It's dark. I hear water dripping. I see an exit to the east.",
+      "exits": {
+        "E": 12
+      },
+      "examine": {
+        "CAVE": "The opening yawns dark and mysterious.",
+        "WALLS": "Walls glow faintly with phosphorescent moss.",
+        "PASSAGE": "The passage continues deeper into the cave.",
+        "MOSS": "Phosphorescent moss glows faintly on the walls.",
+        "STALACTITES": "Stalactites hang from the ceiling like frozen tears.",
+        "CEILING": "Stalactites hang from the ceiling like frozen tears.",
+        "DARKNESS": "Darkness swallows the light below."
+      },
+      "lit": "You are deep inside the cave. The walls glow faintly with phosphorescent moss. Stalactites hang from the ceiling like frozen tears. The passage continues deeper into the darkness, and you can hear the echo of dripping water. The air is heavy with ancient mystery. East lies the cave entrance."
+    },
+    "25": {
+      "title": "Inside Church",
+      "image": "14.KLA",
+      "description": "You are inside the old church. Dust hangs in dim light from stained glass. Wooden pews line the narrow aisle. The altar stands at the far end. Steps lead up into the tower above. A doorway leads west, back outside. The air is cold and very still here.",
+      "exits": {
+        "U": 33,
+        "W": 13
+      },
+      "examine": {
+        "STEPS": "Steps lead up into the tower above.",
+        "PEWS": "Wooden pews line the narrow aisle.",
+        "ALTAR": "The altar is stone. A shallow circular recess suggests something fits here.",
+        "GLASS": "Stained glass casts dim light into the church.",
+        "TOWER": "The tower rises above, its bell silent and still.",
+        "AIR": "The air is cold and very still here.",
+        "AISLE": "A narrow aisle between the wooden pews.",
+        "DOORWAY": "A doorway leads outside the church."
+      }
+    },
+    "26": {
+      "title": "Woods",
+      "image": "15.KLA",
+      "description": "You stand in thick woodland. Ancient trees crowd close, their branches twisted and hung with grey moss. Light filters down in pale shafts; the air is still and cool. Somewhere a twig snaps. To the south, the way back to the church lies through the undergrowth.",
+      "exits": {
+        "S": 13,
+        "N": 27
+      },
+      "examine": {
+        "MOSS": "Grey moss hangs from twisted branches.",
+        "TREES": "Ancient trees crowd close, branches twisted with moss.",
+        "WOODS": "Thick woodland, ancient trees crowding close."
+      }
+    },
+    "27": {
+      "title": "Old Cottage",
+      "image": "16.KLA",
+      "description": "You stand before a small, neglected cottage. The walls are stone and weathered; the roof sags. A doorway leads north into the cottage. No sound or light comes from within. To the south the path returns through the woods.",
+      "exits": {
+        "S": 26,
+        "E": 28,
+        "N": 31
+      },
+      "examine": {
+        "DOOR": "The door is missing - only a dark opening remains.",
+        "PATH": "The path returns through the woods to the south.",
+        "OPENING": "A dark opening where the door used to be.",
+        "WALLS": "Stone walls, weathered; the roof sags.",
+        "COTTAGE": "A small, neglected cottage. Stone walls, sagging roof.",
+        "ROOF": "The roof sags from years of neglect.",
+        "WOODS": "Thick woodland, ancient trees crowding close."
+      }
+    },
+    "28": {
+      "title": "Cliff Edge",
+      "image": "18.KLA",
+      "description": "You stand at the edge of a high cliff. The sea churns on the rocks far below. A rope is tied to a stake and drops over the edge, down to the rocks below. The wind pulls at your clothes. There is an exit down by the rope. West, the path leads back toward the cottage.",
+      "exits": {
+        "W": 27,
+        "D": 29
+      },
+      "examine": {
+        "SEA": "The sea churns on the rocks far below.",
+        "CLIFFS": "A high cliff drops to the sea far below.",
+        "CLIFF": "You stand at the edge of a high cliff.",
+        "ROPE": "A rope is tied to a stake and drops over the edge.",
+        "STAKE": "A stake secures the rope to the cliff.",
+        "WIND": "The wind pulls at your clothes at the cliff edge."
+      }
+    },
+    "29": {
+      "title": "Rocks Below",
+      "image": "17.KLA",
+      "description": "You are at the bottom of the cliff on the rocks. Waves crash around you, soaking the stone. A small boat has been smashed into the rocks-timbers and rope tangled in the pools. There is an exit up by the rope. The cliff walls rise.",
+      "exits": {
+        "U": 28
+      },
+      "examine": {
+        "WAVES": "Waves crash around you at the cliff base.",
+        "BOAT": "A small boat smashed into the rocks - timbers and rope tangled.",
+        "SEA": "Waves crash around you, soaking the stone.",
+        "ROCKS": "Waves crash around the rocks at the cliff base.",
+        "ROPE": "The rope dangles down from the cliff above.",
+        "STONE": "Waves soak the stone at the cliff base.",
+        "POOLS": "Rock pools where timbers and rope lie tangled."
+      }
+    },
+    "30": {
+      "title": "The Well",
+      "image": "19.KLA",
+      "description": "You stand beside an old stone well. The curb is worn smooth; a wooden bucket hangs from a rusty hook. The opening drops into darkness. You hear nothing from below. North, the path leads back to the church.",
+      "exits": {
+        "N": 13
+      },
+      "examine": {
+        "HANDLE": "A square spindle where a winding handle should fit.",
+        "PATH": "The path leads north back to the church.",
+        "OPENING": "The opening drops into darkness below.",
+        "WELL": "An old stone well. The opening drops into darkness. The winding handle is missing.",
+        "BUCKET": "A wooden bucket hangs from a rusty hook.",
+        "CURB": "The curb is worn smooth by countless hands.",
+        "HOOK": "A rusty hook from which the bucket hangs.",
+        "DARKNESS": "Darkness swallows the light below."
+      }
+    },
+    "31": {
+      "title": "Living Room",
+      "image": "20.KLA",
+      "description": "You are in the cottage living area. A cold fireplace, a small stove, and a table with one chair. Everything is dusty and long unused. A doorway leads south, and an exit leads east to the bedroom.",
+      "exits": {
+        "S": 27,
+        "E": 32
+      },
+      "examine": {
+        "DOOR": "A door leads to the bedroom and one back outside.",
+        "TABLE": "A table with one chair. Everything is dusty.",
+        "STOVE": "A small stove, cold and unused.",
+        "FIREPLACE": "A cold fireplace, long unused.",
+        "DUST": "Everything is dusty and long unused."
+      }
+    },
+    "32": {
+      "title": "Bedroom",
+      "image": "21.KLA",
+      "description": "You are in the cottage bedroom. A narrow bed stands against the wall, the blanket grey with dust. A wooden wardrobe with a stuck door, and a cracked mirror above a small washstand. No one has slept here in years. To the west, a doorway leads back to the living room.",
+      "exits": {
+        "W": 31
+      },
+      "examine": {
+        "DOOR": "A door leads back to the living room.",
+        "BED": "A narrow bed, the blanket grey with dust.",
+        "WARDROBE": "A wooden wardrobe with a stuck door.",
+        "MIRROR": "A cracked mirror above a small washstand.",
+        "DUST": "Everything is dusty and long unused.",
+        "BLANKET": "A blanket grey with dust, long unused.",
+        "WASHSTAND": "A small washstand beneath the cracked mirror."
+      }
+    },
+    "33": {
+      "title": "Church Tower",
+      "image": "22.KLA",
+      "description": "You are at the top of the tower. Faint light filters through narrow windows. The bell hangs above you. A rope dangles within reach. You can see the island below - trees, the old cottage, the sea. The steps lead back down into the church below.",
+      "exits": {
+        "D": 25
+      },
+      "examine": {
+        "STEPS": "The steps lead back down into the church below.",
+        "WINDOW": "Narrow windows let faint light filter through.",
+        "VIEW": "The island spreads below - trees, cottage, sea.",
+        "BELL": "The rope is stiff, then gives. The bell rings; dust falls and parts shine.",
+        "ROPE": "A rope is tied to a stake and drops over the edge.",
+        "TOWER": "The tower rises above, its bell silent and still.",
+        "ISLAND": "The island spreads below - trees, cottage, sea.",
+        "WINDOWS": "Narrow windows let faint light filter through."
+      }
+    },
+    "34": {
+      "title": "The Light Is Gone",
+      "image": "24.KLA",
+      "description": "The beam collapses into darkness. A cold weight settles in the still air. Footsteps gather where no one stands. Without the light, the barrier fails. You are not alone in the failing dark. Whatever waited has found you at last. Type PLAY AGAIN to restart, or EXIT.",
+      "exits": {},
+      "examine": {}
+    }
+  },
+  "objects": {
+    "KEY": {
+      "start": 0,
+      "take": "You take the key.",
+      "absent": "The key is not here.",
+      "drop": "You drop the key.",
+      "missing": "You don't have the key.",
+      "examine": "A heavy iron key, cold with sea air."
+    },
+    "LAMP": {
+      "start": 6,
+      "take": "You take the lamp.",
+      "absent": "The lamp is not here.",
+      "drop": "You drop the lamp.",
+      "missing": "You don't have the lamp.",
+      "examine": "An old lamp. Its glass is cloudy but it still gives steady light."
+    },
+    "HANDLE": {
+      "start": 31,
+      "take": "You take the handle.",
+      "absent": "The handle is not here.",
+      "drop": "You drop the handle.",
+      "missing": "You don't have the handle.",
+      "examine": "A wooden winding handle, rough and salt-stained. It fits something square.",
+      "use": {
+        "room": 30,
+        "wrong": "There's nothing here to use the handle on.",
+        "need": "You need the handle first.",
+        "success": "You fit the handle and wind. The bucket rises. Something glints inside.",
+        "repeat": "You wind the bucket up again. Nothing new comes up.",
+        "reveal": "MEDALLION"
+      }
+    },
+    "MEDALLION": {
+      "start": 254,
+      "take": "You take the medallion.",
+      "absent": "The medallion is not here.",
+      "drop": "You drop the medallion.",
+      "missing": "You don't have the medallion.",
+      "examine": "A salt-stained medallion, warm despite the cold. Its edge is worn smooth.",
+      "use": {
+        "room": 25,
+        "wrong": "You can't use that here.",
+        "need": "You need the medallion first.",
+        "success": "You press the medallion to the altar. Stone shifts. A heavy hammer rests inside.",
+        "repeat": "The altar is already open.",
+        "reveal": "HAMMER"
+      }
+    },
+    "HAMMER": {
+      "start": 254,
+      "take": "You take the hammer.",
+      "absent": "The hammer is not here.",
+      "drop": "You drop the hammer.",
+      "missing": "You don't have the hammer.",
+      "examine": "A short iron hammer, heavy for its size.",
+      "use": {
+        "room": 23,
+        "wrong": "You can't use the hammer here.",
+        "need": "You need the hammer first.",
+        "success": "You strike the wall with the hammer. Rock splits; a dark crystal gleams.",
+        "repeat": "The rock is already broken open.",
+        "reveal": "CRYSTAL"
+      }
+    },
+    "CRYSTAL": {
+      "start": 254,
+      "take": "You take the crystal. It feels cold.",
+      "absent": "The crystal is not here.",
+      "drop": "You drop the crystal.",
+      "missing": "You don't have the crystal.",
+      "examine": "A dark crystal that drinks in light. It feels wrong to hold.",
+      "use": {
+        "room": 8,
+        "wrong": "This isn't the place.",
+        "need": "You need the crystal first.",
+        "success": "The crystal narrows the beam. It hits the church tower.",
+        "repeat": "",
+        "reveal": null
+      }
+    },
+    "LOG": {
+      "start": 6,
+      "take": "You take the keeper's log.",
+      "absent": "There's no log here.",
+      "drop": "You drop the log.",
+      "missing": "You don't have the log.",
+      "examine": "A torn page from the keeper's log. The ink is smeared by damp."
+    },
+    "OIL": {
+      "start": 254,
+      "take": "You take the oil.",
+      "absent": "There is no oil here.",
+      "drop": "You drop the oil.",
+      "missing": "You don't have the oil.",
+      "examine": "A small oil can, dented but usable.",
+      "use": {
+        "room": 8,
+        "wrong": "You should only use oil at the lantern room.",
+        "need": "You need oil first.",
+        "success": "You pour in the oil. The lighthouse beam steadies.",
+        "repeat": "",
+        "reveal": null
+      }
+    }
+  },
+  "go": {
+    "GO DOORWAY": {
+      "routes": {},
+      "failure": "There is no door here."
+    },
+    "GO CAVE": {
+      "routes": {},
+      "failure": "There is no cave here."
+    },
+    "GO BEACH": {
+      "routes": {
+        "24": 12
+      },
+      "failure": "There is no beach here."
+    },
+    "GO COTTAGE": {
+      "routes": {
+        "27": 31
+      },
+      "failure": "You're not at the cottage."
+    },
+    "GO BEDROOM": {
+      "routes": {
+        "31": 32
+      },
+      "failure": "There is no bedroom here."
+    },
+    "GO CHURCH": {
+      "routes": {
+        "11": 13
+      },
+      "failure": "You're not at the church."
+    },
+    "GO LIGHTHOUSE": {
+      "routes": {
+        "0": 4,
+        "11": 0
+      },
+      "failure": "You're not at the lighthouse."
+    },
+    "GO TOWER": {
+      "routes": {
+        "13": 33,
+        "25": 33
+      },
+      "failure": "You're not at the church."
+    },
+    "GO WELL": {
+      "routes": {
+        "13": 30
+      },
+      "failure": "There is no well here."
+    },
+    "GO ROPE": {
+      "routes": {
+        "28": 29
+      },
+      "failure": "There's no rope here."
+    }
+  },
+  "messages": {
+    "unknown": "I don't understand.",
+    "unseen": "I don't see that.",
+    "impossible": "You can't do that.",
+    "blocked": "You can't go that way.",
+    "carrying": "You are carrying:",
+    "empty": "Nothing.",
+    "no_door": "There is no door here.",
+    "no_key": "you don't have a key.",
+    "unlock": "You unlock the door.",
+    "locked": "The door is still locked.",
+    "open": "You open the door.",
+    "closed": "The door is not opened.",
+    "no_passage": "There is no passage here.",
+    "dark": "It's too dark to find any passage without a lamp.",
+    "no_log": "You have nothing to read.",
+    "read": "KEEPER'S LOG: I do not feel alone here. I see shapes beyond the glass. It is not safe. They wait below for the light to fail.",
+    "no_light": "You can't judge the lighthouse light from here.",
+    "sputter": "The light sputters. You must tend it soon.",
+    "steady": "The light burns steady. For now, it holds.",
+    "oil_found": "Wedged in the wreckage, you spot a small oil can.",
+    "bell": "The rope is stiff, then gives. The bell rings; dust falls and parts shine.",
+    "fading": "The lighthouse light is getting dimmer.",
+    "turn20": "Somewhere on the island, a bell tolls once - though no one pulls the rope.",
+    "turn40": "A cold wind circles you. For a moment, you hear voices under the waves.",
+    "turn60": "The darkness thickens. The lighthouse light feels thin as paper.",
+    "well_raised": "The well mouth drips. The bucket was hauled up recently.",
+    "bucket_full": "The bucket is damp. A medallion rests inside.",
+    "altar_open": "A hidden compartment in the altar stands open.",
+    "rocks_broken": "Smashed stone; a hole gapes where you struck.",
+    "markings_broken": "The carvings seem to aim at the shattered patch of wall.",
+    "floor_broken": "Rock chips crunch underfoot by the wall."
+  },
+  "end": {
+    "image": "25.KLA",
+    "crystal": "You raise the crystal to the beam. It strikes the bell across the isle. The curse ends; the doorway seals. Game over. You return to mainland.",
+    "bell": "Beam light strikes the bell. Its light spreads across the island. The curse ends, the doorway seals. You return to mainland."
+  },
+  "commands": [
+    "IMAGE",
+    "LOOK",
+    "INVENTORY",
+    "TAKE KEY",
+    "DROP KEY",
+    "TAKE LAMP",
+    "DROP LAMP",
+    "EXAMINE KEY",
+    "EXAMINE LAMP",
+    "EXAMINE MEDALLION",
+    "EXAMINE HAMMER",
+    "EXAMINE CRYSTAL",
+    "EXAMINE LOG",
+    "EXAMINE OIL",
+    "TAKE HANDLE",
+    "DROP HANDLE",
+    "USE HANDLE",
+    "TAKE MEDALLION",
+    "DROP MEDALLION",
+    "USE MEDALLION",
+    "TAKE HAMMER",
+    "DROP HAMMER",
+    "USE HAMMER",
+    "TAKE CRYSTAL",
+    "DROP CRYSTAL",
+    "USE CRYSTAL",
+    "TAKE LOG",
+    "DROP LOG",
+    "READ LOG",
+    "TAKE OIL",
+    "DROP OIL",
+    "USE OIL",
+    "EXAMINE LIGHT",
+    "PLAY AGAIN",
+    "EXIT",
+    "UNLOCK DOOR",
+    "OPEN DOOR",
+    "GO DOOR",
+    "GO DOORWAY",
+    "GO CAVE",
+    "GO PASSAGE",
+    "GO BEACH",
+    "GO COTTAGE",
+    "GO BEDROOM",
+    "GO CHURCH",
+    "GO LIGHTHOUSE",
+    "GO TOWER",
+    "GO WELL",
+    "GO ROPE",
+    "PULL ROPE",
+    "N",
+    "E",
+    "S",
+    "W",
+    "U",
+    "D",
+    "EXAMINE WAVES",
+    "EXAMINE PIER",
+    "EXAMINE BOAT",
+    "EXAMINE SEA",
+    "EXAMINE WATER",
+    "EXAMINE SEAGULLS",
+    "EXAMINE LIGHTHOUSE",
+    "TAKE WAVES",
+    "TAKE PIER",
+    "TAKE BOAT",
+    "TAKE SEA",
+    "TAKE WATER",
+    "TAKE SEAGULLS",
+    "TAKE LIGHTHOUSE",
+    "DROP WAVES",
+    "DROP PIER",
+    "DROP BOAT",
+    "DROP SEA",
+    "DROP WATER",
+    "DROP SEAGULLS",
+    "DROP LIGHTHOUSE",
+    "EXAMINE ROCKS",
+    "EXAMINE STEPS",
+    "EXAMINE DOOR",
+    "EXAMINE HANDLE",
+    "EXAMINE KEYHOLE",
+    "EXAMINE STAIRCASE",
+    "EXAMINE WINDOW",
+    "EXAMINE BED",
+    "EXAMINE CHAIR",
+    "EXAMINE TABLE",
+    "EXAMINE STOVE",
+    "EXAMINE RAILING",
+    "EXAMINE VIEW",
+    "EXAMINE SAND",
+    "EXAMINE CAVE",
+    "EXAMINE PATH",
+    "EXAMINE CHURCH",
+    "EXAMINE CLIFFS",
+    "EXAMINE OPENING",
+    "EXAMINE WALLS",
+    "EXAMINE BELL",
+    "RING BELL",
+    "EXAMINE MARKINGS",
+    "EXAMINE PASSAGE",
+    "EXAMINE FLOOR",
+    "EXAMINE MOSS",
+    "EXAMINE STALACTITES",
+    "EXAMINE PEWS",
+    "EXAMINE ALTAR",
+    "EXAMINE GLASS",
+    "EXAMINE TREES",
+    "EXAMINE COTTAGE",
+    "EXAMINE ROOF",
+    "EXAMINE CLIFF",
+    "EXAMINE ROPE",
+    "EXAMINE STAKE",
+    "EXAMINE WELL",
+    "EXAMINE BUCKET",
+    "EXAMINE CURB",
+    "EXAMINE FIREPLACE",
+    "EXAMINE WARDROBE",
+    "EXAMINE MIRROR",
+    "EXAMINE SHORE",
+    "EXAMINE FOAM",
+    "EXAMINE MEADOW",
+    "EXAMINE SEAWEED",
+    "EXAMINE WIND",
+    "EXAMINE TOWER",
+    "EXAMINE PLATFORM",
+    "EXAMINE AIR",
+    "EXAMINE DUST",
+    "EXAMINE CEILING",
+    "EXAMINE SKY",
+    "EXAMINE STONE",
+    "EXAMINE WOODS",
+    "EXAMINE POOLS",
+    "EXAMINE HOOK",
+    "EXAMINE DARKNESS",
+    "EXAMINE BLANKET",
+    "EXAMINE WASHSTAND",
+    "EXAMINE AISLE",
+    "EXAMINE DOORWAY",
+    "EXAMINE ISLAND",
+    "EXAMINE MIST",
+    "EXAMINE PILINGS",
+    "EXAMINE WINDOWS"
+  ]
+}

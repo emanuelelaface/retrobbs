@@ -1,0 +1,5907 @@
+[
+  {
+    "id": 0,
+    "offset": 0,
+    "text": "You are on a gravel path leading north to two snow capped mountains.to the west is a dying forest.eastward is a vast,grassy plain and the path also continues southward"
+  },
+  {
+    "id": 1,
+    "offset": 90,
+    "text": "You are on the gravel path.to the east is a vast,grassy wilderness and the dying forest is westward.the path also continues south"
+  },
+  {
+    "id": 2,
+    "offset": 159,
+    "text": "You are on the gravel path.to the east is a vast,grassy plain and the dying forest is westward.the path also continues south to a dotted red line on the ground,beyond which is a dense,swirling fog.just in front of the line is a notice board"
+  },
+  {
+    "id": 3,
+    "offset": 287,
+    "text": "You find yourself in an eye-dazzling,brilliant white void of nothingness.a small waterfall trickles past in the corner (corner of nothing?)"
+  },
+  {
+    "id": 4,
+    "offset": 368,
+    "text": "You are in a rank,decaying forest,the floor of which is littered with dead leaves.the atmosphere is very humid causing the trees to be wet and slippery.looking east,you can see a pathway running along the edge of the forest"
+  },
+  {
+    "id": 5,
+    "offset": 488,
+    "text": "You are in the dying forest;a damp,gloomy place worn by the ravages of time.the atmosphere is very humid causing the trees to be covered in moss and fungus.looking east,you can see a path running along the edge of the forest.to the south,there is a dotted red line on the ground with dense,swirling fog beyond.just in front of the line is a notice board"
+  },
+  {
+    "id": 6,
+    "offset": 679,
+    "text": "You have stumbled upon a clearing in the forest,the middle of which is covered in a vibrant,green turf.however,the trees around the edge of the clearing have no leaves and all seem dead or dying"
+  },
+  {
+    "id": 7,
+    "offset": 784,
+    "text": "This is a part of the forest where the humidity has caused the undergrowth to be covered in a thin layer of mildew.the overpowering odour fills your nostrils,prompting nausea.looking southward,you can see a dotted red line on the ground,beyond which is a dense,swirling fog.just in front of the line is a notice board.there is also a large tree here that looks climbable"
+  },
+  {
+    "id": 8,
+    "offset": 983,
+    "text": "This is a particularly dark and dreary part of the forest where the undergrowth is very thick and the trees more densely populated,especially westward,in which direction any further movement would be impossible"
+  },
+  {
+    "id": 9,
+    "offset": 1098,
+    "text": "You find yourself in a cold,dark part of the forest where the sinister shadows fill you with misgivings.westward,the undergrowth becomes thick and impenetrable.to the south,there is a dotted red line on the ground with dense,swirling fog beyond.just in front of the line is a notice board"
+  },
+  {
+    "id": 10,
+    "offset": 1255,
+    "text": "You find yourself in the murky gloom of the dying forest.northward,just out of the forest you can see an area of moorland and to the east there is a gravel path running along the edge of the forest"
+  },
+  {
+    "id": 11,
+    "offset": 1360,
+    "text": "You are on the gravel path leading north to the mountains.northwestward,off the path,is an area of moorland just north of the forest.to the east is an extensive,grassy wilderness"
+  },
+  {
+    "id": 12,
+    "offset": 1456,
+    "text": "You are on the gravel path.directly north are foothills leading up to the southernmost mountain.westward is the mountainous region and the expanse of grassy plain is to the east"
+  },
+  {
+    "id": 13,
+    "offset": 1550,
+    "text": "This is a vast expanse of grassy plain.to the west is the gravel path,and the plain extends as far as you can see to the east.northward,the terrain becomes rocky and dangerous"
+  },
+  {
+    "id": 14,
+    "offset": 1645,
+    "text": "You find yourself in a vast wilderness of grassy plain extending to the limit of your vision in every direction"
+  },
+  {
+    "id": 15,
+    "offset": 1706,
+    "text": "This is an extensive area of grassy plain.looking westward you can recognise the gravel path.to the south,there is a dotted red line on the ground with a dense,swirling fog beyond.just in front of the line stands a notice board"
+  },
+  {
+    "id": 16,
+    "offset": 1828,
+    "text": "You find yourself at the edge of a cliff.to the east,far below,a fast flowing river runs south along a ravine.westward leads into a vast,grassy wilderness.looking south,you can see a red dotted line on the floor beyond which is a dense,swirling fog.just in front of the line is a notice board"
+  },
+  {
+    "id": 17,
+    "offset": 1987,
+    "text": "You are near the edge of a cliff.to the east,a stone bridge spans a deep ravine at the bottom of which runs a fast flowing river.westward leads onto an extensive,grassy plain"
+  },
+  {
+    "id": 18,
+    "offset": 2081,
+    "text": "You are at the edge of a cliff.to the east,far below,a fast flowing river runs south along a ravine.westward is the vast wilderness and northwards the terrain becomes rocky and dangerous"
+  },
+  {
+    "id": 19,
+    "offset": 2182,
+    "text": "You are halfway across the stone bridge.the river below you runs south,and eastward you can see a high wall with an open gateway leading to the gardens of the golden palace"
+  },
+  {
+    "id": 20,
+    "offset": 2275,
+    "text": "You are in the palace gardens where rose bushes and herbaceous borders are neatly arranged around a central fountain.surrounding the gardens is a high wall through which there are two exits:east to the gatehouse and west to the stone bridge.standing in the southwest corner of the gardens is a small toolshed"
+  },
+  {
+    "id": 21,
+    "offset": 2437,
+    "text": "You are at the gatehouse which consists of an archway leading through to the courtyard of the main palace"
+  },
+  {
+    "id": 22,
+    "offset": 2494,
+    "text": "This is a bare room with narrow,twisting passages leading off in every direction"
+  },
+  {
+    "id": 23,
+    "offset": 2538,
+    "text": "You are in a mountainous region to the north of the dying forest,where there are many mounds and small hills.northward,the terrain becomes rocky and dangerous.to the west are more rolling hills but northwestward stands the most eminent hill in the area"
+  },
+  {
+    "id": 24,
+    "offset": 2671,
+    "text": "This is a bleak area of rolling hills to the north of the forest,where there are many mounds and knolls.northward is the largest hill in the region and behind that looms the nearest of the snow-capped mountains.there are many more hills to the east and west"
+  },
+  {
+    "id": 25,
+    "offset": 2806,
+    "text": "You are on a large hill covered in clumps of wild heather atop which is a small hut.to the north,the terrain becomes dangerously rocky.however,in every other direction there are more hills"
+  },
+  {
+    "id": 26,
+    "offset": 2908,
+    "text": "This is a tract of uncultivated moorland where there are many knolls and small hills.to the north the terrain becomes rocky and dangerous.eastward leads to the most eminent hill in the area and the dying forest is to the south and west"
+  },
+  {
+    "id": 27,
+    "offset": 3031,
+    "text": "You find yourself in the foothills below the nearest of the snow-capped mountains which looms up ominously in front of you.around you,the floor is strewn with massive boulders.the only exits are south,along the gravel path,and a track leading northwest up the side of the mountain"
+  },
+  {
+    "id": 28,
+    "offset": 3184,
+    "text": "You are now inside a dingy old mud hut.a shaven-headed guru wearing an orange robe sits cross-legged in the centre of the floor with a cupboard behind him"
+  },
+  {
+    "id": 29,
+    "offset": 3269,
+    "text": "Inside the toolshed you are confronted by a profusion of old pieces of gardening equipment.against the north wall stands a wooden workbench and a door leads northeast back into the gardens"
+  },
+  {
+    "id": 30,
+    "offset": 3370,
+    "text": "is black with a green design of a plant that has seven jagged edged leaves"
+  },
+  {
+    "id": 31,
+    "offset": 3411,
+    "text": "extends east and west as far as you can see"
+  },
+  {
+    "id": 32,
+    "offset": 3434,
+    "text": "stands about one metre off the ground.there is some writing on it"
+  },
+  {
+    "id": 33,
+    "offset": 3469,
+    "text": "says:^warning^-------^this is the southern edge of the adventure.^no artefacts may be taken past this line"
+  },
+  {
+    "id": 34,
+    "offset": 3535,
+    "text": "has no hand rails and is formed from the same stone as the cliff (there doesn't seem to be any join)"
+  },
+  {
+    "id": 35,
+    "offset": 3590,
+    "text": "is made of clay and has a hole in the bottom to allow excess water to drain away"
+  },
+  {
+    "id": 36,
+    "offset": 3633,
+    "text": "is typical of an everyday toolshed from your own world"
+  },
+  {
+    "id": 37,
+    "offset": 3664,
+    "text": "would be very difficult to walk on without breaking a leg"
+  },
+  {
+    "id": 38,
+    "offset": 3697,
+    "text": "is built of bricks that are a sandy,golden colour"
+  },
+  {
+    "id": 39,
+    "offset": 3725,
+    "text": "look very menacing.they proudly wear the emblem of King Erik"
+  },
+  {
+    "id": 40,
+    "offset": 3762,
+    "text": "are of a golden rat rampant"
+  },
+  {
+    "id": 41,
+    "offset": 3777,
+    "text": "are wooden poles with sharp,glinting spearheads"
+  },
+  {
+    "id": 42,
+    "offset": 3803,
+    "text": "is circular in shape,with a domed roof.it is made of mud"
+  },
+  {
+    "id": 43,
+    "offset": 3835,
+    "text": "is dried and forms the walls of this humble abode"
+  },
+  {
+    "id": 44,
+    "offset": 3862,
+    "text": "closely resembles the design on your t-shirt"
+  },
+  {
+    "id": 45,
+    "offset": 3887,
+    "text": "are made of blue denim and have a pocket in the front"
+  },
+  {
+    "id": 46,
+    "offset": 3916,
+    "text": "is a full suit of Kerovnian chain mail"
+  },
+  {
+    "id": 47,
+    "offset": 3938,
+    "text": "is made of a coarse wool-like material"
+  },
+  {
+    "id": 48,
+    "offset": 3960,
+    "text": "has two holes in the brim which allow the horse's ears to poke through"
+  },
+  {
+    "id": 49,
+    "offset": 3998,
+    "text": "is a blend of tobaccos from southern Kerovnia,probably made in the famous Obakanga valley"
+  },
+  {
+    "id": 50,
+    "offset": 4051,
+    "text": "looks real mean"
+  },
+  {
+    "id": 51,
+    "offset": 4060,
+    "text": "is a short rotund man with a cheery smile"
+  },
+  {
+    "id": 52,
+    "offset": 4082,
+    "text": "is used for carrying Honest John's wares about"
+  },
+  {
+    "id": 53,
+    "offset": 4110,
+    "text": "looks tired and worn out after a life of interminable drudgery"
+  },
+  {
+    "id": 54,
+    "offset": 4144,
+    "text": "is about twenty feet high and topped with barbed wire"
+  },
+  {
+    "id": 55,
+    "offset": 4174,
+    "text": "is intended to stop vandals entering King Erik's delightful gardens"
+  },
+  {
+    "id": 56,
+    "offset": 4213,
+    "text": "consists of four ornate stone rats that are supposed to spout water into a shallow basin.however,it is out of order at the moment (typical Kerovnian maintenance)"
+  },
+  {
+    "id": 57,
+    "offset": 4300,
+    "text": "is a tall,handsome man dressed in gleaming armour.he occasionally says things like 'go north', 'get sword' and 'unlight lamp'"
+  },
+  {
+    "id": 58,
+    "offset": 4372,
+    "text": "is a beautiful white charger that hovers three feet off the ground with no visible means of support"
+  },
+  {
+    "id": 59,
+    "offset": 4426,
+    "text": "is small pieces of black stone"
+  },
+  {
+    "id": 60,
+    "offset": 4444,
+    "text": "is used to loosen soil in the garden"
+  },
+  {
+    "id": 61,
+    "offset": 4463,
+    "text": "is a drawstring leather bag,similar to those used to keep precious stones"
+  },
+  {
+    "id": 62,
+    "offset": 4502,
+    "text": "is used for planting flowers in the garden"
+  },
+  {
+    "id": 63,
+    "offset": 4525,
+    "text": "is used to sweep up garden debris"
+  },
+  {
+    "id": 64,
+    "offset": 4543,
+    "text": "is a sheer rockface descending away from you at an alarming rate"
+  },
+  {
+    "id": 65,
+    "offset": 4578,
+    "text": "is used for transporting large objects about the garden"
+  },
+  {
+    "id": 66,
+    "offset": 4609,
+    "text": "is like the red except blue"
+  },
+  {
+    "id": 67,
+    "offset": 4625,
+    "text": "is like the blue except green"
+  },
+  {
+    "id": 68,
+    "offset": 4642,
+    "text": "is like the green except red"
+  },
+  {
+    "id": 69,
+    "offset": 4658,
+    "text": "is a wrinkled old man whose orange robe covers most of his body apart from his legs and shaven head"
+  },
+  {
+    "id": 70,
+    "offset": 4712,
+    "text": "is a sheet of orange linen"
+  },
+  {
+    "id": 71,
+    "offset": 4726,
+    "text": "is made of bone china and has a willow-pattern motif on the outside surface"
+  },
+  {
+    "id": 72,
+    "offset": 4767,
+    "text": "are large masses of rock which have rolled down here from the mountain in front of you"
+  },
+  {
+    "id": 73,
+    "offset": 4814,
+    "text": "are a colourful collection of summer flowers"
+  },
+  {
+    "id": 74,
+    "offset": 4839,
+    "text": "are of a rare species that only grow in adventures"
+  },
+  {
+    "id": 75,
+    "offset": 4866,
+    "text": "is made of wood,stands about a metre off the ground and is the length of one of the shed walls"
+  },
+  {
+    "id": 76,
+    "offset": 4916,
+    "text": "is a silver band roughly the same shape and size as your lower arm"
+  },
+  {
+    "id": 77,
+    "offset": 4952,
+    "text": "is a flow of crystal clear water which throws sparkling rainbows onto the surrounding area"
+  },
+  {
+    "id": 78,
+    "offset": 5002,
+    "text": "is a swirling,translucent vapour"
+  },
+  {
+    "id": 79,
+    "offset": 5021,
+    "text": "is about three metres wide and made of gravel"
+  },
+  {
+    "id": 80,
+    "offset": 5046,
+    "text": "is Uncle Bill's short grain"
+  },
+  {
+    "id": 81,
+    "offset": 5064,
+    "text": "is too evil to look at"
+  },
+  {
+    "id": 82,
+    "offset": 5076,
+    "text": "You are on a narrow track which winds its way up the side of the mountain.as you round one of the corners the track comes to an abrupt halt,blocked by a rockfall.however,it continues above the pile of rocks that block your way"
+  },
+  {
+    "id": 83,
+    "offset": 5201,
+    "text": "At this point on the track is an awesome cave-like opening leading east into the heart of the mountain.the track also continues northeastward further up the mountain"
+  },
+  {
+    "id": 84,
+    "offset": 5289,
+    "text": "You are at the end of the track.a stairway cut into the rock leads up from here to a snow-covered plateau in the centre of which is a cylindrical tower made of ice"
+  },
+  {
+    "id": 85,
+    "offset": 5377,
+    "text": "This is the snow-covered plateau,brilliant and pure.the stairway leads down from here to the mountain track and the rest of the plateau is to your south and west.the ice tower is southwestward but you can't see an entrance here"
+  },
+  {
+    "id": 86,
+    "offset": 5498,
+    "text": "This is the plateau,covered in crisp snow.the ice tower is to the northwest and there is more snow both northward and westward"
+  },
+  {
+    "id": 87,
+    "offset": 5565,
+    "text": "You are on the snow-covered plateau which extends to the north and east.northeastward is an entrance to the ice tower"
+  },
+  {
+    "id": 88,
+    "offset": 5627,
+    "text": "You are on the plateau,covered in a thick blanket of snow which extends eastward and southward.to the southeast is the ice tower but there are no entrances here"
+  },
+  {
+    "id": 89,
+    "offset": 5712,
+    "text": "This is the ground floor of the ice tower.from here there is an opening in the west wall and a slope (made of ice) spirals in a helical path up the inside wall of the tower to a landing.southwest leads back to the plateau"
+  },
+  {
+    "id": 90,
+    "offset": 5830,
+    "text": "You are on the landing at the top of the ice tower.to the north is a heavy wooden door.from the edge of the landing,the helical slope leads down to the ground floor"
+  },
+  {
+    "id": 91,
+    "offset": 5917,
+    "text": "This is the princess's room of incarceration.it is brightly lit as the sunlight filters through the translucent ice walls and through a window in the west wall opposite a large bed"
+  },
+  {
+    "id": 92,
+    "offset": 6014,
+    "text": "You are halfway down (or up) the outside wall of the tower.you can see some vague shadows through the tower's ice walls and the view of the mountains from here is breathtaking.however,your movement is somewhat restricted - either up to the room of incarceration,or down to the snow-covered plateau"
+  },
+  {
+    "id": 93,
+    "offset": 6177,
+    "text": "This is the store-room of the tower.there is a crude table hacked out of ice against the west wall and an exit east to the ground floor of the tower"
+  },
+  {
+    "id": 94,
+    "offset": 6256,
+    "text": "You find yourself in the mouth of a high-ceilinged cave.the sunlight from outside just reaches far enough in to reveal a low passage in the east wall.the only other exit is west onto the mountain track"
+  },
+  {
+    "id": 95,
+    "offset": 6365,
+    "text": "This is a large,dim cavern where you can hear the high pitched squeaking of many bats.there is a shallow pool near the centre of the cavern and an ominous opening in the east wall leading into another cavern.the only other exit is west to the cavemouth"
+  },
+  {
+    "id": 96,
+    "offset": 6500,
+    "text": "You find yourself in a fascinating cavern where there are many weird and wonderful stalagmites and stalactites,whose constant dripping becomes irritating after a while.the floor of the cavern by the north wall has a deep fracture in it which leads down into a thick blanket of darkness,the only other exit being an opening in the west wall"
+  },
+  {
+    "id": 97,
+    "offset": 6682,
+    "text": "This is a small,bare cave far below the level of the cave-entrance,the only points of interest being the four exits north,south,east and leading up"
+  },
+  {
+    "id": 98,
+    "offset": 6763,
+    "text": "You find yourself in a long,winding east-west corridor hewn out of the mountain rock by some ancient delvers.on the south wall is a REM statement"
+  },
+  {
+    "id": 99,
+    "offset": 6845,
+    "text": "This is an extremely tight shaft,its primary function is probably to supply air to the fires of hell,rather than allowing mortals pot-holing practice"
+  },
+  {
+    "id": 100,
+    "offset": 6929,
+    "text": "You are on the north bank of the solidified lava river.there is a cubic stone pedestal here painted pale blue.also,in the northeast wall,is an exit with a notice above it"
+  },
+  {
+    "id": 101,
+    "offset": 7020,
+    "text": "This is a narrow corridor that gets brighter and brighter to the south,ending when it meets two freely swinging perspex doors.beyond the doors,you can see it continues,bathed in a hazy light"
+  },
+  {
+    "id": 102,
+    "offset": 7124,
+    "text": "You are in a long,straight corridor running north-south which is lit by fluorescent lamps.on either side of the corridor are clear glass windows set into white walls,reminding you of home.at the south end of the corridor is a cream coloured door"
+  },
+  {
+    "id": 103,
+    "offset": 7256,
+    "text": "This is a large cavern,the northern half of which is taken up by a lava river which runs east to west.a vertical shaft leads upwards and there is a passage to the west.even though the cavern is quite high,it is still very hot in here and you vaguely recognise the smell of sulphur in the atmosphere"
+  },
+  {
+    "id": 104,
+    "offset": 7416,
+    "text": "You are in a strange room totally alien to the rest of the adventure.the walls and floor are covered in listing paper and a large fan blows cigarette ash onto the many computers and peripherals that inhabit this weird abode"
+  },
+  {
+    "id": 105,
+    "offset": 7533,
+    "text": "This a damp,murky passage which runs north to south,its only notable feature is a political poster"
+  },
+  {
+    "id": 106,
+    "offset": 7588,
+    "text": "This seems to be some sort of laboratory.there are many interconnected limbecks,flasks and tubes with a strangely coloured liquid flowing through them and bubbling clouds of vapour appearing at irregular intervals.exits lead south,northwest and northeast"
+  },
+  {
+    "id": 107,
+    "offset": 7729,
+    "text": "This is the alchemist's store room full of dusty old rubbish.in the south wall is an opening leading into a tubular corridor and a doorway in the southwest corner of the room leads to the laboratory"
+  },
+  {
+    "id": 108,
+    "offset": 7835,
+    "text": "You find yourself in a small cavern which is lit by a source of sunlight coming from the west through a wide gap in the wall.the only other exit here is southeast to the alchemist's lab"
+  },
+  {
+    "id": 109,
+    "offset": 7936,
+    "text": "You are in the bubbling fire-pit of hell.small geysers dotted at irregular intervals randomly spout their vitriol into the crackling atmosphere.sharp,shining scythes,making deadly sweeping motions at head height,hang in front of you,suspended by some indiscernible force.amongst this chaos stands an immense throne sitting upon which is a horrible being covered in thick black fur with terrible fiery eyes"
+  },
+  {
+    "id": 110,
+    "offset": 8159,
+    "text": "This cavern is the home of a mob of powerful demons.there is a heavy stench of rotting carrion coming from headless corpses hung on nooses (?!?) against the north wall.the demons are busy feeding at the moment,making too much noise to notice your entrance.a fridge is embedded in the south wall near one exit,the only other exit being down a steep passage in the east wall"
+  },
+  {
+    "id": 111,
+    "offset": 8361,
+    "text": "This chamber is painted white and shaped like a regular pentagon.there are many small pieces of crystal set into the walls which make the most efficient use of all available light,creating shimmering images in the room and down the connecting passages,which lead north,south and west"
+  },
+  {
+    "id": 112,
+    "offset": 8514,
+    "text": "This is a circular room,the southern half of which is taken up by the lava river flow.in the north wall is a wide,open corridor,faintly lit by the deep red glow from the lava"
+  },
+  {
+    "id": 113,
+    "offset": 8610,
+    "text": "This is a small room with a piano in its centre.jerry Lee Lewis is sitting at the piano singing his hit song 'Great Balls of Fire' - he looks very hot and uncomfortable"
+  },
+  {
+    "id": 114,
+    "offset": 8706,
+    "text": "You are in the vertical shaft where the heat is becoming almost unbearable.the bottom of the shaft leads off north into an annexe and has another exit east.the ladder is almost too hot to touch"
+  },
+  {
+    "id": 115,
+    "offset": 8809,
+    "text": "You are now on a ledge roughly one third of the way up the side of the mountain.a rickety old rope bridge leads out northward across a deep ravine to another mountain - it doesn't look too safe!hundreds of feet down,at the bottom of the ravine is a fast flowing river.the only other exit is east,into the mountain"
+  },
+  {
+    "id": 116,
+    "offset": 8976,
+    "text": "The bridge here is swaying from side to side,creaking and groaning alarmingly.however,it manages to take your weight (just)"
+  },
+  {
+    "id": 117,
+    "offset": 9047,
+    "text": "You are now about ten yards away from the north side of the rope bridge - the air is fresh and clear and not a sound can be heard apart from the creaking of the rope bridge"
+  },
+  {
+    "id": 118,
+    "offset": 9138,
+    "text": "You find yourself on a ledge halfway up the northernmost mountain.southward,a hazardous looking rope bridge traverses a deep ravine,and two passages,one to the northwest and one to the northeast,lead into the depths of the mountain"
+  },
+  {
+    "id": 119,
+    "offset": 9262,
+    "text": "This is an immense,roomy chamber which echoes every noise you make.a fierce and hungry-looking dragon sits against the east wall on a glittering pile of treasure obviously collected over many centuries of senseless slaughter.the outermost limits of the chamber are bathed in hazy shadows.passages north and in the southeast corner of the chamber provide access"
+  },
+  {
+    "id": 120,
+    "offset": 9457,
+    "text": "This is the magician's workshop.a large table stands in the centre of the room and bookcases,laden with dust,line the walls along with a storage rack.in the south wall is a corridor with an oil lantern fixed above,which sways in a steady breeze coming from a niche in the north wall.this motion makes flickering images flit around the room and lights the murk and gloom of the corridor"
+  },
+  {
+    "id": 121,
+    "offset": 9666,
+    "text": "You recognise this platform as the one used by Kronos,although it's doubtful whether you can use it with as much agility"
+  },
+  {
+    "id": 122,
+    "offset": 9734,
+    "text": "This is a particularly dusty tunnel,running north-south,which is supported along its length by wooden posts that are under great stress from the load they bear"
+  },
+  {
+    "id": 123,
+    "offset": 9821,
+    "text": "You find yourself in a room with freshly papered walls.there is a small cupboard against the west wall and some graffiti on the north wall.an exit south leads to a dusty tunnel"
+  },
+  {
+    "id": 124,
+    "offset": 9917,
+    "text": "You find yourself on a ledge about ten feet below the papered room.far below,the pit descends into a disconcerting red glow and southward is a tight,narrow passageway sloping gently down"
+  },
+  {
+    "id": 125,
+    "offset": 10019,
+    "text": "This is a tight,meandering passage leading west to a ledge and east to some tall,double doors"
+  },
+  {
+    "id": 126,
+    "offset": 10069,
+    "text": "This is a dark cylindrical shaft with an iron ladder leading down into a wispy,yellow cloud and up to some double doors.the stench of sulphur here and the growing heat make you feel quite queasy"
+  },
+  {
+    "id": 127,
+    "offset": 10176,
+    "text": "This is a small protrusion some way down (or up) the shaft,and you are thankful for a short rest- it's so hot."
+  },
+  {
+    "id": 128,
+    "offset": 10238,
+    "text": "This chamber has been cut into the rock by the river,which is now kept out by a low,fragile looking wall"
+  },
+  {
+    "id": 129,
+    "offset": 10298,
+    "text": "has no barriers to stop you taking a tumble down the mountain-side"
+  },
+  {
+    "id": 130,
+    "offset": 10335,
+    "text": "is a mound of precariously balanced rocks across the track"
+  },
+  {
+    "id": 131,
+    "offset": 10368,
+    "text": "seems to have been formed by the elements over many centuries"
+  },
+  {
+    "id": 132,
+    "offset": 10401,
+    "text": "has about one hundred steps in it"
+  },
+  {
+    "id": 133,
+    "offset": 10419,
+    "text": "forms a vague square about five hundred metres across"
+  },
+  {
+    "id": 134,
+    "offset": 10449,
+    "text": "has smooth walls and an air of malevolence about it"
+  },
+  {
+    "id": 135,
+    "offset": 10477,
+    "text": "appears freshly fallen,although it could never thaw at this height"
+  },
+  {
+    "id": 136,
+    "offset": 10514,
+    "text": "is a thin sheet of ice that spirals up the inside wall of the tower like a spiral staircase without the steps.it is very slippery and doesn't look too strong"
+  },
+  {
+    "id": 137,
+    "offset": 10597,
+    "text": "is stout and reinforced with metal straps.it's probably impossible to open without the correct key"
+  },
+  {
+    "id": 138,
+    "offset": 10652,
+    "text": "prevent any would-be vandals from damaging the door"
+  },
+  {
+    "id": 139,
+    "offset": 10682,
+    "text": "is where the princess slept during her period of incarceration"
+  },
+  {
+    "id": 140,
+    "offset": 10715,
+    "text": "are strong shoes with sharp,metal spikes fixed to the soles"
+  },
+  {
+    "id": 141,
+    "offset": 10748,
+    "text": "is a few centimetres thick and thirty five metres long"
+  },
+  {
+    "id": 142,
+    "offset": 10778,
+    "text": "are too quick for you to get a good look at"
+  },
+  {
+    "id": 143,
+    "offset": 10802,
+    "text": "gives off the unmistakable odour of ammonia"
+  },
+  {
+    "id": 144,
+    "offset": 10827,
+    "text": "hang from the ceiling"
+  },
+  {
+    "id": 145,
+    "offset": 10840,
+    "text": "'grow' up from the floor"
+  },
+  {
+    "id": 146,
+    "offset": 10855,
+    "text": "says:^this is where the player falls down the trap-door"
+  },
+  {
+    "id": 147,
+    "offset": 10888,
+    "text": "is about eight metres wide and flows quite quickly considering the viscosity of the lava.it is bubbling and spitting viciously as if it does not approve of your presence"
+  },
+  {
+    "id": 148,
+    "offset": 10982,
+    "text": "is molten rock from the centre of the Earth"
+  },
+  {
+    "id": 149,
+    "offset": 11006,
+    "text": "has an image of a key on the top surface"
+  },
+  {
+    "id": 150,
+    "offset": 11028,
+    "text": "reads:^warning^---------^this maze is totally irrelevant to the adventure.^hear Dante!oh,beware yon open hell"
+  },
+  {
+    "id": 151,
+    "offset": 11100,
+    "text": "are transparent and fixed onto well-oiled hinges"
+  },
+  {
+    "id": 152,
+    "offset": 11127,
+    "text": "are forty watt strip lights that you would see in any home in your own world"
+  },
+  {
+    "id": 153,
+    "offset": 11168,
+    "text": "allow you to see through onto some strange scenes of hobbits and dragons,norsemen and gods,wizards and people kicking swords"
+  },
+  {
+    "id": 154,
+    "offset": 11237,
+    "text": "is two metres high and one metre wide"
+  },
+  {
+    "id": 155,
+    "offset": 11257,
+    "text": "has a picture of a brick wall on it with some scruffy white writing that says:^ ^out to lunch.^(back in half an hour)"
+  },
+  {
+    "id": 156,
+    "offset": 11327,
+    "text": "is of a chunk of code called 'Debugbits' - It looks like it might let you wander around the game without dying..."
+  },
+  {
+    "id": 157,
+    "offset": 11394,
+    "text": "forces fresh air into the room"
+  },
+  {
+    "id": 158,
+    "offset": 11410,
+    "text": "comes from lazy people who have flicked their cigarettes on the floor rather than in the ashtrays provided"
+  },
+  {
+    "id": 159,
+    "offset": 11468,
+    "text": "are far too complicated for a mere adventure player to understand"
+  },
+  {
+    "id": 160,
+    "offset": 11503,
+    "text": "are connected to the computers with rainbow coloured wires (don't you know anything!)"
+  },
+  {
+    "id": 161,
+    "offset": 11552,
+    "text": "is made of coarse,fibrous hair and has the word 'WELCOME' printed on it in large,friendly letters"
+  },
+  {
+    "id": 162,
+    "offset": 11612,
+    "text": "are used for distilling"
+  },
+  {
+    "id": 163,
+    "offset": 11625,
+    "text": "hold the bulk of the strangely coloured liquid"
+  },
+  {
+    "id": 164,
+    "offset": 11652,
+    "text": "seems quite viscous and smells of fresh apple juice"
+  },
+  {
+    "id": 165,
+    "offset": 11682,
+    "text": "connect the flasks and limbecks together and transport the liquid over a flame every so often"
+  },
+  {
+    "id": 166,
+    "offset": 11733,
+    "text": "rapidly condenses on the surrounding objects"
+  },
+  {
+    "id": 167,
+    "offset": 11758,
+    "text": "have been shoddily constructed from odd scraps of wood.some writing at the bottom says,^'Grunchkev Works Ltd. ^proprietor-Boris Grunchkev O.k.b'"
+  },
+  {
+    "id": 168,
+    "offset": 11850,
+    "text": "have indecipherable chemical symbols on them"
+  },
+  {
+    "id": 169,
+    "offset": 11876,
+    "text": "is a large wooden box with metal edges"
+  },
+  {
+    "id": 170,
+    "offset": 11898,
+    "text": "is a hardy Kerovnian variety"
+  },
+  {
+    "id": 171,
+    "offset": 11915,
+    "text": "contains a sizzling black potion that smells like burnt toast"
+  },
+  {
+    "id": 172,
+    "offset": 11951,
+    "text": "are small cracks in the floor through which the vitriol spouts to a height of about three metres"
+  },
+  {
+    "id": 173,
+    "offset": 12003,
+    "text": "is an evil,black,acidic liquid that smells strongly of sulphur"
+  },
+  {
+    "id": 174,
+    "offset": 12040,
+    "text": "remind you of the thirteenth card of the tarot"
+  },
+  {
+    "id": 175,
+    "offset": 12065,
+    "text": "is Auld Nick in the flesh"
+  },
+  {
+    "id": 176,
+    "offset": 12081,
+    "text": "is ingeniously constructed from human skulls"
+  },
+  {
+    "id": 177,
+    "offset": 12107,
+    "text": "stare intensely at you,conveying the feeling of terror and yet you also feel assured"
+  },
+  {
+    "id": 178,
+    "offset": 12152,
+    "text": "are extremely ugly creatures with many deformities,yet they could probably kill without batting an eyelid"
+  },
+  {
+    "id": 179,
+    "offset": 12212,
+    "text": "are in an advanced state of decomposition"
+  },
+  {
+    "id": 180,
+    "offset": 12234,
+    "text": "have been made by an extremely skillful hangman so that headless corpses can be hung before being devoured (taste much better that way,apparently)"
+  },
+  {
+    "id": 181,
+    "offset": 12317,
+    "text": "is under great strain in this heat"
+  },
+  {
+    "id": 182,
+    "offset": 12335,
+    "text": "are delicacies that are at their best when kept cold"
+  },
+  {
+    "id": 183,
+    "offset": 12363,
+    "text": "is made of a very hard wood that has been varnished to stop it decaying"
+  },
+  {
+    "id": 184,
+    "offset": 12401,
+    "text": "are minute dodecahedrons"
+  },
+  {
+    "id": 185,
+    "offset": 12415,
+    "text": "hasn't been tuned since Mr.lewis wrote his little ditty"
+  },
+  {
+    "id": 186,
+    "offset": 12446,
+    "text": "is a rock'n'roll singer who has escaped here from the late fifties"
+  },
+  {
+    "id": 187,
+    "offset": 12482,
+    "text": "is a vertical chute about five metres in diameter.there is a ladder attached to its south face"
+  },
+  {
+    "id": 188,
+    "offset": 12532,
+    "text": "has been slightly corroded by the sulphurous fumes but is still very strong"
+  },
+  {
+    "id": 189,
+    "offset": 12574,
+    "text": "occupies the middle section of the shaft"
+  },
+  {
+    "id": 190,
+    "offset": 12596,
+    "text": "is a small stone protrusion to which the rope bridge is connected"
+  },
+  {
+    "id": 191,
+    "offset": 12631,
+    "text": "is the same one that they use in all the Tarzan films"
+  },
+  {
+    "id": 192,
+    "offset": 12660,
+    "text": "seem quite sturdy but an odd few are dry and brittle"
+  },
+  {
+    "id": 193,
+    "offset": 12689,
+    "text": "has crusty red scales with hints of gold on them.trails of grey smoke wisp up from his nostrils and you notice that he squints whenever he looks at anything"
+  },
+  {
+    "id": 194,
+    "offset": 12774,
+    "text": "is a gigantic horde of miscellany - some items are valuable and some are totally worthless (the dragon was probably a magpie in one of his previous lives)"
+  },
+  {
+    "id": 195,
+    "offset": 12859,
+    "text": "have some small (about half man-size) humanoid shapes hiding in them"
+  },
+  {
+    "id": 196,
+    "offset": 12900,
+    "text": "is very simple in design"
+  },
+  {
+    "id": 197,
+    "offset": 12914,
+    "text": "is typical of those used by adventurers on their expeditions"
+  },
+  {
+    "id": 198,
+    "offset": 12947,
+    "text": "is hexagonal in shape and made of mahogany"
+  },
+  {
+    "id": 199,
+    "offset": 12971,
+    "text": "is matt black and typical of those used by stage magicians"
+  },
+  {
+    "id": 200,
+    "offset": 13004,
+    "text": "is white,furry and very,very cute"
+  },
+  {
+    "id": 201,
+    "offset": 13024,
+    "text": "have four levels of shelves and are laden with dust"
+  },
+  {
+    "id": 202,
+    "offset": 13052,
+    "text": "are works of ancient lore which would crumble to dust if you tried to open them without a spell"
+  },
+  {
+    "id": 203,
+    "offset": 13104,
+    "text": "has no floor.instead,there is a deep shaft from which a warm,steady breeze emanates.you can faintly recognise the smell of sulphur coming from the shaft"
+  },
+  {
+    "id": 204,
+    "offset": 13188,
+    "text": "is a circle of stone about one metre across"
+  },
+  {
+    "id": 205,
+    "offset": 13211,
+    "text": "is intricately carved in the shape of a demonaic skull"
+  },
+  {
+    "id": 206,
+    "offset": 13241,
+    "text": "are riddled with woodworm"
+  },
+  {
+    "id": 207,
+    "offset": 13256,
+    "text": "has two handles that you must pull to open it"
+  },
+  {
+    "id": 208,
+    "offset": 13281,
+    "text": "is similar to the ones that are used to hang up sides of beef and lamb"
+  },
+  {
+    "id": 209,
+    "offset": 13318,
+    "text": "is dried up and useless"
+  },
+  {
+    "id": 210,
+    "offset": 13331,
+    "text": "has an embossed flowery pattern on it"
+  },
+  {
+    "id": 211,
+    "offset": 13351,
+    "text": "have a massive brass knocker on them"
+  },
+  {
+    "id": 212,
+    "offset": 13372,
+    "text": "is a drunken old scotsman who possesses an almost empty hip flask.he smells strongly of cheap whisky"
+  },
+  {
+    "id": 213,
+    "offset": 13428,
+    "text": "are just discernible as human,and whoever it is seems extremely distressed"
+  },
+  {
+    "id": 214,
+    "offset": 13469,
+    "text": "looks paricularly fragile.the river flows within inches of the top of it"
+  },
+  {
+    "id": 215,
+    "offset": 13510,
+    "text": "flows swiftly past"
+  },
+  {
+    "id": 216,
+    "offset": 13522,
+    "text": "flows quickly past"
+  },
+  {
+    "id": 217,
+    "offset": 13535,
+    "text": "is made of snow but seems to possess human facial expressions that seem tortured and sad"
+  },
+  {
+    "id": 218,
+    "offset": 13582,
+    "text": "is a small bag inserted into your jeans in order to carry handkerchiefs,loose change and the like"
+  },
+  {
+    "id": 219,
+    "offset": 13635,
+    "text": "is about twenty years old and very beautiful,although somewhat plump"
+  },
+  {
+    "id": 220,
+    "offset": 13674,
+    "text": "reads:^ ^do not lean on this wall"
+  },
+  {
+    "id": 221,
+    "offset": 13695,
+    "text": "is covered in tiny air bubbles which you are tempted to burst"
+  },
+  {
+    "id": 222,
+    "offset": 13729,
+    "text": "has 'IOU One Ferg' written on it,signed by Honest John"
+  },
+  {
+    "id": 223,
+    "offset": 13765,
+    "text": "is clear and pure,showing no signs of contamination whatsoever"
+  },
+  {
+    "id": 224,
+    "offset": 13799,
+    "text": "could quite easily be hobbits or dwarfs"
+  },
+  {
+    "id": 225,
+    "offset": 13822,
+    "text": "has a nozzle on the top which sucks instead of spraying when pressed"
+  },
+  {
+    "id": 226,
+    "offset": 13861,
+    "text": "is a grey haired old man with dark,piercing eyes,wearing the traditional magician's garb of pointy hat and long,flowing cloak.he also carries a thin,ivory wand"
+  },
+  {
+    "id": 227,
+    "offset": 13950,
+    "text": "has silver stars and moons stitched onto it"
+  },
+  {
+    "id": 228,
+    "offset": 13973,
+    "text": "is made from a black material of exceptional quality adorned with mystic symbols"
+  },
+  {
+    "id": 229,
+    "offset": 14020,
+    "text": "is the ideal place to keep wands when you're a forgetful magician"
+  },
+  {
+    "id": 230,
+    "offset": 14056,
+    "text": "is about thirteen inches long with gold tips"
+  },
+  {
+    "id": 231,
+    "offset": 14080,
+    "text": "is in the shape of a cube,twelve inches on each side.it is made of mahogany"
+  },
+  {
+    "id": 232,
+    "offset": 14121,
+    "text": "is a small depression in the floor under the pedestal"
+  },
+  {
+    "id": 233,
+    "offset": 14149,
+    "text": "are the most intelligent thing in the adventure (including you)"
+  },
+  {
+    "id": 234,
+    "offset": 14185,
+    "text": "has four legs,one in each corner"
+  },
+  {
+    "id": 235,
+    "offset": 14203,
+    "text": "all look exactly the same- Old,haggard and shabbily dressed"
+  },
+  {
+    "id": 236,
+    "offset": 14239,
+    "text": "are precariously balanced on top of one another"
+  },
+  {
+    "id": 237,
+    "offset": 14265,
+    "text": "is gnarled and rotten"
+  },
+  {
+    "id": 238,
+    "offset": 14277,
+    "text": "are all different shapes,sizes and colours"
+  },
+  {
+    "id": 239,
+    "offset": 14301,
+    "text": "is a sealed piece of parchment with gothic style handwriting inside"
+  },
+  {
+    "id": 240,
+    "offset": 14338,
+    "text": "is a deep gorge at the bottom of which runs a fast flowing river"
+  },
+  {
+    "id": 241,
+    "offset": 14373,
+    "text": "is 51 per cent alcohol"
+  },
+  {
+    "id": 242,
+    "offset": 14388,
+    "text": "is functional rather than decorative"
+  },
+  {
+    "id": 243,
+    "offset": 14408,
+    "text": "is a fat,hearty man with a flowing black beard and a deep bass voice"
+  },
+  {
+    "id": 244,
+    "offset": 14447,
+    "text": "is a solid,triangular piece of glass"
+  },
+  {
+    "id": 245,
+    "offset": 14468,
+    "text": "is a short rod without jagged bumps on the end"
+  },
+  {
+    "id": 246,
+    "offset": 14494,
+    "text": "is from the Romni spring in western Kerovnia"
+  },
+  {
+    "id": 247,
+    "offset": 14520,
+    "text": "are written in green ink"
+  },
+  {
+    "id": 248,
+    "offset": 14533,
+    "text": "is an exquisitely beautiful white dress,probably handmade by a top designer in the fashionable city of Reknaught"
+  },
+  {
+    "id": 249,
+    "offset": 14598,
+    "text": "is a blob of red wax with a capital 'K' for Kronos stamped on it"
+  },
+  {
+    "id": 250,
+    "offset": 14636,
+    "text": "are really a packet of Uncle Bill's short grain rice"
+  },
+  {
+    "id": 251,
+    "offset": 14667,
+    "text": "will make the lift go up if pressed"
+  },
+  {
+    "id": 252,
+    "offset": 14687,
+    "text": "is scrap metal that has had silver paint sprayed on it in the recent past"
+  },
+  {
+    "id": 253,
+    "offset": 14726,
+    "text": "has a capacity of exactly one litre"
+  },
+  {
+    "id": 254,
+    "offset": 14746,
+    "text": "is just coming into bud"
+  },
+  {
+    "id": 255,
+    "offset": 14761,
+    "text": "has a likeness of King Randolph Ferg the Fearless embossed upon it"
+  },
+  {
+    "id": 256,
+    "offset": 14800,
+    "text": "is dark and thick like bilge water"
+  },
+  {
+    "id": 257,
+    "offset": 14820,
+    "text": "carries some cheap,Roobikyoub whisky"
+  },
+  {
+    "id": 258,
+    "offset": 14844,
+    "text": "has a picture of a grey haired (and bearded) dwarf with a political slogan underneath that reads:^vote for Gringo Baconburger^help him in his campaign to rid dungeons of phosphorescent moss,magic teleporting words,unrealistic use of verbs and mazes of any form or description.^remember,a vote for Baconburger is a vote for sensible,no-nonsense dungeons"
+  },
+  {
+    "id": 259,
+    "offset": 15044,
+    "text": "has got just the right number of fingers with which to count"
+  },
+  {
+    "id": 260,
+    "offset": 15078,
+    "text": "have the required quota of toes"
+  },
+  {
+    "id": 261,
+    "offset": 15096,
+    "text": "are quite long for the time of year"
+  },
+  {
+    "id": 262,
+    "offset": 15116,
+    "text": "is so tight that the knuckles are becoming white"
+  },
+  {
+    "id": 263,
+    "offset": 15143,
+    "text": "is size seven"
+  },
+  {
+    "id": 264,
+    "offset": 15151,
+    "text": "has an eight digit combination lock on it"
+  },
+  {
+    "id": 265,
+    "offset": 15174,
+    "text": "is opaque and of a foreign design"
+  },
+  {
+    "id": 266,
+    "offset": 15193,
+    "text": "is so soft and warm that it makes you feel sleepy just looking at it"
+  },
+  {
+    "id": 267,
+    "offset": 15231,
+    "text": "is brown and has a capacity of half a litre"
+  },
+  {
+    "id": 268,
+    "offset": 15255,
+    "text": "makes your nose twitch as if about to sneeze"
+  },
+  {
+    "id": 269,
+    "offset": 15280,
+    "text": "is ancient,gnarled and knobbly providing you with many footholds which you can utilise for climbing purposes"
+  },
+  {
+    "id": 270,
+    "offset": 15342,
+    "text": "You find yourself a long way up the ancient tree.there are an abundance of twigs and branches that all seem to be brushing against your face.the branches extend even further above your head but you cannot climb any higher as there are no more footholds.set into the west side of the tree trunk is a small wooden door"
+  },
+  {
+    "id": 271,
+    "offset": 15510,
+    "text": "is heavily camouflaged to make it look like part of the tree"
+  },
+  {
+    "id": 272,
+    "offset": 15543,
+    "text": "is old,rotten and smells strongly of creosote"
+  },
+  {
+    "id": 273,
+    "offset": 15568,
+    "text": "You are in a small,cramped room inside the tree trunk.the floor is covered with varnished wooden planks and light filters through the various knots and holes further up the trunk"
+  },
+  {
+    "id": 274,
+    "offset": 15664,
+    "text": "You are on an old,wooden staircase whose steps have been worn down over the years so that they are now smooth and shiny.the only ways to go from here are up and down"
+  },
+  {
+    "id": 275,
+    "offset": 15751,
+    "text": "You find yourself in a low ceilinged room that has been hewn out of the earth by some ingenious gnomes.passages lead off in every direction,but they have obviously been built for people much smaller than yourself.the only passages tall enough for you to enter are the ones in the east and west walls and up the spiral staircase"
+  },
+  {
+    "id": 276,
+    "offset": 15925,
+    "text": "You are at a junction in the passage.there are three exits,northwest,southwest and east.some writing on the wall tells you that the northwest exit leads to a mine and the southwest exit leads to a residential area"
+  },
+  {
+    "id": 277,
+    "offset": 16037,
+    "text": "You find yourself in a northeast-southwest passage.northeast takes you to the crossroads and southwestward the passage ends when it meets the front door of a small underground abode (to the west)"
+  },
+  {
+    "id": 278,
+    "offset": 16142,
+    "text": "This is the lounge of the small house whose owner is absent at the moment.there is a settee against the north wall and some hooks on which to put coats are beside the door.there are exits east and west"
+  },
+  {
+    "id": 279,
+    "offset": 16246,
+    "text": "You are in the kitchen of the small house which is extremely clean and very hygenic.an exit in the east wall leads into the lounge and a large stove stands against the south wall with a worktop next to it"
+  },
+  {
+    "id": 280,
+    "offset": 16355,
+    "text": "This passage leads southeast to the crossroads and north to a lift door,next to which is a button.on the lift door is a message that says \"Are you wearing your hard hat?\""
+  },
+  {
+    "id": 281,
+    "offset": 16448,
+    "text": "You are in the lift which is a small cubicle about five feet by five feet by ten feet high.there is a small metal plaque bolted to the wall above two buttons.the door is in the south wall of the lift"
+  },
+  {
+    "id": 282,
+    "offset": 16557,
+    "text": "You are confronted by a rockface at which the gnomes have obviously been mining for precious metals (lead in fact).the only exit from here is north into the lift"
+  },
+  {
+    "id": 283,
+    "offset": 16647,
+    "text": "You find yourself in a small room that has a very clinical air about it.the walls are white and there are three exits - north,east and west"
+  },
+  {
+    "id": 284,
+    "offset": 16722,
+    "text": "This is a dimly lit office which may have been used as Gringo Baconburger's election campaign headquarters.a wooden desk stands in one corner and on the floor is an old rug.the only exit from here is south"
+  },
+  {
+    "id": 285,
+    "offset": 16835,
+    "text": "You find yourself in a shabbily constructed room currently being used as a voting booth.there is an exit west which leads to the white room.fixed to the wall are two ballot boxes,one considerably larger than the other"
+  },
+  {
+    "id": 286,
+    "offset": 16954,
+    "text": "("
+  },
+  {
+    "id": 287,
+    "offset": 16956,
+    "text": "are large and very solid"
+  },
+  {
+    "id": 288,
+    "offset": 16970,
+    "text": "seems to have been gouged out of the inside of the tree trunk"
+  },
+  {
+    "id": 289,
+    "offset": 17002,
+    "text": "dazzles you"
+  },
+  {
+    "id": 290,
+    "offset": 17011,
+    "text": "is old and gnarled,worn by the feet of many gnomes"
+  },
+  {
+    "id": 291,
+    "offset": 17039,
+    "text": "is boldly printed in fluorescent ink"
+  },
+  {
+    "id": 292,
+    "offset": 17060,
+    "text": "is painted a bright red that hurts your eyes"
+  },
+  {
+    "id": 293,
+    "offset": 17084,
+    "text": "can seat about two human-sized people or three gnomes"
+  },
+  {
+    "id": 294,
+    "offset": 17114,
+    "text": "are covered with soft imitation velvet"
+  },
+  {
+    "id": 295,
+    "offset": 17135,
+    "text": "is bright yellow and made of a rigid plastic"
+  },
+  {
+    "id": 296,
+    "offset": 17160,
+    "text": "are about four feet off the ground"
+  },
+  {
+    "id": 297,
+    "offset": 17179,
+    "text": "is an archaic contraption probably here for its antique value rather than its ability to cook well"
+  },
+  {
+    "id": 298,
+    "offset": 17233,
+    "text": "is plain brown and made of clay"
+  },
+  {
+    "id": 299,
+    "offset": 17251,
+    "text": "is a conical orange vegetable (don't you know anything)"
+  },
+  {
+    "id": 300,
+    "offset": 17284,
+    "text": "is an official notice placed here by the GLC (Gnome Lead Corporation)"
+  },
+  {
+    "id": 301,
+    "offset": 17329,
+    "text": "is a criss-cross metal lattice which must be closed before the lift will operate"
+  },
+  {
+    "id": 302,
+    "offset": 17373,
+    "text": "is what the owner prepares his or her meals on"
+  },
+  {
+    "id": 303,
+    "offset": 17397,
+    "text": "has a message on it which reads^max.load^eight persons"
+  },
+  {
+    "id": 304,
+    "offset": 17429,
+    "text": "must be pressed to make the lift go down"
+  },
+  {
+    "id": 305,
+    "offset": 17451,
+    "text": "are each about a quarter the size of your fist"
+  },
+  {
+    "id": 306,
+    "offset": 17477,
+    "text": "is probably used by Gringo Baconburger's personal assistant to keep records of party members,electoral rolls etc"
+  },
+  {
+    "id": 307,
+    "offset": 17541,
+    "text": "is set into the floor"
+  },
+  {
+    "id": 308,
+    "offset": 17552,
+    "text": "is the original,written by Gringo.it appears that you can either vote for or against him"
+  },
+  {
+    "id": 309,
+    "offset": 17601,
+    "text": "has 'Vote for Gringo!' pasted across it"
+  },
+  {
+    "id": 310,
+    "offset": 17626,
+    "text": "is made of wood"
+  },
+  {
+    "id": 311,
+    "offset": 17635,
+    "text": "is plain and threadbare"
+  },
+  {
+    "id": 312,
+    "offset": 17648,
+    "text": "sways to and fro in the breeze,but it is too high to reach"
+  },
+  {
+    "id": 313,
+    "offset": 17680,
+    "text": "are mostly bare and dying.their contorted shapes make you feel uneasy,as if sinister forces were at work"
+  },
+  {
+    "id": 314,
+    "offset": 17736,
+    "text": "is just big enough for you to stand on"
+  },
+  {
+    "id": 315,
+    "offset": 17758,
+    "text": "looks a wild and crazy guy"
+  },
+  {
+    "id": 316,
+    "offset": 17775,
+    "text": "is intangible"
+  },
+  {
+    "id": 317,
+    "offset": 17783,
+    "text": "has fallen from its former glory and is no longer a worthy home for rats,let alone royalty"
+  },
+  {
+    "id": 318,
+    "offset": 17832,
+    "text": "palace"
+  },
+  {
+    "id": 319,
+    "offset": 17837,
+    "text": "is shaven in the traditional manner"
+  },
+  {
+    "id": 320,
+    "offset": 17856,
+    "text": "is where the citizens of Kerovnia must put their ballot papers to vote against Gringo"
+  },
+  {
+    "id": 321,
+    "offset": 17904,
+    "text": "is a little plastic thing"
+  },
+  {
+    "id": 322,
+    "offset": 17918,
+    "text": "fit snugly into the cupboard."
+  },
+  {
+    "id": 323,
+    "offset": 17936,
+    "text": "is standard issue Kerovnian dungeon wall,to be found thoughout Kerovnia keeping adventurers within the substance of the universe"
+  },
+  {
+    "id": 324,
+    "offset": 18007,
+    "text": "consists of a large sheet of paper,written upon which is some graffiti"
+  },
+  {
+    "id": 325,
+    "offset": 18046,
+    "text": "reveals a view eastward that takes in the fast flowing river which divides the two mountains before turning south,cutting off King Erik's palace from the hinterland.on the far side of the river,the land is bathed in a heat haze caused by the intense sunlight"
+  },
+  {
+    "id": 326,
+    "offset": 18187,
+    "text": "looks in on a circular room dominated by a four poster bed.to the south of the room is a heavy wooden door"
+  },
+  {
+    "id": 327,
+    "offset": 18244,
+    "text": "has the word 'down' inscribed on it"
+  },
+  {
+    "id": 328,
+    "offset": 18264,
+    "text": "isn't exactly visible"
+  },
+  {
+    "id": 329,
+    "offset": 18278,
+    "text": "is only here because certain people didn't see the joke"
+  },
+  {
+    "id": 330,
+    "offset": 18308,
+    "text": "can't do that to "
+  },
+  {
+    "id": 331,
+    "offset": 18318,
+    "text": "succeed in "
+  },
+  {
+    "id": 332,
+    "offset": 18325,
+    "text": "unable to do that "
+  },
+  {
+    "id": 333,
+    "offset": 18335,
+    "text": "too soft to "
+  },
+  {
+    "id": 334,
+    "offset": 18342,
+    "text": "cannot get a grip on "
+  },
+  {
+    "id": 335,
+    "offset": 18354,
+    "text": "break@"
+  },
+  {
+    "id": 336,
+    "offset": 18360,
+    "text": "snap@"
+  },
+  {
+    "id": 337,
+    "offset": 18365,
+    "text": "("
+  },
+  {
+    "id": 338,
+    "offset": 18367,
+    "text": "nothing happens."
+  },
+  {
+    "id": 339,
+    "offset": 18377,
+    "text": "I don't follow you."
+  },
+  {
+    "id": 340,
+    "offset": 18390,
+    "text": "You can't see that far from here."
+  },
+  {
+    "id": 341,
+    "offset": 18409,
+    "text": "but "
+  },
+  {
+    "id": 342,
+    "offset": 18413,
+    "text": "what? "
+  },
+  {
+    "id": 343,
+    "offset": 18418,
+    "text": "on "
+  },
+  {
+    "id": 344,
+    "offset": 18421,
+    "text": "in "
+  },
+  {
+    "id": 345,
+    "offset": 18424,
+    "text": "must have "
+  },
+  {
+    "id": 346,
+    "offset": 18431,
+    "text": "can't do that with "
+  },
+  {
+    "id": 347,
+    "offset": 18443,
+    "text": "now "
+  },
+  {
+    "id": 348,
+    "offset": 18446,
+    "text": "fixed to "
+  },
+  {
+    "id": 349,
+    "offset": 18452,
+    "text": "does not have "
+  },
+  {
+    "id": 350,
+    "offset": 18460,
+    "text": "already "
+  },
+  {
+    "id": 351,
+    "offset": 18465,
+    "text": "closed."
+  },
+  {
+    "id": 352,
+    "offset": 18470,
+    "text": "open."
+  },
+  {
+    "id": 353,
+    "offset": 18474,
+    "text": "too heavy to lift."
+  },
+  {
+    "id": 354,
+    "offset": 18485,
+    "text": "nothing "
+  },
+  {
+    "id": 355,
+    "offset": 18490,
+    "text": "Don't be ridiculous,"
+  },
+  {
+    "id": 356,
+    "offset": 18504,
+    "text": "carrying too much already to get "
+  },
+  {
+    "id": 357,
+    "offset": 18523,
+    "text": "totally inedible."
+  },
+  {
+    "id": 358,
+    "offset": 18534,
+    "text": "downright awful."
+  },
+  {
+    "id": 359,
+    "offset": 18545,
+    "text": "quite terrible."
+  },
+  {
+    "id": 360,
+    "offset": 18555,
+    "text": "sickeningly bad."
+  },
+  {
+    "id": 361,
+    "offset": 18566,
+    "text": "not very nice."
+  },
+  {
+    "id": 362,
+    "offset": 18575,
+    "text": "good."
+  },
+  {
+    "id": 363,
+    "offset": 18579,
+    "text": "delicious."
+  },
+  {
+    "id": 364,
+    "offset": 18586,
+    "text": "almost magical."
+  },
+  {
+    "id": 365,
+    "offset": 18596,
+    "text": "some "
+  },
+  {
+    "id": 366,
+    "offset": 18600,
+    "text": "any "
+  },
+  {
+    "id": 367,
+    "offset": 18603,
+    "text": "a container."
+  },
+  {
+    "id": 368,
+    "offset": 18611,
+    "text": "empty."
+  },
+  {
+    "id": 369,
+    "offset": 18616,
+    "text": "-fool!"
+  },
+  {
+    "id": 370,
+    "offset": 18622,
+    "text": "dead."
+  },
+  {
+    "id": 371,
+    "offset": 18626,
+    "text": "dropped."
+  },
+  {
+    "id": 372,
+    "offset": 18632,
+    "text": "taken."
+  },
+  {
+    "id": 373,
+    "offset": 18637,
+    "text": "already carrying "
+  },
+  {
+    "id": 374,
+    "offset": 18648,
+    "text": "can't go that way."
+  },
+  {
+    "id": 375,
+    "offset": 18660,
+    "text": "in the way."
+  },
+  {
+    "id": 376,
+    "offset": 18667,
+    "text": "jumping "
+  },
+  {
+    "id": 377,
+    "offset": 18674,
+    "text": "vaulting "
+  },
+  {
+    "id": 378,
+    "offset": 18680,
+    "text": "take off "
+  },
+  {
+    "id": 379,
+    "offset": 18686,
+    "text": "contain@ "
+  },
+  {
+    "id": 380,
+    "offset": 18693,
+    "text": "wearing "
+  },
+  {
+    "id": 381,
+    "offset": 18698,
+    "text": "too big "
+  },
+  {
+    "id": 382,
+    "offset": 18704,
+    "text": "no effect "
+  },
+  {
+    "id": 383,
+    "offset": 18710,
+    "text": "alight "
+  },
+  {
+    "id": 384,
+    "offset": 18715,
+    "text": "melt@"
+  },
+  {
+    "id": 385,
+    "offset": 18720,
+    "text": "explode@"
+  },
+  {
+    "id": 386,
+    "offset": 18727,
+    "text": "not alight "
+  },
+  {
+    "id": 387,
+    "offset": 18734,
+    "text": "you "
+  },
+  {
+    "id": 388,
+    "offset": 18737,
+    "text": "are "
+  },
+  {
+    "id": 389,
+    "offset": 18740,
+    "text": "can't see "
+  },
+  {
+    "id": 390,
+    "offset": 18746,
+    "text": "there "
+  },
+  {
+    "id": 391,
+    "offset": 18750,
+    "text": "here."
+  },
+  {
+    "id": 392,
+    "offset": 18754,
+    "text": "won't let "
+  },
+  {
+    "id": 393,
+    "offset": 18761,
+    "text": "is wearing "
+  },
+  {
+    "id": 394,
+    "offset": 18768,
+    "text": "seem@"
+  },
+  {
+    "id": 395,
+    "offset": 18773,
+    "text": "how nice"
+  },
+  {
+    "id": 396,
+    "offset": 18779,
+    "text": "push "
+  },
+  {
+    "id": 397,
+    "offset": 18783,
+    "text": "can't go there "
+  },
+  {
+    "id": 398,
+    "offset": 18792,
+    "text": "can't get "
+  },
+  {
+    "id": 399,
+    "offset": 18799,
+    "text": "together,they are "
+  },
+  {
+    "id": 400,
+    "offset": 18810,
+    "text": "into what?"
+  },
+  {
+    "id": 401,
+    "offset": 18817,
+    "text": "won't fit "
+  },
+  {
+    "id": 402,
+    "offset": 18824,
+    "text": "carrying "
+  },
+  {
+    "id": 403,
+    "offset": 18830,
+    "text": "moving "
+  },
+  {
+    "id": 404,
+    "offset": 18835,
+    "text": "lowering "
+  },
+  {
+    "id": 405,
+    "offset": 18841,
+    "text": "smell@ "
+  },
+  {
+    "id": 406,
+    "offset": 18847,
+    "text": "like "
+  },
+  {
+    "id": 407,
+    "offset": 18851,
+    "text": "really,how interesting."
+  },
+  {
+    "id": 408,
+    "offset": 18865,
+    "text": "Oh yes,I had one of those but the wheels fell off."
+  },
+  {
+    "id": 409,
+    "offset": 18895,
+    "text": "maybe "
+  },
+  {
+    "id": 410,
+    "offset": 18900,
+    "text": "definitely not! "
+  },
+  {
+    "id": 411,
+    "offset": 18910,
+    "text": "random!"
+  },
+  {
+    "id": 412,
+    "offset": 18916,
+    "text": "already fixed "
+  },
+  {
+    "id": 413,
+    "offset": 18925,
+    "text": "I don't understand what you're talking about!"
+  },
+  {
+    "id": 414,
+    "offset": 18953,
+    "text": "It's too dark to see."
+  },
+  {
+    "id": 415,
+    "offset": 18966,
+    "text": "can't find a mouth"
+  },
+  {
+    "id": 416,
+    "offset": 18977,
+    "text": "I don't understand "
+  },
+  {
+    "id": 417,
+    "offset": 18989,
+    "text": "I don't know how to "
+  },
+  {
+    "id": 418,
+    "offset": 19002,
+    "text": "("
+  },
+  {
+    "id": 419,
+    "offset": 19004,
+    "text": "("
+  },
+  {
+    "id": 420,
+    "offset": 19006,
+    "text": "what "
+  },
+  {
+    "id": 421,
+    "offset": 19010,
+    "text": "but the "
+  },
+  {
+    "id": 422,
+    "offset": 19015,
+    "text": "wasn't specified"
+  },
+  {
+    "id": 423,
+    "offset": 19025,
+    "text": "Bizzare!"
+  },
+  {
+    "id": 424,
+    "offset": 19034,
+    "text": "There doesn't seem to be anything here."
+  },
+  {
+    "id": 425,
+    "offset": 19056,
+    "text": "the "
+  },
+  {
+    "id": 426,
+    "offset": 19059,
+    "text": "an "
+  },
+  {
+    "id": 427,
+    "offset": 19062,
+    "text": "and "
+  },
+  {
+    "id": 428,
+    "offset": 19065,
+    "text": "is "
+  },
+  {
+    "id": 429,
+    "offset": 19068,
+    "text": "not carrying "
+  },
+  {
+    "id": 430,
+    "offset": 19076,
+    "text": "I think there's a word missing there somewhere."
+  },
+  {
+    "id": 431,
+    "offset": 19103,
+    "text": "very sharp "
+  },
+  {
+    "id": 432,
+    "offset": 19110,
+    "text": "sharp "
+  },
+  {
+    "id": 433,
+    "offset": 19114,
+    "text": "wet "
+  },
+  {
+    "id": 434,
+    "offset": 19117,
+    "text": "Necrophiliacs not allowed entrance (to the dungeon)"
+  },
+  {
+    "id": 435,
+    "offset": 19147,
+    "text": "Oh,you saucy beast!"
+  },
+  {
+    "id": 436,
+    "offset": 19161,
+    "text": "smooth "
+  },
+  {
+    "id": 437,
+    "offset": 19166,
+    "text": "rough "
+  },
+  {
+    "id": 438,
+    "offset": 19171,
+    "text": "hot "
+  },
+  {
+    "id": 439,
+    "offset": 19174,
+    "text": "cold "
+  },
+  {
+    "id": 440,
+    "offset": 19178,
+    "text": "slippery "
+  },
+  {
+    "id": 441,
+    "offset": 19184,
+    "text": "furry"
+  },
+  {
+    "id": 442,
+    "offset": 19188,
+    "text": "clammy "
+  },
+  {
+    "id": 443,
+    "offset": 19194,
+    "text": "soft "
+  },
+  {
+    "id": 444,
+    "offset": 19198,
+    "text": "hard "
+  },
+  {
+    "id": 445,
+    "offset": 19202,
+    "text": "warm "
+  },
+  {
+    "id": 446,
+    "offset": 19206,
+    "text": "none too happy about your actions!"
+  },
+  {
+    "id": 447,
+    "offset": 19226,
+    "text": "thorny "
+  },
+  {
+    "id": 448,
+    "offset": 19231,
+    "text": "ice cold "
+  },
+  {
+    "id": 449,
+    "offset": 19237,
+    "text": "("
+  },
+  {
+    "id": 450,
+    "offset": 19239,
+    "text": "("
+  },
+  {
+    "id": 451,
+    "offset": 19241,
+    "text": "got "
+  },
+  {
+    "id": 452,
+    "offset": 19244,
+    "text": "fixed to it "
+  },
+  {
+    "id": 453,
+    "offset": 19252,
+    "text": "connected to "
+  },
+  {
+    "id": 454,
+    "offset": 19260,
+    "text": "anything."
+  },
+  {
+    "id": 455,
+    "offset": 19267,
+    "text": "fall apart."
+  },
+  {
+    "id": 456,
+    "offset": 19275,
+    "text": "seep@ away."
+  },
+  {
+    "id": 457,
+    "offset": 19283,
+    "text": "not "
+  },
+  {
+    "id": 458,
+    "offset": 19286,
+    "text": "defenceless, "
+  },
+  {
+    "id": 459,
+    "offset": 19294,
+    "text": "defend@ with "
+  },
+  {
+    "id": 460,
+    "offset": 19303,
+    "text": "defeat "
+  },
+  {
+    "id": 461,
+    "offset": 19308,
+    "text": "not suitable"
+  },
+  {
+    "id": 462,
+    "offset": 19316,
+    "text": "thank@ "
+  },
+  {
+    "id": 463,
+    "offset": 19322,
+    "text": "unconscious "
+  },
+  {
+    "id": 464,
+    "offset": 19330,
+    "text": "asleep "
+  },
+  {
+    "id": 465,
+    "offset": 19335,
+    "text": "an easy target "
+  },
+  {
+    "id": 466,
+    "offset": 19344,
+    "text": "off."
+  },
+  {
+    "id": 467,
+    "offset": 19348,
+    "text": "finish "
+  },
+  {
+    "id": 468,
+    "offset": 19353,
+    "text": "locked "
+  },
+  {
+    "id": 469,
+    "offset": 19358,
+    "text": "That was fun,what next?"
+  },
+  {
+    "id": 470,
+    "offset": 19374,
+    "text": "interested "
+  },
+  {
+    "id": 471,
+    "offset": 19380,
+    "text": "Crunch - your teeth hurt"
+  },
+  {
+    "id": 472,
+    "offset": 19396,
+    "text": "won't move "
+  },
+  {
+    "id": 473,
+    "offset": 19404,
+    "text": "Ahem!"
+  },
+  {
+    "id": 474,
+    "offset": 19410,
+    "text": "can't hear anything "
+  },
+  {
+    "id": 475,
+    "offset": 19422,
+    "text": "a permanent feature"
+  },
+  {
+    "id": 476,
+    "offset": 19433,
+    "text": "fit@ "
+  },
+  {
+    "id": 477,
+    "offset": 19438,
+    "text": "Oh really "
+  },
+  {
+    "id": 478,
+    "offset": 19445,
+    "text": "That's what you think"
+  },
+  {
+    "id": 479,
+    "offset": 19459,
+    "text": "Maybe "
+  },
+  {
+    "id": 480,
+    "offset": 19465,
+    "text": "I see "
+  },
+  {
+    "id": 481,
+    "offset": 19469,
+    "text": "so what?"
+  },
+  {
+    "id": 482,
+    "offset": 19475,
+    "text": "Quite "
+  },
+  {
+    "id": 483,
+    "offset": 19480,
+    "text": "I am "
+  },
+  {
+    "id": 484,
+    "offset": 19484,
+    "text": "to you too "
+  },
+  {
+    "id": 485,
+    "offset": 19491,
+    "text": "yourself "
+  },
+  {
+    "id": 486,
+    "offset": 19497,
+    "text": "I know "
+  },
+  {
+    "id": 487,
+    "offset": 19503,
+    "text": "Don't state the obvious."
+  },
+  {
+    "id": 488,
+    "offset": 19518,
+    "text": "But you are "
+  },
+  {
+    "id": 489,
+    "offset": 19526,
+    "text": "Wishful thinking,huh! "
+  },
+  {
+    "id": 490,
+    "offset": 19542,
+    "text": "I don't either "
+  },
+  {
+    "id": 491,
+    "offset": 19551,
+    "text": "Well don't then "
+  },
+  {
+    "id": 492,
+    "offset": 19562,
+    "text": "Oh,do you "
+  },
+  {
+    "id": 493,
+    "offset": 19570,
+    "text": "if you say so "
+  },
+  {
+    "id": 494,
+    "offset": 19579,
+    "text": "I suggest you try harder "
+  },
+  {
+    "id": 495,
+    "offset": 19594,
+    "text": "How should I know?try tap dancing."
+  },
+  {
+    "id": 496,
+    "offset": 19617,
+    "text": "an interesting idea "
+  },
+  {
+    "id": 497,
+    "offset": 19628,
+    "text": "strange concept "
+  },
+  {
+    "id": 498,
+    "offset": 19638,
+    "text": "that's ridiculous "
+  },
+  {
+    "id": 499,
+    "offset": 19649,
+    "text": "you can't be serious "
+  },
+  {
+    "id": 500,
+    "offset": 19662,
+    "text": "I refuse"
+  },
+  {
+    "id": 501,
+    "offset": 19668,
+    "text": "Do be serious!"
+  },
+  {
+    "id": 502,
+    "offset": 19678,
+    "text": "I'm not going to do that."
+  },
+  {
+    "id": 503,
+    "offset": 19694,
+    "text": "You can't do that (yet)."
+  },
+  {
+    "id": 504,
+    "offset": 19711,
+    "text": "that's not important"
+  },
+  {
+    "id": 505,
+    "offset": 19723,
+    "text": "Don't try to outweird me,man!"
+  },
+  {
+    "id": 506,
+    "offset": 19742,
+    "text": "Ships cannot remain where the water is too shallow"
+  },
+  {
+    "id": 507,
+    "offset": 19770,
+    "text": "I thought a Persian had a red beard"
+  },
+  {
+    "id": 508,
+    "offset": 19791,
+    "text": "munch,munch."
+  },
+  {
+    "id": 509,
+    "offset": 19800,
+    "text": "puff,puff."
+  },
+  {
+    "id": 510,
+    "offset": 19809,
+    "text": "now empty"
+  },
+  {
+    "id": 511,
+    "offset": 19815,
+    "text": "only "
+  },
+  {
+    "id": 512,
+    "offset": 19819,
+    "text": "at the moment "
+  },
+  {
+    "id": 513,
+    "offset": 19827,
+    "text": "it "
+  },
+  {
+    "id": 514,
+    "offset": 19830,
+    "text": "he "
+  },
+  {
+    "id": 515,
+    "offset": 19833,
+    "text": "she "
+  },
+  {
+    "id": 516,
+    "offset": 19836,
+    "text": "her "
+  },
+  {
+    "id": 517,
+    "offset": 19839,
+    "text": "him "
+  },
+  {
+    "id": 518,
+    "offset": 19842,
+    "text": "they "
+  },
+  {
+    "id": 519,
+    "offset": 19846,
+    "text": "them "
+  },
+  {
+    "id": 520,
+    "offset": 19850,
+    "text": "must be with "
+  },
+  {
+    "id": 521,
+    "offset": 19858,
+    "text": "Don't hassle me! "
+  },
+  {
+    "id": 522,
+    "offset": 19870,
+    "text": "Eh - "
+  },
+  {
+    "id": 523,
+    "offset": 19875,
+    "text": "There "
+  },
+  {
+    "id": 524,
+    "offset": 19880,
+    "text": "silent "
+  },
+  {
+    "id": 525,
+    "offset": 19885,
+    "text": "which way: "
+  },
+  {
+    "id": 526,
+    "offset": 19894,
+    "text": "advise@ you to visit your psychiatrist."
+  },
+  {
+    "id": 527,
+    "offset": 19918,
+    "text": "put on "
+  },
+  {
+    "id": 528,
+    "offset": 19923,
+    "text": "and you kill "
+  },
+  {
+    "id": 529,
+    "offset": 19931,
+    "text": "beat@ you up real bad "
+  },
+  {
+    "id": 530,
+    "offset": 19945,
+    "text": "connected to "
+  },
+  {
+    "id": 531,
+    "offset": 19953,
+    "text": "anything "
+  },
+  {
+    "id": 532,
+    "offset": 19959,
+    "text": "taste@ "
+  },
+  {
+    "id": 533,
+    "offset": 19964,
+    "text": "remove "
+  },
+  {
+    "id": 534,
+    "offset": 19969,
+    "text": "now inside "
+  },
+  {
+    "id": 535,
+    "offset": 19976,
+    "text": "already inside "
+  },
+  {
+    "id": 536,
+    "offset": 19985,
+    "text": "hit@ "
+  },
+  {
+    "id": 537,
+    "offset": 19990,
+    "text": ":ouch!"
+  },
+  {
+    "id": 538,
+    "offset": 19997,
+    "text": "wake@ "
+  },
+  {
+    "id": 539,
+    "offset": 20003,
+    "text": "asleep "
+  },
+  {
+    "id": 540,
+    "offset": 20008,
+    "text": "Time passes "
+  },
+  {
+    "id": 541,
+    "offset": 20016,
+    "text": "annoyingly falls to the ground"
+  },
+  {
+    "id": 542,
+    "offset": 20034,
+    "text": "fiddle with "
+  },
+  {
+    "id": 543,
+    "offset": 20042,
+    "text": "for a while,then give up"
+  },
+  {
+    "id": 544,
+    "offset": 20057,
+    "text": "novel idea"
+  },
+  {
+    "id": 545,
+    "offset": 20063,
+    "text": "I can't find its mouth."
+  },
+  {
+    "id": 546,
+    "offset": 20078,
+    "text": "push "
+  },
+  {
+    "id": 547,
+    "offset": 20082,
+    "text": "together they are "
+  },
+  {
+    "id": 548,
+    "offset": 20092,
+    "text": "them all "
+  },
+  {
+    "id": 549,
+    "offset": 20098,
+    "text": "into what?"
+  },
+  {
+    "id": 550,
+    "offset": 20105,
+    "text": "That doesn't concern you."
+  },
+  {
+    "id": 551,
+    "offset": 20121,
+    "text": "Why not say that to "
+  },
+  {
+    "id": 552,
+    "offset": 20133,
+    "text": "It is impolite to talk about people behind their backs."
+  },
+  {
+    "id": 553,
+    "offset": 20165,
+    "text": "If I thought,you thought,I was..."
+  },
+  {
+    "id": 554,
+    "offset": 20188,
+    "text": "Hello."
+  },
+  {
+    "id": 555,
+    "offset": 20194,
+    "text": "I find that a little hard to believe."
+  },
+  {
+    "id": 556,
+    "offset": 20215,
+    "text": "I don't wish to know what you are not."
+  },
+  {
+    "id": 557,
+    "offset": 20237,
+    "text": "Is that what you really want?"
+  },
+  {
+    "id": 558,
+    "offset": 20255,
+    "text": "Your desires are no concern of mine."
+  },
+  {
+    "id": 559,
+    "offset": 20275,
+    "text": "I couldn't care less what you want."
+  },
+  {
+    "id": 560,
+    "offset": 20296,
+    "text": "No,I am "
+  },
+  {
+    "id": 561,
+    "offset": 20303,
+    "text": "True,I am "
+  },
+  {
+    "id": 562,
+    "offset": 20311,
+    "text": "internal error: "
+  },
+  {
+    "id": 563,
+    "offset": 20321,
+    "text": "ferg@"
+  },
+  {
+    "id": 564,
+    "offset": 20326,
+    "text": "for only "
+  },
+  {
+    "id": 565,
+    "offset": 20332,
+    "text": "give@ "
+  },
+  {
+    "id": 566,
+    "offset": 20338,
+    "text": "a funny look."
+  },
+  {
+    "id": 567,
+    "offset": 20347,
+    "text": "can't do that from here."
+  },
+  {
+    "id": 568,
+    "offset": 20361,
+    "text": "there doesn't seem to be anything here "
+  },
+  {
+    "id": 569,
+    "offset": 20382,
+    "text": "rebuilt "
+  },
+  {
+    "id": 570,
+    "offset": 20388,
+    "text": "something "
+  },
+  {
+    "id": 571,
+    "offset": 20395,
+    "text": "which one"
+  },
+  {
+    "id": 572,
+    "offset": 20401,
+    "text": "But there aren't any here."
+  },
+  {
+    "id": 573,
+    "offset": 20417,
+    "text": "are connected "
+  },
+  {
+    "id": 574,
+    "offset": 20425,
+    "text": "nowhere "
+  },
+  {
+    "id": 575,
+    "offset": 20430,
+    "text": "I don't know anything about that."
+  },
+  {
+    "id": 576,
+    "offset": 20451,
+    "text": "says,"
+  },
+  {
+    "id": 577,
+    "offset": 20455,
+    "text": "Please use,say to someone \"something\""
+  },
+  {
+    "id": 578,
+    "offset": 20477,
+    "text": "Talking to inanimate objects is a sure sign of madness."
+  },
+  {
+    "id": 579,
+    "offset": 20509,
+    "text": "here you fool!"
+  },
+  {
+    "id": 580,
+    "offset": 20518,
+    "text": "I have no idea where @ is."
+  },
+  {
+    "id": 581,
+    "offset": 20534,
+    "text": "Wouldn't you like to know!"
+  },
+  {
+    "id": 582,
+    "offset": 20552,
+    "text": "Isn't it obvious?"
+  },
+  {
+    "id": 583,
+    "offset": 20564,
+    "text": "When you stop asking stupid questions."
+  },
+  {
+    "id": 584,
+    "offset": 20587,
+    "text": "I don't know "
+  },
+  {
+    "id": 585,
+    "offset": 20596,
+    "text": "because of "
+  },
+  {
+    "id": 586,
+    "offset": 20603,
+    "text": "because "
+  },
+  {
+    "id": 587,
+    "offset": 20609,
+    "text": "Eeny meeny miny mo..."
+  },
+  {
+    "id": 588,
+    "offset": 20624,
+    "text": "That's not very nice:- "
+  },
+  {
+    "id": 589,
+    "offset": 20640,
+    "text": "for sale "
+  },
+  {
+    "id": 590,
+    "offset": 20646,
+    "text": "already yours "
+  },
+  {
+    "id": 591,
+    "offset": 20655,
+    "text": "can't buy anything with that "
+  },
+  {
+    "id": 592,
+    "offset": 20673,
+    "text": "strange fellow "
+  },
+  {
+    "id": 593,
+    "offset": 20682,
+    "text": "Sorry - no deal."
+  },
+  {
+    "id": 594,
+    "offset": 20693,
+    "text": "so "
+  },
+  {
+    "id": 595,
+    "offset": 20696,
+    "text": "put "
+  },
+  {
+    "id": 596,
+    "offset": 20699,
+    "text": "on the ground "
+  },
+  {
+    "id": 597,
+    "offset": 20707,
+    "text": "can't carry "
+  },
+  {
+    "id": 598,
+    "offset": 20715,
+    "text": "to "
+  },
+  {
+    "id": 599,
+    "offset": 20718,
+    "text": "light "
+  },
+  {
+    "id": 600,
+    "offset": 20723,
+    "text": "I don't think that "
+  },
+  {
+    "id": 601,
+    "offset": 20735,
+    "text": "quite suitable "
+  },
+  {
+    "id": 602,
+    "offset": 20745,
+    "text": "can't unlock "
+  },
+  {
+    "id": 603,
+    "offset": 20754,
+    "text": "steadfastly refuse@ to be moved "
+  },
+  {
+    "id": 604,
+    "offset": 20773,
+    "text": "appear@ "
+  },
+  {
+    "id": 605,
+    "offset": 20779,
+    "text": "too much "
+  },
+  {
+    "id": 606,
+    "offset": 20785,
+    "text": "closed "
+  },
+  {
+    "id": 607,
+    "offset": 20790,
+    "text": "one thing at a time please "
+  },
+  {
+    "id": 608,
+    "offset": 20804,
+    "text": "Something you are carrying seems to hold you back."
+  },
+  {
+    "id": 609,
+    "offset": 20834,
+    "text": "tear "
+  },
+  {
+    "id": 610,
+    "offset": 20837,
+    "text": "to shreds. "
+  },
+  {
+    "id": 611,
+    "offset": 20844,
+    "text": "too "
+  },
+  {
+    "id": 612,
+    "offset": 20847,
+    "text": "tough "
+  },
+  {
+    "id": 613,
+    "offset": 20852,
+    "text": "enough "
+  },
+  {
+    "id": 614,
+    "offset": 20857,
+    "text": "strong "
+  },
+  {
+    "id": 615,
+    "offset": 20862,
+    "text": "can't cut that! "
+  },
+  {
+    "id": 616,
+    "offset": 20873,
+    "text": "It's not that easy you know!"
+  },
+  {
+    "id": 617,
+    "offset": 20891,
+    "text": "Mind reading would be useful,however..."
+  },
+  {
+    "id": 618,
+    "offset": 20916,
+    "text": "There is nothing to read there!"
+  },
+  {
+    "id": 619,
+    "offset": 20934,
+    "text": "I suggest you take a cold shower."
+  },
+  {
+    "id": 620,
+    "offset": 20954,
+    "text": "You are really tempted but realise that there is a game to play."
+  },
+  {
+    "id": 621,
+    "offset": 20989,
+    "text": "Maybe you can if you try hard enough."
+  },
+  {
+    "id": 622,
+    "offset": 21012,
+    "text": "I can do anything if I want to."
+  },
+  {
+    "id": 623,
+    "offset": 21031,
+    "text": "Can..can't..what's the difference?"
+  },
+  {
+    "id": 624,
+    "offset": 21055,
+    "text": "or "
+  },
+  {
+    "id": 625,
+    "offset": 21058,
+    "text": "Shut up!"
+  },
+  {
+    "id": 626,
+    "offset": 21065,
+    "text": "I don't believe you "
+  },
+  {
+    "id": 627,
+    "offset": 21078,
+    "text": "maybe it just is "
+  },
+  {
+    "id": 628,
+    "offset": 21089,
+    "text": "maybe it's your destiny"
+  },
+  {
+    "id": 629,
+    "offset": 21103,
+    "text": "But surely,you are mistaken."
+  },
+  {
+    "id": 630,
+    "offset": 21121,
+    "text": "That's for you to find out."
+  },
+  {
+    "id": 631,
+    "offset": 21138,
+    "text": "I have enough of my own problems."
+  },
+  {
+    "id": 632,
+    "offset": 21159,
+    "text": "I was,I am and I always will be..."
+  },
+  {
+    "id": 633,
+    "offset": 21182,
+    "text": "I'm fine thanks!"
+  },
+  {
+    "id": 634,
+    "offset": 21194,
+    "text": "I'm very well thank you."
+  },
+  {
+    "id": 635,
+    "offset": 21210,
+    "text": "none "
+  },
+  {
+    "id": 636,
+    "offset": 21213,
+    "text": "not much "
+  },
+  {
+    "id": 637,
+    "offset": 21219,
+    "text": "I haven't any! "
+  },
+  {
+    "id": 638,
+    "offset": 21230,
+    "text": "enough! "
+  },
+  {
+    "id": 639,
+    "offset": 21236,
+    "text": "could do "
+  },
+  {
+    "id": 640,
+    "offset": 21242,
+    "text": "perhaps "
+  },
+  {
+    "id": 641,
+    "offset": 21248,
+    "text": "possibly "
+  },
+  {
+    "id": 642,
+    "offset": 21255,
+    "text": "not likely "
+  },
+  {
+    "id": 643,
+    "offset": 21262,
+    "text": "no chance! "
+  },
+  {
+    "id": 644,
+    "offset": 21270,
+    "text": "not really "
+  },
+  {
+    "id": 645,
+    "offset": 21277,
+    "text": "never! "
+  },
+  {
+    "id": 646,
+    "offset": 21282,
+    "text": "Use your brain a bit - Fool!"
+  },
+  {
+    "id": 647,
+    "offset": 21301,
+    "text": "Is that possible?"
+  },
+  {
+    "id": 648,
+    "offset": 21313,
+    "text": "I didn't know you could!"
+  },
+  {
+    "id": 649,
+    "offset": 21329,
+    "text": "Well,you could try asking someone else."
+  },
+  {
+    "id": 650,
+    "offset": 21353,
+    "text": "There's a slim chance that you might."
+  },
+  {
+    "id": 651,
+    "offset": 21375,
+    "text": "Don't worry about that now."
+  },
+  {
+    "id": 652,
+    "offset": 21392,
+    "text": "Remember,the future depends on the present."
+  },
+  {
+    "id": 653,
+    "offset": 21417,
+    "text": "Worry about that later!"
+  },
+  {
+    "id": 654,
+    "offset": 21432,
+    "text": "Don't worry about me."
+  },
+  {
+    "id": 655,
+    "offset": 21446,
+    "text": "By being cunning and devious!"
+  },
+  {
+    "id": 656,
+    "offset": 21465,
+    "text": "Do you have the right?"
+  },
+  {
+    "id": 657,
+    "offset": 21480,
+    "text": "I don't think you should at all!"
+  },
+  {
+    "id": 658,
+    "offset": 21500,
+    "text": "I have no idea!"
+  },
+  {
+    "id": 659,
+    "offset": 21510,
+    "text": "I can't help you there."
+  },
+  {
+    "id": 660,
+    "offset": 21525,
+    "text": "Perhaps it isn't really."
+  },
+  {
+    "id": 661,
+    "offset": 21540,
+    "text": "Ahah..that would be telling!"
+  },
+  {
+    "id": 662,
+    "offset": 21559,
+    "text": "Hmmmm,I'll need to think about it..."
+  },
+  {
+    "id": 663,
+    "offset": 21583,
+    "text": "Good question!"
+  },
+  {
+    "id": 664,
+    "offset": 21594,
+    "text": "I've forgotten!"
+  },
+  {
+    "id": 665,
+    "offset": 21605,
+    "text": "unlocked"
+  },
+  {
+    "id": 666,
+    "offset": 21611,
+    "text": "no way in that direction "
+  },
+  {
+    "id": 667,
+    "offset": 21625,
+    "text": "I am "
+  },
+  {
+    "id": 668,
+    "offset": 21629,
+    "text": "wierd "
+  },
+  {
+    "id": 669,
+    "offset": 21633,
+    "text": "where you can get one of those."
+  },
+  {
+    "id": 670,
+    "offset": 21650,
+    "text": "But I don't have "
+  },
+  {
+    "id": 671,
+    "offset": 21662,
+    "text": "I don't see why not,you might as well have @ "
+  },
+  {
+    "id": 672,
+    "offset": 21689,
+    "text": "Nobody hears you."
+  },
+  {
+    "id": 673,
+    "offset": 21701,
+    "text": "just what "
+  },
+  {
+    "id": 674,
+    "offset": 21708,
+    "text": "Click^"
+  },
+  {
+    "id": 675,
+    "offset": 21715,
+    "text": "Squelch! "
+  },
+  {
+    "id": 676,
+    "offset": 21724,
+    "text": "Thud! "
+  },
+  {
+    "id": 677,
+    "offset": 21730,
+    "text": "very "
+  },
+  {
+    "id": 678,
+    "offset": 21734,
+    "text": "extremely "
+  },
+  {
+    "id": 679,
+    "offset": 21741,
+    "text": "quite "
+  },
+  {
+    "id": 680,
+    "offset": 21746,
+    "text": "heavy "
+  },
+  {
+    "id": 681,
+    "offset": 21751,
+    "text": "light "
+  },
+  {
+    "id": 682,
+    "offset": 21756,
+    "text": "large "
+  },
+  {
+    "id": 683,
+    "offset": 21760,
+    "text": "small "
+  },
+  {
+    "id": 684,
+    "offset": 21765,
+    "text": "too "
+  },
+  {
+    "id": 685,
+    "offset": 21768,
+    "text": "find nothing of interest"
+  },
+  {
+    "id": 686,
+    "offset": 21782,
+    "text": "have fun!"
+  },
+  {
+    "id": 687,
+    "offset": 21789,
+    "text": "broken"
+  },
+  {
+    "id": 688,
+    "offset": 21794,
+    "text": "give "
+  },
+  {
+    "id": 689,
+    "offset": 21798,
+    "text": "a big sloppy kiss!"
+  },
+  {
+    "id": 690,
+    "offset": 21810,
+    "text": "just one thing."
+  },
+  {
+    "id": 691,
+    "offset": 21820,
+    "text": "sorry,I don't think those can be tied together."
+  },
+  {
+    "id": 692,
+    "offset": 21847,
+    "text": "can't reach "
+  },
+  {
+    "id": 693,
+    "offset": 21855,
+    "text": "from here."
+  },
+  {
+    "id": 694,
+    "offset": 21862,
+    "text": "can't take @ in there."
+  },
+  {
+    "id": 695,
+    "offset": 21876,
+    "text": "can't ride @ in there."
+  },
+  {
+    "id": 696,
+    "offset": 21890,
+    "text": "Whack!you hit your head on a low beam."
+  },
+  {
+    "id": 697,
+    "offset": 21914,
+    "text": " @ stumbles and you fall off."
+  },
+  {
+    "id": 698,
+    "offset": 21933,
+    "text": "Are you talking to yourself again?"
+  },
+  {
+    "id": 699,
+    "offset": 21954,
+    "text": "already "
+  },
+  {
+    "id": 700,
+    "offset": 21959,
+    "text": "You'll be lucky!"
+  },
+  {
+    "id": 701,
+    "offset": 21972,
+    "text": "You won't catch me out with any of those trick questions!"
+  },
+  {
+    "id": 702,
+    "offset": 22006,
+    "text": "It would take more than magic for you to ride in there."
+  },
+  {
+    "id": 703,
+    "offset": 22037,
+    "text": "not seated."
+  },
+  {
+    "id": 704,
+    "offset": 22044,
+    "text": "on your feet."
+  },
+  {
+    "id": 705,
+    "offset": 22052,
+    "text": "now sitting on "
+  },
+  {
+    "id": 706,
+    "offset": 22061,
+    "text": "can't sit on that!"
+  },
+  {
+    "id": 707,
+    "offset": 22072,
+    "text": "can't sit just anywhere."
+  },
+  {
+    "id": 708,
+    "offset": 22087,
+    "text": "not lying down"
+  },
+  {
+    "id": 709,
+    "offset": 22096,
+    "text": "sit up."
+  },
+  {
+    "id": 710,
+    "offset": 22101,
+    "text": "already sitting on "
+  },
+  {
+    "id": 711,
+    "offset": 22112,
+    "text": "I don't see anything to sit on here."
+  },
+  {
+    "id": 712,
+    "offset": 22132,
+    "text": "in that context."
+  },
+  {
+    "id": 713,
+    "offset": 22142,
+    "text": "one of "
+  },
+  {
+    "id": 714,
+    "offset": 22147,
+    "text": "glare at "
+  },
+  {
+    "id": 715,
+    "offset": 22153,
+    "text": "Some magical force prevents this."
+  },
+  {
+    "id": 716,
+    "offset": 22173,
+    "text": "leap off enthusiastically."
+  },
+  {
+    "id": 717,
+    "offset": 22189,
+    "text": "has "
+  },
+  {
+    "id": 718,
+    "offset": 22192,
+    "text": "vanishes.^"
+  },
+  {
+    "id": 719,
+    "offset": 22200,
+    "text": "as dead as a doornail."
+  },
+  {
+    "id": 720,
+    "offset": 22212,
+    "text": "If only..."
+  },
+  {
+    "id": 721,
+    "offset": 22220,
+    "text": "burn@ away."
+  },
+  {
+    "id": 722,
+    "offset": 22229,
+    "text": "You have died."
+  },
+  {
+    "id": 723,
+    "offset": 22239,
+    "text": "However,I'll let you off."
+  },
+  {
+    "id": 724,
+    "offset": 22257,
+    "text": "Place microdrive in drive two,game number (0-7)?"
+  },
+  {
+    "id": 725,
+    "offset": 22292,
+    "text": "^are you sure (y/n)?"
+  },
+  {
+    "id": 726,
+    "offset": 22308,
+    "text": "^do you want to quit,restart or load a saved game (q/r/l)?"
+  },
+  {
+    "id": 727,
+    "offset": 22347,
+    "text": "^ensure 'The Pawn' is in drive one."
+  },
+  {
+    "id": 728,
+    "offset": 22369,
+    "text": "I agree."
+  },
+  {
+    "id": 729,
+    "offset": 22375,
+    "text": "Sorry,I can't handle that many noun phrases"
+  },
+  {
+    "id": 730,
+    "offset": 22401,
+    "text": "Just checking."
+  },
+  {
+    "id": 731,
+    "offset": 22412,
+    "text": "Well it sounded like it."
+  },
+  {
+    "id": 732,
+    "offset": 22427,
+    "text": "No "
+  },
+  {
+    "id": 733,
+    "offset": 22431,
+    "text": "mine."
+  },
+  {
+    "id": 734,
+    "offset": 22435,
+    "text": "find "
+  },
+  {
+    "id": 735,
+    "offset": 22439,
+    "text": "get off^"
+  },
+  {
+    "id": 736,
+    "offset": 22446,
+    "text": "No,not to my "
+  },
+  {
+    "id": 737,
+    "offset": 22455,
+    "text": "not a member of the Thieves Guild"
+  },
+  {
+    "id": 738,
+    "offset": 22475,
+    "text": "would probably reply if "
+  },
+  {
+    "id": 739,
+    "offset": 22490,
+    "text": "could."
+  },
+  {
+    "id": 740,
+    "offset": 22495,
+    "text": "about "
+  },
+  {
+    "id": 741,
+    "offset": 22500,
+    "text": "worth "
+  },
+  {
+    "id": 742,
+    "offset": 22504,
+    "text": "worthless."
+  },
+  {
+    "id": 743,
+    "offset": 22511,
+    "text": "probably "
+  },
+  {
+    "id": 744,
+    "offset": 22518,
+    "text": "of any "
+  },
+  {
+    "id": 745,
+    "offset": 22523,
+    "text": "me - "
+  },
+  {
+    "id": 746,
+    "offset": 22527,
+    "text": "priceless"
+  },
+  {
+    "id": 747,
+    "offset": 22533,
+    "text": "Bad width"
+  },
+  {
+    "id": 748,
+    "offset": 22540,
+    "text": "a suitable container."
+  },
+  {
+    "id": 749,
+    "offset": 22552,
+    "text": "seem@ much happier now^"
+  },
+  {
+    "id": 750,
+    "offset": 22568,
+    "text": "ho ho "
+  },
+  {
+    "id": 751,
+    "offset": 22572,
+    "text": "I think you mean "
+  },
+  {
+    "id": 752,
+    "offset": 22583,
+    "text": "I know anything about @ ?"
+  },
+  {
+    "id": 753,
+    "offset": 22600,
+    "text": "Well,you might try the chip shop down the road."
+  },
+  {
+    "id": 754,
+    "offset": 22628,
+    "text": "Not here,go away!"
+  },
+  {
+    "id": 755,
+    "offset": 22640,
+    "text": "I don't care."
+  },
+  {
+    "id": 756,
+    "offset": 22649,
+    "text": "what makes you think that "
+  },
+  {
+    "id": 757,
+    "offset": 22664,
+    "text": "I will?"
+  },
+  {
+    "id": 758,
+    "offset": 22671,
+    "text": "How the hell should I know!"
+  },
+  {
+    "id": 759,
+    "offset": 22689,
+    "text": "I wouldn't trust anyone in this game if I were you."
+  },
+  {
+    "id": 760,
+    "offset": 22719,
+    "text": "Mind your own business!"
+  },
+  {
+    "id": 761,
+    "offset": 22734,
+    "text": "In these civilised times people don't generally eat each other."
+  },
+  {
+    "id": 762,
+    "offset": 22769,
+    "text": "I thought it wouldn't be long before you yobbos resort to physical violence."
+  },
+  {
+    "id": 763,
+    "offset": 22813,
+    "text": "People with sick minds like yours should be put away."
+  },
+  {
+    "id": 764,
+    "offset": 22845,
+    "text": "Try something."
+  },
+  {
+    "id": 765,
+    "offset": 22855,
+    "text": "why don't you ask @ ?"
+  },
+  {
+    "id": 766,
+    "offset": 22870,
+    "text": "Pardon?"
+  },
+  {
+    "id": 767,
+    "offset": 22877,
+    "text": "You people are always so impatient."
+  },
+  {
+    "id": 768,
+    "offset": 22898,
+    "text": "I'll do what I please!"
+  },
+  {
+    "id": 769,
+    "offset": 22913,
+    "text": "You must be joking!"
+  },
+  {
+    "id": 770,
+    "offset": 22927,
+    "text": "Don't be so sure of that."
+  },
+  {
+    "id": 771,
+    "offset": 22943,
+    "text": "That's your problem!"
+  },
+  {
+    "id": 772,
+    "offset": 22957,
+    "text": "Read the line at the top of the screen - Dimbo!"
+  },
+  {
+    "id": 773,
+    "offset": 22985,
+    "text": "I just hang around."
+  },
+  {
+    "id": 774,
+    "offset": 22998,
+    "text": "You may,if that's what you really want."
+  },
+  {
+    "id": 775,
+    "offset": 23022,
+    "text": "and may you too"
+  },
+  {
+    "id": 776,
+    "offset": 23031,
+    "text": "it is in the hands of destiny."
+  },
+  {
+    "id": 777,
+    "offset": 23048,
+    "text": "that's up to you."
+  },
+  {
+    "id": 778,
+    "offset": 23059,
+    "text": "Hello,what do you want,scum!"
+  },
+  {
+    "id": 779,
+    "offset": 23078,
+    "text": "you won't catch me out with any of those trick questions!"
+  },
+  {
+    "id": 780,
+    "offset": 23111,
+    "text": "Greetings,fellow wanderer.it is a fine day for travelling,is it not?"
+  },
+  {
+    "id": 781,
+    "offset": 23150,
+    "text": "Hello again."
+  },
+  {
+    "id": 782,
+    "offset": 23159,
+    "text": "Good day to you,my child.i am glad that you have found time to come and talk with me."
+  },
+  {
+    "id": 783,
+    "offset": 23208,
+    "text": " What can I do to help you in life's struggle?"
+  },
+  {
+    "id": 784,
+    "offset": 23236,
+    "text": "Welcome to the underworld,mortal.i hope you find everything to your pleasing."
+  },
+  {
+    "id": 785,
+    "offset": 23281,
+    "text": "I see you have returned,sinner!"
+  },
+  {
+    "id": 786,
+    "offset": 23299,
+    "text": "What's up doc?"
+  },
+  {
+    "id": 787,
+    "offset": 23310,
+    "text": "The answers to this question are many and varied,my child,requiring a lifetime of discussion."
+  },
+  {
+    "id": 788,
+    "offset": 23363,
+    "text": "The guru notices your wristband and breaks out into uncontrollable laughter."
+  },
+  {
+    "id": 789,
+    "offset": 23406,
+    "text": "The guru stifles a giggle then empties his bowl and gives it to you saying, \"Fetch me the essential nourishment of all mortals and I will answer your questions,my child.\""
+  },
+  {
+    "id": 790,
+    "offset": 23502,
+    "text": "The guru possesses a hidden talent - he is an expert of the martial arts.as you approach he leaps up,delivering a powerful kick to your solar plexus,killing you instantly."
+  },
+  {
+    "id": 791,
+    "offset": 23598,
+    "text": "That is an interesting concept,my child,and will require lengthy meditation."
+  },
+  {
+    "id": 792,
+    "offset": 23642,
+    "text": "A poor,pathetic man.i feel pity for him."
+  },
+  {
+    "id": 793,
+    "offset": 23667,
+    "text": "It is strange that the sensation of light can provoke such deep feelings as to cause wars or jubilation."
+  },
+  {
+    "id": 794,
+    "offset": 23724,
+    "text": "There are many interpretations of that question,my child,none of which a sapient being may answer objectively."
+  },
+  {
+    "id": 795,
+    "offset": 23787,
+    "text": "\"My child,I have rice enough to last me all my mortal days.\" As he says this he turns and opens the cupboard behind him revealing shelves stacked full of Uncle Bill's long grain rice.^\"I won them in a village lottery when I was young\",he explains. \"Now,get me what I asked for or I will lose my patience with you,infidel.\""
+  },
+  {
+    "id": 796,
+    "offset": 23976,
+    "text": "You will find nothing here but the wisdom of decrepit sapience."
+  },
+  {
+    "id": 797,
+    "offset": 24012,
+    "text": "A brave man undertaking a noble quest to rescue his beloved princess from the clutches of Kronos the magician."
+  },
+  {
+    "id": 798,
+    "offset": 24074,
+    "text": "Kronos is a very evil man who is running out of time and needs others to save his soul."
+  },
+  {
+    "id": 799,
+    "offset": 24121,
+    "text": "The Princess is a beautiful maiden who spent much of her time in the palace gardens before being kidnapped."
+  },
+  {
+    "id": 800,
+    "offset": 24181,
+    "text": "King Erik of Kerovnia lives there and the princess lived there,that is all I can tell you."
+  },
+  {
+    "id": 801,
+    "offset": 24233,
+    "text": "He is a notorious salesman who travels the plains to the west of the King's palace."
+  },
+  {
+    "id": 802,
+    "offset": 24279,
+    "text": "An interesting psychological phenomenon worthy of further contemplation."
+  },
+  {
+    "id": 803,
+    "offset": 24321,
+    "text": "A place of incarceration surrounded by much evil magic."
+  },
+  {
+    "id": 804,
+    "offset": 24354,
+    "text": "If an evil person is the only one who has what you want,you must trade with him."
+  },
+  {
+    "id": 805,
+    "offset": 24399,
+    "text": "The guru smiles and says, \"Some light in the forest would help you and the trees.we must live in harmony with nature,you know.\""
+  },
+  {
+    "id": 806,
+    "offset": 24471,
+    "text": "The only person able to remove that wristband is the most evil person in all Kerovnia."
+  },
+  {
+    "id": 807,
+    "offset": 24519,
+    "text": "The guru says, \"You are getting closer,my child,but this is hardly the essential ingredient for life,is it?\""
+  },
+  {
+    "id": 808,
+    "offset": 24581,
+    "text": "The guru looks and says \"Perrier...no Perrier.\" and returns it to you."
+  },
+  {
+    "id": 809,
+    "offset": 24623,
+    "text": "The guru seems displeased at your level of incompetence."
+  },
+  {
+    "id": 810,
+    "offset": 24655,
+    "text": "The snowman is trying hard to communicate in some way,but fails and seems even more downcast than before."
+  },
+  {
+    "id": 811,
+    "offset": 24713,
+    "text": "("
+  },
+  {
+    "id": 812,
+    "offset": 24715,
+    "text": "Can't you read?i've already told you that the undergrowth is far too thick and tangled to go that way."
+  },
+  {
+    "id": 813,
+    "offset": 24773,
+    "text": "The guards lead you into the palace courtyard for an audience with the king,who stands in front of you looking very pensive.he takes the note and studies it intently before giving you his reply:^\"Get out of my palace!\",he rants,his countenance ablaze with apoplectic fury. \"I will not give in to that evil lizard Kronos.\"^he screws the note up and stomps off in an abominable rage.the guards lift you off the ground and unceremoniously dump you outside the palace walls."
+  },
+  {
+    "id": 814,
+    "offset": 25037,
+    "text": "Kronos the magician zooms past on a circular stone platform that hovers above the ground,executes a steep,banked turn and glides to a halt in front of you.^\"Greetings,stranger\",Kronos says in a deep,rich voice."
+  },
+  {
+    "id": 815,
+    "offset": 25157,
+    "text": "\"I am having great trouble in finding someone to perform an extremely simple task and I wonder if you would help me out.if you deliver this sealed letter to King Erik of Kerovnia,you will be well rewarded when I next meet you on your travels and I would be forever indebted to you.\"^the magician then offers you a sealed note."
+  },
+  {
+    "id": 816,
+    "offset": 25339,
+    "text": "I can remove that pretty bangle,but my services do not come free of charge - I will exact a deed of service.if you kill the man who rides the horse with no legs and bring his dead body to my room in the northernmost mountain I will remove this wristband and set you free from all worldly bondage.i fully realise that this is a difficult task and so I will lend you some help in the form of this small chest.be careful,it is lethal when opened,so make sure that only he is the one to open it."
+  },
+  {
+    "id": 817,
+    "offset": 25604,
+    "text": "King Erik is an imbecile whose reason is clouded by tradition and emotion."
+  },
+  {
+    "id": 818,
+    "offset": 25646,
+    "text": "Evil is a necessary influence in a world of conflict,even if it is only there to enforce the definition of what is good."
+  },
+  {
+    "id": 819,
+    "offset": 25711,
+    "text": "One may only move according to the rules.the answer to that question would entail you breaking those rules - something for which I could never forgive myself."
+  },
+  {
+    "id": 820,
+    "offset": 25800,
+    "text": "^\"Ah,you have succeeded,noble adventurer.that is fine;now I have him,the snowman and you whom I will use to fulfil my deal with Lucifer.my plan has been a great success for I also have the princess and thus,her father's kingdom.\"^as he speaks,a cynical smile creeps across his face and his hand reaches inside one of the many folds in his cloak.^\"Now I must fulfil my promise to you.\""
+  },
+  {
+    "id": 821,
+    "offset": 26022,
+    "text": "His hand reappears and a wand is pointed at your head.glittering silver stars fly forth which sear through you leaving a trail of boiling flesh."
+  },
+  {
+    "id": 822,
+    "offset": 26101,
+    "text": "If it wasn't for the viscosity of air you would hit the water at about 140 mph,but as I'm feeling generous we'll say that air is quite viscous today and you only hit it at about 90 mph,but the impact still kills you (what a shame!)."
+  },
+  {
+    "id": 823,
+    "offset": 26239,
+    "text": "As you remove one of the rocks,the rest become unbalanced and start to tumble down the track,knocking you off the edge and down the mountainside where your bones are easily crushed as they bounce on the hard rock."
+  },
+  {
+    "id": 824,
+    "offset": 26355,
+    "text": "There is a snowman here who is blocking your entrance to the ice tower."
+  },
+  {
+    "id": 825,
+    "offset": 26394,
+    "text": "The snowman gets some snow from the ground and starts to rebuild himself."
+  },
+  {
+    "id": 826,
+    "offset": 26435,
+    "text": "The snowman has melted and is no longer blocking your way.however,he is slowly re-forming using snow from just outside the tower."
+  },
+  {
+    "id": 827,
+    "offset": 26508,
+    "text": "An adventurer in gleaming armour is here fighting a snowman.every time the sword hacks one of the snowman's limbs off,he rebuilds himself with snow from the surrounding area."
+  },
+  {
+    "id": 828,
+    "offset": 26604,
+    "text": "An adventurer in gleaming armour is here,riding a horse with no legs."
+  },
+  {
+    "id": 829,
+    "offset": 26642,
+    "text": "The horse draws his Magnum and says \"Go ahead,punk,make my day.\""
+  },
+  {
+    "id": 830,
+    "offset": 26683,
+    "text": "An adventurer in gleaming armour walks past you leading a horse with no legs."
+  },
+  {
+    "id": 831,
+    "offset": 26726,
+    "text": "Honest John the travelling salesman is here.he has a friendly air as he tries to sell you his goods from the back of a wooden cart pulled by a mangy old donkey.^\"Ah,here's a likely customer\",he says with a confident patter, \"Are you on a quest?\" and without waiting for an answer, \"Then you'll need to get kitted out and I've got just the things:"
+  },
+  {
+    "id": 832,
+    "offset": 26923,
+    "text": "some silver armour worthy of any true adventurer,"
+  },
+  {
+    "id": 833,
+    "offset": 26951,
+    "text": "a bottle of whisky distilled by the highly acclaimed Roobikyoub tribe of dwarfs,"
+  },
+  {
+    "id": 834,
+    "offset": 26999,
+    "text": "a bottle of Farthington's real ale (complete with twigs and sediment),"
+  },
+  {
+    "id": 835,
+    "offset": 27040,
+    "text": "some sparkling spring water from the exclusive Obakanga valley in southern Kerovnia,"
+  },
+  {
+    "id": 836,
+    "offset": 27090,
+    "text": "some iron rations for those peckish moments on dungeon journeys,"
+  },
+  {
+    "id": 837,
+    "offset": 27126,
+    "text": "and my price for these essential items of dungeon hardware is very reasonable;only^"
+  },
+  {
+    "id": 838,
+    "offset": 27172,
+    "text": "The shaft descends into the dark side of mankind."
+  },
+  {
+    "id": 839,
+    "offset": 27200,
+    "text": "It's a lovely,homely place.no-one could be more happy than if they lived there."
+  },
+  {
+    "id": 840,
+    "offset": 27247,
+    "text": "A very beautiful young girl.she's got just the right qualifications for the job I have in mind."
+  },
+  {
+    "id": 841,
+    "offset": 27304,
+    "text": "That dumb,stupid animal should be put to sleep."
+  },
+  {
+    "id": 842,
+    "offset": 27332,
+    "text": "He thinks he's a great hero but he hasn't seen my plans for him yet."
+  },
+  {
+    "id": 843,
+    "offset": 27370,
+    "text": "I don't accept credit even if it's good (it's a matter of principle)."
+  },
+  {
+    "id": 844,
+    "offset": 27411,
+    "text": "\"Thank you very much,sir.it was nice doing business with you.\""
+  },
+  {
+    "id": 845,
+    "offset": 27449,
+    "text": "As you pass,Honest John complains, \"Not going to buy anything,eh?well,you're hardly going to succeed in your quest without any equipment,are you?\""
+  },
+  {
+    "id": 846,
+    "offset": 27539,
+    "text": "Honest John swiftly extracts a knife from inside his boot and deftly places the point on your Adam's Apple.^\"I wouldn't try anything like that again\",he says menacingly and pushes you away."
+  },
+  {
+    "id": 847,
+    "offset": 27650,
+    "text": "You just about hear the whoosh of a knife cutting through air before it impales you in the neck.it takes a couple of minutes for your jugular vein to pump all the blood out of your body."
+  },
+  {
+    "id": 848,
+    "offset": 27754,
+    "text": "\"Hello again\",says Honest John, \"Come back to purchase something,have you?well,I can quite understand your amazement at the exemplary standard of my wares.\""
+  },
+  {
+    "id": 849,
+    "offset": 27850,
+    "text": "("
+  },
+  {
+    "id": 850,
+    "offset": 27852,
+    "text": "Honest John turns away,mumbling something about a wife and three kids to feed,then gets on his cart and sulks."
+  },
+  {
+    "id": 851,
+    "offset": 27914,
+    "text": "("
+  },
+  {
+    "id": 852,
+    "offset": 27916,
+    "text": "("
+  },
+  {
+    "id": 853,
+    "offset": 27918,
+    "text": "They are playing 'In the Mood' by Glen Miller.do de do de do de do de do de do doo BUP BAH."
+  },
+  {
+    "id": 854,
+    "offset": 27977,
+    "text": "The heat along this part of the river is too much for the horse,who slowly sinks lower and lower until his poncho drags in the lava,catching alight immediately.the horse bucks,throwing you into the molten rock and,seeing as you aren't Saltheart Foamfollower,your flesh melts and your bones char beyond recognition (even dental records would have no hope of helping to identify you)."
+  },
+  {
+    "id": 855,
+    "offset": 28189,
+    "text": "You stand about as much chance as a snowball in hell - they rip you to shreds and saute various parts of you in a large pan before devouring every last piece of succulent human flesh on your bones."
+  },
+  {
+    "id": 856,
+    "offset": 28296,
+    "text": "As you try to move forward all six sharp,shining scythes swing at approximately the same time causing your head to part company from the neck that has supported it for so many years (it's enough to make you cry - if you were still alive)."
+  },
+  {
+    "id": 857,
+    "offset": 28430,
+    "text": "The horse,in an attempted southern drawl,says \"My rider didn't like that.\" He swiftly draws his Magnum and fires in the same movement,filling you with lead."
+  },
+  {
+    "id": 858,
+    "offset": 28520,
+    "text": "The colours meld together forming a single new colour,white,that shines brilliantly."
+  },
+  {
+    "id": 859,
+    "offset": 28568,
+    "text": "The white colour splits into its three component parts;red,green and blue."
+  },
+  {
+    "id": 860,
+    "offset": 28610,
+    "text": "The three alchemists are sitting on the floor hotly debating who should go outside to get some dinner as they are scared that whoever leaves will sell the secret of turning lead into gold to the rest of the world and not cut the rest of them in on the deal."
+  },
+  {
+    "id": 861,
+    "offset": 28743,
+    "text": "Suddenly,the alchemists break off from their discussion as they notice you.one of them stands up and speaks, \"We are having a bit of a disagreement as to who should leave and get us all lunch.if you would be so kind as to do this for us we could turn any lead you have into ...gold.\""
+  },
+  {
+    "id": 862,
+    "offset": 28900,
+    "text": "The dragon looks at you and says, \"Ah,my lunch at last - some tasty human flesh.it's a bit of a mouthful but I suppose I'll be able to manage it.\""
+  },
+  {
+    "id": 863,
+    "offset": 28986,
+    "text": "The dragon picks you up in one of his fore-claws,dips you in a vat of oil and breathes flame over you.as you travel down his throat you hear him saying \"Mmmmm,I do like a nice piece of fried flesh for breakfast.\""
+  },
+  {
+    "id": 864,
+    "offset": 29106,
+    "text": "The dragon looks around,squinting all the time,and then says, \"I can't see anything so I'll just have to eat you instead.\""
+  },
+  {
+    "id": 865,
+    "offset": 29177,
+    "text": "\"Ah ha\",he says, \"I see them now.\" The dragon then proceeds to fry the thirteen hobbits before eating them,taking quite a while because frying hobbits when you are the size of a dragon is a very fiddly business."
+  },
+  {
+    "id": 866,
+    "offset": 29297,
+    "text": "As you walk past,the dragon says, \"Thank you for giving me those hobbits,O great wizard,they were delicious - but I would have liked that human as well - hobbits aren't all that filling.\""
+  },
+  {
+    "id": 867,
+    "offset": 29408,
+    "text": "\"Who is it?are you wearing a silver wristband?\""
+  },
+  {
+    "id": 868,
+    "offset": 29438,
+    "text": "\"I'm sorry but I can't let you in.come back later.\""
+  },
+  {
+    "id": 869,
+    "offset": 29471,
+    "text": "The band chirps up, \"Liar,liar.\""
+  },
+  {
+    "id": 870,
+    "offset": 29493,
+    "text": "("
+  },
+  {
+    "id": 871,
+    "offset": 29495,
+    "text": "whilst pointing his pike at you, \"Have you ever tried walking without any knees?\""
+  },
+  {
+    "id": 872,
+    "offset": 29543,
+    "text": "The boulder rolls out of the way,clearing the track."
+  },
+  {
+    "id": 873,
+    "offset": 29573,
+    "text": "The tomes tell of an ancient contract between Kronos and the Devil,giving Kronos his evil powers in return for his soul.when Kronos' mortal life expires,his soul must suffer the most horrendous agony for eternity.^you skip through a few paragraphs of small print and find a sub-clause near the end stating that Kronos can avoid this torture by exchanging three good souls for his own.^once read,the tomes crumble to nothing."
+  },
+  {
+    "id": 874,
+    "offset": 29808,
+    "text": "One of the guards swings his pike,deftly removing both your legs just above the knee in one fell swoop.before you can even try to walk,you bleed to death."
+  },
+  {
+    "id": 875,
+    "offset": 29895,
+    "text": "As you fall through the air you are blown into the side of the tower and knocked unconscious.your body then falls head first into the snow and you die of asphyxiation."
+  },
+  {
+    "id": 876,
+    "offset": 29987,
+    "text": "Unfortunately,the force of impact as you hit the solid floor is too much for your bones and they are irrevocably crushed.you quickly die from internal haemorrhaging."
+  },
+  {
+    "id": 877,
+    "offset": 30080,
+    "text": "Your flesh is boiled,and your body encased in stone forever.a future fossil hunter will probably find you and proclaim your skeleton to be one of the finest specimens of Neanderthal man."
+  },
+  {
+    "id": 878,
+    "offset": 30183,
+    "text": "Kronos waves his wand and you are knocked to the ground. \"That should teach you\",he says with conviction."
+  },
+  {
+    "id": 879,
+    "offset": 30244,
+    "text": "Kronos lets out a deep,guttural laugh as his defence shield (which surrounds him) does its job and protects him from any harm."
+  },
+  {
+    "id": 880,
+    "offset": 30316,
+    "text": "("
+  },
+  {
+    "id": 881,
+    "offset": 30318,
+    "text": "The snowman is reforming quite quickly.he is now half his original size and packing the snow on fast."
+  },
+  {
+    "id": 882,
+    "offset": 30376,
+    "text": "The paper wall tears easily,creating a large hole in the middle,beyond which is a deep chasm from which emanates the smell of sulphur."
+  },
+  {
+    "id": 883,
+    "offset": 30450,
+    "text": "Unfortunately,however,your momentum carries you through the gap and you plummet down the dark chasm to your death."
+  },
+  {
+    "id": 884,
+    "offset": 30516,
+    "text": "("
+  },
+  {
+    "id": 885,
+    "offset": 30518,
+    "text": "You can't get a grip on the slippery ice."
+  },
+  {
+    "id": 886,
+    "offset": 30542,
+    "text": "You slide round and round,getting faster and faster,reaching breakneck speed.at this point,you shoot off the end,hit the wall of the tower and break your neck."
+  },
+  {
+    "id": 887,
+    "offset": 30630,
+    "text": "The thin ice cracks and breaks under your combined weights,dropping you onto the hard ice below.your bones crush on impact with the floor,leaving you both in a crumpled,lifeless heap."
+  },
+  {
+    "id": 888,
+    "offset": 30733,
+    "text": "He is the present ruler of Kerovnia."
+  },
+  {
+    "id": 889,
+    "offset": 30754,
+    "text": "Do you know,he kept me there for ages so that he could get my father's kingdom - he isn't fit to be called a member of the human race."
+  },
+  {
+    "id": 890,
+    "offset": 30829,
+    "text": "He's my hero."
+  },
+  {
+    "id": 891,
+    "offset": 30839,
+    "text": "He's a lovely animal.a bit unfriendly at first,but once he trusts you he's alright and as loyal as any animal could be."
+  },
+  {
+    "id": 892,
+    "offset": 30906,
+    "text": "Two burly guards,armed with pikes,block your entrance."
+  },
+  {
+    "id": 893,
+    "offset": 30939,
+    "text": "which is blocked by a particularly large boulder."
+  },
+  {
+    "id": 894,
+    "offset": 30969,
+    "text": "From within,a voice says, \"Come in,my child,the way is clear.\""
+  },
+  {
+    "id": 895,
+    "offset": 31009,
+    "text": "Also,a small bowl,full of rice,is on the floor in front of the guru."
+  },
+  {
+    "id": 896,
+    "offset": 31049,
+    "text": "As you enter,he stands,bows to you and sits again."
+  },
+  {
+    "id": 897,
+    "offset": 31078,
+    "text": "There is a poncho slung over his back,a stetson on his head,a cheroot hanging out of his a mouth and he carries a Magnum handgun."
+  },
+  {
+    "id": 898,
+    "offset": 31149,
+    "text": "which has a piece of paper stuck on it at approximately head height."
+  },
+  {
+    "id": 899,
+    "offset": 31188,
+    "text": "past the hungry demons."
+  },
+  {
+    "id": 900,
+    "offset": 31202,
+    "text": "You can hear strains of music coming from the north exit."
+  },
+  {
+    "id": 901,
+    "offset": 31235,
+    "text": "("
+  },
+  {
+    "id": 902,
+    "offset": 31237,
+    "text": "("
+  },
+  {
+    "id": 903,
+    "offset": 31239,
+    "text": "("
+  },
+  {
+    "id": 904,
+    "offset": 31241,
+    "text": "looks you in the eye and says, \"What's up,Doc?\""
+  },
+  {
+    "id": 905,
+    "offset": 31272,
+    "text": "("
+  },
+  {
+    "id": 906,
+    "offset": 31274,
+    "text": "("
+  },
+  {
+    "id": 907,
+    "offset": 31276,
+    "text": "When I was at home I used to have a fresh rose,taken from the gardens,put on my bedside table every day."
+  },
+  {
+    "id": 908,
+    "offset": 31335,
+    "text": "("
+  },
+  {
+    "id": 909,
+    "offset": 31337,
+    "text": "It's a horrible place.i've been there for months without being able to have a proper wash and it's so cold,I almost froze to death."
+  },
+  {
+    "id": 910,
+    "offset": 31411,
+    "text": "He's very wise,I only wish he would have taken my father's offer to employ him as the King's royal adviser but he said he had no need of material goods - I can't understand it myself."
+  },
+  {
+    "id": 911,
+    "offset": 31514,
+    "text": "Overjoyed the princess says, \"At last,someone to rescue me!i knew my father wouldn't give in to Kronos.oh,how can I ever thank you?\""
+  },
+  {
+    "id": 912,
+    "offset": 31593,
+    "text": "A girl always loves her daddy and I'm no exception."
+  },
+  {
+    "id": 913,
+    "offset": 31624,
+    "text": "I heard Kronos tell him something when I was brought here and he seemed reluctant to obey,but for some reason he had to."
+  },
+  {
+    "id": 914,
+    "offset": 31690,
+    "text": "It's the only thing that saved me from Kronos,for that,at least,I'm grateful that my father made me wear it,but it's just so uncomfortable.i used to lie awake at night trying to work out the combination,but I haven't succeeded yet."
+  },
+  {
+    "id": 915,
+    "offset": 31821,
+    "text": "Well it's my home,what more can I say except that I'd like to get back there as quick as possible before Kronos finds out that I'm gone."
+  },
+  {
+    "id": 916,
+    "offset": 31901,
+    "text": "I don't know anything about that,you see I was knocked unconscious and teleported up here and I haven't seen anyone since."
+  },
+  {
+    "id": 917,
+    "offset": 31969,
+    "text": "You're getting very boring.can we get out of here because I'm sure Kronos will realize that I've escaped soon."
+  },
+  {
+    "id": 918,
+    "offset": 32033,
+    "text": "I used to spend every day of the summer in the gardens - they're just so beautiful."
+  },
+  {
+    "id": 919,
+    "offset": 32080,
+    "text": "He claims to know everything - the answer to life and all that rubbish but I think he's just a social nightmare waiting for the right time to happen."
+  },
+  {
+    "id": 920,
+    "offset": 32164,
+    "text": "He seems like quite a reasonable bloke to me - he's never done me any harm."
+  },
+  {
+    "id": 921,
+    "offset": 32206,
+    "text": "The best ruler Kerovnia's ever had - he sold me a trading permit at half price last year."
+  },
+  {
+    "id": 922,
+    "offset": 32256,
+    "text": "That's where King Erik lives - it isn't really his style but then it was built a long time ago (in the reign of Queen Jendah II if my memory serves me correctly)."
+  },
+  {
+    "id": 923,
+    "offset": 32351,
+    "text": "I've heard that she's been kidnapped by Kronos,but that's only gossip - it seems to me to be a bit out of character for him to do something like that."
+  },
+  {
+    "id": 924,
+    "offset": 32435,
+    "text": "Oh yes,I saw him ride past earlier on.i'm not sure where he was going but he looked very determined."
+  },
+  {
+    "id": 925,
+    "offset": 32491,
+    "text": "That abomination isn't a scratch on old Stumpy here (that's my donkey)."
+  },
+  {
+    "id": 926,
+    "offset": 32535,
+    "text": "Anyway,enough of this idle chit chat.are you going to buy anything or aren't you?if you don't want to,I've got plenty of other customers who'd be willing to purchase my wares."
+  },
+  {
+    "id": 927,
+    "offset": 32636,
+    "text": "Look,let's talk business,that's the only thing I understand."
+  },
+  {
+    "id": 928,
+    "offset": 32673,
+    "text": "The general public certainly are strange but I've never met anyone quite as bad as you."
+  },
+  {
+    "id": 929,
+    "offset": 32722,
+    "text": "I'm definitely going to vote for him."
+  },
+  {
+    "id": 930,
+    "offset": 32745,
+    "text": "You plummet down into the depths of the shaft which seems to be endless.your vision fails you in this thick blanket of darkness,but you can feel the air getting warmer and warmer the further down you fall.suddenly,you reach the bottom of the shaft and plunge into a blazing inferno where your body is swiftly burnt beyond any possible means of recognition."
+  },
+  {
+    "id": 931,
+    "offset": 32940,
+    "text": "The king is our ruler.well,anyway,he's got a lot more money than us."
+  },
+  {
+    "id": 932,
+    "offset": 32980,
+    "text": "The palace is what we guard during the day and where we sleep at night."
+  },
+  {
+    "id": 933,
+    "offset": 33019,
+    "text": "They are full of flowers that are very pretty."
+  },
+  {
+    "id": 934,
+    "offset": 33046,
+    "text": "She is the King's daughter."
+  },
+  {
+    "id": 935,
+    "offset": 33064,
+    "text": "He's in love with the princess and he's gone to rescue her."
+  },
+  {
+    "id": 936,
+    "offset": 33097,
+    "text": "The horse belongs to his master."
+  },
+  {
+    "id": 937,
+    "offset": 33115,
+    "text": "He sells things.i bought a bottomless vase from him once but it didn't work so I took it back and beat him up."
+  },
+  {
+    "id": 938,
+    "offset": 33178,
+    "text": "He's a very wise man who rules this kingdom with kindness and compassion,treating peasants and noblemen equally."
+  },
+  {
+    "id": 939,
+    "offset": 33241,
+    "text": "The palace is a fine place,constructed during the reign of Queen Jendah II.it is fit for a man of King Erik's high moral fibre."
+  },
+  {
+    "id": 940,
+    "offset": 33316,
+    "text": "She is the most beautiful creature in the world.nothing could mean more to me than to have her standing next to me."
+  },
+  {
+    "id": 941,
+    "offset": 33379,
+    "text": "The horse is my loyal companion and a great comfort to me in times of grief."
+  },
+  {
+    "id": 942,
+    "offset": 33421,
+    "text": "This is the most powerful handgun in the world,and would probably blow your head clean off,punk."
+  },
+  {
+    "id": 943,
+    "offset": 33477,
+    "text": "\"Hmm..\",and chews his cheroot thoughtfully."
+  },
+  {
+    "id": 944,
+    "offset": 33506,
+    "text": "He's my rider,punk."
+  },
+  {
+    "id": 945,
+    "offset": 33520,
+    "text": "Go ahead,punk,make my day."
+  },
+  {
+    "id": 946,
+    "offset": 33538,
+    "text": "I don't know,I really don't."
+  },
+  {
+    "id": 947,
+    "offset": 33557,
+    "text": "This is a present from Juroscia.my brother went there last year for his summer vacation."
+  },
+  {
+    "id": 948,
+    "offset": 33607,
+    "text": "What's it to you,punk?"
+  },
+  {
+    "id": 949,
+    "offset": 33623,
+    "text": "The only part of the palace I know is the stables and they're real swell."
+  },
+  {
+    "id": 950,
+    "offset": 33664,
+    "text": "It helps my image."
+  },
+  {
+    "id": 951,
+    "offset": 33676,
+    "text": "I have all I need in this hut - I have no use for any other material goods.keep it,my child,you may need it."
+  },
+  {
+    "id": 952,
+    "offset": 33737,
+    "text": "If the King sees us talking to you,we'll get done.so you'd better leave - and quickly."
+  },
+  {
+    "id": 953,
+    "offset": 33789,
+    "text": "You can't get a foothold on the trees - they are too slippery."
+  },
+  {
+    "id": 954,
+    "offset": 33824,
+    "text": "You try to hack your way through the undergrowth but it is no use and you are forced to turn back."
+  },
+  {
+    "id": 955,
+    "offset": 33879,
+    "text": "It looks a long way down and you haven't grown any wings lately."
+  },
+  {
+    "id": 956,
+    "offset": 33916,
+    "text": "The door is closed!"
+  },
+  {
+    "id": 957,
+    "offset": 33928,
+    "text": "There is a wall in your way!"
+  },
+  {
+    "id": 958,
+    "offset": 33945,
+    "text": "The terrain in that direction is too rocky."
+  },
+  {
+    "id": 959,
+    "offset": 33969,
+    "text": "I really don't feel like jumping down the mountainside at the moment - later,maybe?"
+  },
+  {
+    "id": 960,
+    "offset": 34018,
+    "text": "The lava doesn't look too inviting this morning."
+  },
+  {
+    "id": 961,
+    "offset": 34046,
+    "text": "There is a locked door in that direction."
+  },
+  {
+    "id": 962,
+    "offset": 34069,
+    "text": "("
+  },
+  {
+    "id": 963,
+    "offset": 34071,
+    "text": "The guards are standing in your way."
+  },
+  {
+    "id": 964,
+    "offset": 34092,
+    "text": "The six,sharp,shining scythes will remove your head if you try to go any further into the room."
+  },
+  {
+    "id": 965,
+    "offset": 34146,
+    "text": "You wake up on a sunny August morning with birds singing,and the air fresh and clear.however,your joints are stiff and you have not woken up in your bedroom as you would have expected.trying to recall what happened the night before,you manage to piece together a few brief glimpses to give the following account:^you were walking home,having just done your week's shopping at the supermarket,when you noticed a stranger in a white overcoat coming towards you.when he got very close you noticed that "
+  },
+  {
+    "id": 966,
+    "offset": 34424,
+    "text": "he was wearing glasses and had a thick,bushy beard.as he passed you he let out a hollow,cackling laugh and you felt a sharp blow on the back of your head.then you woke up.^you now notice that you are wearing a silver wristband which covers your forearm."
+  },
+  {
+    "id": 967,
+    "offset": 34565,
+    "text": "("
+  },
+  {
+    "id": 968,
+    "offset": 34567,
+    "text": "("
+  },
+  {
+    "id": 969,
+    "offset": 34569,
+    "text": "("
+  },
+  {
+    "id": 970,
+    "offset": 34571,
+    "text": "An ancient,evil place used exclusively by Kronos in recent times.at present,my beloved is held captive within those walls."
+  },
+  {
+    "id": 971,
+    "offset": 34641,
+    "text": "Howdy."
+  },
+  {
+    "id": 972,
+    "offset": 34647,
+    "text": "("
+  },
+  {
+    "id": 973,
+    "offset": 34649,
+    "text": "Kronos glides off on his stone platform,whistling to himself."
+  },
+  {
+    "id": 974,
+    "offset": 34684,
+    "text": "Kerovnia is a land of adventure,full of surprises and unexpected pleasures.you can only survive using your own wits and a lot of animal cunning.all the people who live here seem to be playing some sort of game with each other,but I have not yet figured out the rules."
+  },
+  {
+    "id": 975,
+    "offset": 34830,
+    "text": "Kronos gives up trying and disconsolately puts the note back into one of the many folds in his robe."
+  },
+  {
+    "id": 976,
+    "offset": 34885,
+    "text": "\"Look\",says Kronos,menacingly, \"Are you going to take this note or not?i'm getting very annoyed with you.it's a simple little job that will be well paid.i can't understand why you're hesitating.\"^he offers you the note for the second time."
+  },
+  {
+    "id": 977,
+    "offset": 35024,
+    "text": "The bottle smashes and the potion splashes onto Kronos's face,causing his skin to boil and bubble.he clutches his eyes and screams out in agony as the black liquid eats into his flesh.with one last defiant cry he slumps to the floor."
+  },
+  {
+    "id": 978,
+    "offset": 35152,
+    "text": "As the bottle soars through the air,the horse whips out his Magnum and,with a neat exhibition of hip-shooting,blows the bottle into a thousand tiny pieces."
+  },
+  {
+    "id": 979,
+    "offset": 35239,
+    "text": "("
+  },
+  {
+    "id": 980,
+    "offset": 35241,
+    "text": "The guru deftly catches the bottle in mid-flight and says, \"What caused you to perform in such an aggressive manner,my child?i am here to help,not to hinder.\" and he gives you back the bottle."
+  },
+  {
+    "id": 981,
+    "offset": 35351,
+    "text": "You miss and the bottle smashes into tiny pieces on the floor."
+  },
+  {
+    "id": 982,
+    "offset": 35385,
+    "text": "One of the guards tries to catch the bottle but it breaks in his hand causing him intense pain.the other guard leaps forward,brandishing his pike,and takes an almighty swing at you which severs your arm and cuts deep into your torso,just managing to penetrate your lung.you collapse on the floor and the guard takes another almighty swipe at your head,killing you instantly."
+  },
+  {
+    "id": 983,
+    "offset": 35589,
+    "text": "("
+  },
+  {
+    "id": 984,
+    "offset": 35591,
+    "text": "Life can be strange,wonderful,frightening,exhilarating and completely inexplicable.life is much more exciting if spent contemplating life itself.yet death brings an end to that contemplation;so,perhaps it is better not to think about life and just live it for it is a gift and should not be wasted.i cannot answer these questions and thus I come to the conclusion that I cannot answer life.i hope that satisfies you."
+  },
+  {
+    "id": 985,
+    "offset": 35820,
+    "text": "("
+  },
+  {
+    "id": 986,
+    "offset": 35822,
+    "text": "The adventurer looks a little nonplussed at your actions."
+  },
+  {
+    "id": 987,
+    "offset": 35854,
+    "text": "("
+  },
+  {
+    "id": 988,
+    "offset": 35856,
+    "text": "The princess is standing around waiting for you to take some decisive action."
+  },
+  {
+    "id": 989,
+    "offset": 35898,
+    "text": "The princess gets fed up with your futile attempts at rescue and rushes out of the door.you hear a shrill \"Wheeeeeeee!\" and then a sickening thud as she hits the floor of the ice tower."
+  },
+  {
+    "id": 990,
+    "offset": 35997,
+    "text": "The princess follows you."
+  },
+  {
+    "id": 991,
+    "offset": 36013,
+    "text": "I'm very sorry,I would love to talk some more but I must get back to my family.goodbye.^she then runs off towards the palace."
+  },
+  {
+    "id": 992,
+    "offset": 36087,
+    "text": "The adventurer leaps in front of you and says, \"Stand back,fair maid,I'll save you from this varlet.\" He then swiftly executes you and leaves you to the mercy of the vultures."
+  },
+  {
+    "id": 993,
+    "offset": 36188,
+    "text": "Ensure 'The Pawn' is in drive one."
+  },
+  {
+    "id": 994,
+    "offset": 36210,
+    "text": "^do you want to quit or restart (q/r) ?"
+  },
+  {
+    "id": 995,
+    "offset": 36237,
+    "text": "The magician takes one look at you and his face starts to boil:^\"Incompetent fool,I told you to bring me the adventurer!why have you not done so?begone,get out of my sight,and don't come back until you've killed him.\"^a single,yellow pyramid appears from the end of his fingertips as he reaches the height of his rage.it drifts across the room towards you,growing as it moves,enclosing you inside its walls.the whole world goes yellow for an instant and then..."
+  },
+  {
+    "id": 996,
+    "offset": 36495,
+    "text": "The demons are busy gorging themselves,making a lot of mess in the process."
+  },
+  {
+    "id": 997,
+    "offset": 36537,
+    "text": "One of the demons leans back from his meal in order to belch,and notices you hanging around."
+  },
+  {
+    "id": 998,
+    "offset": 36588,
+    "text": "("
+  },
+  {
+    "id": 999,
+    "offset": 36590,
+    "text": "Don't order me about.i'll do what I want,when I want,punk!^"
+  },
+  {
+    "id": 1000,
+    "offset": 36628,
+    "text": "The horse turns saying, \"Get on up.heyyy,you're good.d'you ever star in a cowboy movie?\"^"
+  },
+  {
+    "id": 1001,
+    "offset": 36684,
+    "text": "The horse stares you straight between the eyes,raises the magnum and blasts your head clean off.blowing down the end of the barrel,he says philosophically, \"A man's got to know his limitations\",turns away and leaves your body to rot"
+  },
+  {
+    "id": 1002,
+    "offset": 36813,
+    "text": "A voice from behind the door says, \"Here's a knocking indeed!if a man were porter of hell gate he should have old turning the key. \""
+  },
+  {
+    "id": 1003,
+    "offset": 36888,
+    "text": "Go ahead,try and kill me for you will fail.you see,I am already dead."
+  },
+  {
+    "id": 1004,
+    "offset": 36929,
+    "text": "\"I pray you,remember the porter.\""
+  },
+  {
+    "id": 1005,
+    "offset": 36950,
+    "text": "\"Thank you kindly,may God be with you.\""
+  },
+  {
+    "id": 1006,
+    "offset": 36977,
+    "text": "\"You are obviously not going to pay me for my services so,according to my contract,I'm allowed to kill you.\" As he says this,he smashes you over the head with an empty whisky bottle,knocking you out cold.he then throws your body into the 'everlasting' bonfire,killing you immediately."
+  },
+  {
+    "id": 1007,
+    "offset": 37140,
+    "text": "You manage to get past the dragon whilst he is enjoying his tasty little snack."
+  },
+  {
+    "id": 1008,
+    "offset": 37184,
+    "text": "The dragon finishes eating,turns round and spots you again. \"That was a tasty snack\",he says, \"and now for the main course.\""
+  },
+  {
+    "id": 1009,
+    "offset": 37255,
+    "text": "\"Look,we're getting very hungry and we promised to make you some gold if only you brought us something to eat.now,will you please get us some lunch?\""
+  },
+  {
+    "id": 1010,
+    "offset": 37341,
+    "text": "The alchemists gorge themselves on the lunch that you brought them.when they have finished one of them says, \"Thank you very much.now,if you have any lead that you wish to be turned into gold..\""
+  },
+  {
+    "id": 1011,
+    "offset": 37451,
+    "text": "The alchemists each grab a piece of lead and run out of separate exits,leaving you alone in their room."
+  },
+  {
+    "id": 1012,
+    "offset": 37507,
+    "text": "\"Thank you,that would be very kind of you.see you soon.\""
+  },
+  {
+    "id": 1013,
+    "offset": 37542,
+    "text": "^are you sure (y/n) ?"
+  },
+  {
+    "id": 1014,
+    "offset": 37558,
+    "text": "The three alchemists grab you,one going for your legs,one going for your neck and one for your head.they pick you up off the floor and (literally) throw you outside."
+  },
+  {
+    "id": 1015,
+    "offset": 37651,
+    "text": "\"Hello again.where is this lunch then?\""
+  },
+  {
+    "id": 1016,
+    "offset": 37676,
+    "text": "\"What do I want with this rubbish?take it back,I couldn't sell it in a million years.\""
+  },
+  {
+    "id": 1017,
+    "offset": 37729,
+    "text": "The terrible eyes seem to be speaking to you in some sort of empathic transmission.it takes you a while to figure out what they are trying to say but eventually you get the message - they are saying \"Hello\"."
+  },
+  {
+    "id": 1018,
+    "offset": 37842,
+    "text": "\"I will remove that wristband for you,but I need a sacrifice - that of the soul of the magician Kronos- no other will do.this is a difficult task,for Kronos is a very powerful mortal,and so I will aid you in this quest.this potion is your aid- you will not be able to open it,but be extremely careful with it,for the bottle is made of the finest crystal and is very brittle."
+  },
+  {
+    "id": 1019,
+    "offset": 38050,
+    "text": "\"Thank you very much - you are a very reasonable mortal,unlike many of the others I have met.i will now remove your wristband to keep my side of the bargain- consider yourself free from bondage.and now,I will say goodbye and I hope that I may see you after your inevitable mortal end,for you are truly a good disciple.\""
+  },
+  {
+    "id": 1020,
+    "offset": 38230,
+    "text": "\"Death will now reign,for you have not brought me Kronos as I commanded.judgement has been passed and you must die\".you are cast into the everlasting bonfire of hell where you are tortured by fire for about twenty seconds,after which,you die."
+  },
+  {
+    "id": 1021,
+    "offset": 38366,
+    "text": "Now you must leave this land of the dead and return to that of the living where I hope you will do my work well until I call again.farewell.\" A bolt of fire issues forth from the eyes and..."
+  },
+  {
+    "id": 1022,
+    "offset": 38473,
+    "text": "The dragon squints at you,thinks for a moment and then bellows \"Wait a minute,you aren't Kronos.he was a little bit taller and a little greyer round the temples.\""
+  },
+  {
+    "id": 1023,
+    "offset": 38564,
+    "text": "("
+  },
+  {
+    "id": 1024,
+    "offset": 38566,
+    "text": "Auld Nick equivocates with everything,even me - You don't think I do this out of choice,do you?"
+  },
+  {
+    "id": 1025,
+    "offset": 38625,
+    "text": "'Tis a place for the damned,fit for no mortal or any who has ever done good.the rewards are few here and the punishments many."
+  },
+  {
+    "id": 1026,
+    "offset": 38693,
+    "text": "("
+  },
+  {
+    "id": 1027,
+    "offset": 38695,
+    "text": "Evil is everywhere and sometimes cannot be avoided.as Oscar Wilde said, \"I can resist everything except temptation.\" and that is true of my own good self."
+  },
+  {
+    "id": 1028,
+    "offset": 38783,
+    "text": "Drink,sir,is a great provoker of three things - nose-painting,sleep,and urine.lechery,sir,it provokes and unprovokes:it provokes the desire but takes away the performance.therefore much drink may be said to be an equivocator with lechery:it makes him and it mars him;it sets him on and it takes him off;it persuades him and it disheartens him,makes him stand to and not stand to;in conclusion,equivocates him in sleep and giving him the lie,leaves him."
+  },
+  {
+    "id": 1029,
+    "offset": 39037,
+    "text": "That is the flue for the everlasting bonfire."
+  },
+  {
+    "id": 1030,
+    "offset": 39063,
+    "text": "Lead is a dull,grey metal that we can turn into valuable gold."
+  },
+  {
+    "id": 1031,
+    "offset": 39099,
+    "text": "Gold is an extremely precious metal for which we have sacrificed many years of our lives."
+  },
+  {
+    "id": 1032,
+    "offset": 39150,
+    "text": "Alchemy is a noble profession,not to be dismissed lightly."
+  },
+  {
+    "id": 1033,
+    "offset": 39184,
+    "text": "He seemed a strange fellow to us - we've never met anyone quite like him."
+  },
+  {
+    "id": 1034,
+    "offset": 39225,
+    "text": "That animal said some very violent things to all of us."
+  },
+  {
+    "id": 1035,
+    "offset": 39256,
+    "text": "It is a trivial part of our great experiment to turn lead into gold."
+  },
+  {
+    "id": 1036,
+    "offset": 39293,
+    "text": "It seems to be some sort of potent alkali that would kill any human."
+  },
+  {
+    "id": 1037,
+    "offset": 39331,
+    "text": "He's an employee of mine - very loyal I might add."
+  },
+  {
+    "id": 1038,
+    "offset": 39362,
+    "text": "A foolish man who thinks that people will bow to his good-nature and let him be their master."
+  },
+  {
+    "id": 1039,
+    "offset": 39414,
+    "text": "I would like her to meet me some day,but I fear she will not have the pleasure."
+  },
+  {
+    "id": 1040,
+    "offset": 39458,
+    "text": "His philosophy makes a mockery of a fine physique - I could do great things for him."
+  },
+  {
+    "id": 1041,
+    "offset": 39508,
+    "text": "He is a neutral observer in this game of life.his advice could be well heeded by both sides."
+  },
+  {
+    "id": 1042,
+    "offset": 39559,
+    "text": "\"Knock,knock,knock!who's there i'the name of Belzebub?here's a farmer that hanged himself on the expectation of plenty.come in time!have napkins enow about you;here you'll sweat for't.\""
+  },
+  {
+    "id": 1043,
+    "offset": 39672,
+    "text": "\"Knock,knock!who's there in the other devil's name?faith,here's an equivocator that could swear in both the scales against either scale,who committed treason enough for God's sake,yet could not equivocate to heaven.o,come in,equivocator.\""
+  },
+  {
+    "id": 1044,
+    "offset": 39810,
+    "text": "\"Knock,knock,knock!who's there?faith,here's an English tailor come hither for stealing out of a French hose.come in,tailor;here you may roast your goose.\""
+  },
+  {
+    "id": 1045,
+    "offset": 39903,
+    "text": "\"Knock,knock!never at quiet!what are you? - But this place is too cold for hell.i'll devil-porter it no further.i had thought to have let in some of all professions that go the primrose way to the everlasting bonfire.\"^finally,the porter opens the gate."
+  },
+  {
+    "id": 1046,
+    "offset": 40048,
+    "text": "Is one of my proudest creations - though he has strayed from his teaching somewhat."
+  },
+  {
+    "id": 1047,
+    "offset": 40094,
+    "text": "Kronos did well with that one - imprisoning him in the body of a snowman - I would have been proud of myself if I had thought of that."
+  },
+  {
+    "id": 1048,
+    "offset": 40170,
+    "text": "I never could understand scientists - striving for that all important goal when going to a good party in Asgard would be much more fun."
+  },
+  {
+    "id": 1049,
+    "offset": 40246,
+    "text": "Oh,there are plenty of those around here.i have a lot of trouble keeping them in check - all they want to do is eat."
+  },
+  {
+    "id": 1050,
+    "offset": 40310,
+    "text": "From behind the door comes an angry shout, \"Will you stop knocking and answer me?\""
+  },
+  {
+    "id": 1051,
+    "offset": 40360,
+    "text": "ignores you and continues to laugh."
+  },
+  {
+    "id": 1052,
+    "offset": 40380,
+    "text": "The dragon is a very impressive creature,I can't wait for the day that he sits by my throne."
+  },
+  {
+    "id": 1053,
+    "offset": 40432,
+    "text": "Kronos,yes,I think I would make him the Himmler of Hell."
+  },
+  {
+    "id": 1054,
+    "offset": 40468,
+    "text": "He's in an election in Kerovnia if my memory serves me correctly.i never vote in elections,they just aren't important - it's the philosphies and the souls that count."
+  },
+  {
+    "id": 1055,
+    "offset": 40560,
+    "text": "That's the place Kronos uses to hold his captives.it serves its purpose well."
+  },
+  {
+    "id": 1056,
+    "offset": 40604,
+    "text": "Good isn't worth the effort it takes."
+  },
+  {
+    "id": 1057,
+    "offset": 40626,
+    "text": "Evil is easy to perform and gives great pleasure - can there be anything wrong with that?"
+  },
+  {
+    "id": 1058,
+    "offset": 40677,
+    "text": "Hell is my home and I love it.i just wish I could share my happiness with everyone."
+  },
+  {
+    "id": 1059,
+    "offset": 40726,
+    "text": "That is where that fool,Erik,lives.i cannot understand how peasants can relate to this King who lives in a home that they themselves could not afford in an eternity of hard toil."
+  },
+  {
+    "id": 1060,
+    "offset": 40823,
+    "text": "Kerovnia is one of the lands in which I have great influence,though many would deny it."
+  },
+  {
+    "id": 1061,
+    "offset": 40872,
+    "text": "The lava comes from my personal central heating system - the everlasting bonfire."
+  },
+  {
+    "id": 1062,
+    "offset": 40918,
+    "text": "The gnomes are treated as inferiors on earth,but not here - they are treated with equal contempt."
+  },
+  {
+    "id": 1063,
+    "offset": 40970,
+    "text": "cyan"
+  },
+  {
+    "id": 1064,
+    "offset": 40974,
+    "text": "^place saved game microdrive in drive two.^game no. (0-7)?"
+  },
+  {
+    "id": 1065,
+    "offset": 41015,
+    "text": "yellow"
+  },
+  {
+    "id": 1066,
+    "offset": 41020,
+    "text": "Heyyy,this is heavy censorship!"
+  },
+  {
+    "id": 1067,
+    "offset": 41040,
+    "text": "magenta"
+  },
+  {
+    "id": 1068,
+    "offset": 41045,
+    "text": "Goodness,gracious,great balls of fire!"
+  },
+  {
+    "id": 1069,
+    "offset": 41069,
+    "text": " but quickly return to their original form."
+  },
+  {
+    "id": 1070,
+    "offset": 41094,
+    "text": "They mingle a little,suggesting "
+  },
+  {
+    "id": 1071,
+    "offset": 41113,
+    "text": "As you approach him,one of the great balls of fire he was singing about engulfs you,turning you into instant charcoal."
+  },
+  {
+    "id": 1072,
+    "offset": 41179,
+    "text": "He takes the drink,knocks it back in one and says, \"Cheers,pal.i needed that- it's a bit hot down here.\""
+  },
+  {
+    "id": 1073,
+    "offset": 41240,
+    "text": "I do not take part in the petty politics of this country,and I have only contempt for those who do."
+  },
+  {
+    "id": 1074,
+    "offset": 41295,
+    "text": "Getting drunk is no way to play this game!"
+  },
+  {
+    "id": 1075,
+    "offset": 41320,
+    "text": "One of the floorboards seems quite loose."
+  },
+  {
+    "id": 1076,
+    "offset": 41344,
+    "text": "("
+  },
+  {
+    "id": 1077,
+    "offset": 41346,
+    "text": "("
+  },
+  {
+    "id": 1078,
+    "offset": 41348,
+    "text": "("
+  },
+  {
+    "id": 1079,
+    "offset": 41350,
+    "text": "It's not that sort of note."
+  },
+  {
+    "id": 1080,
+    "offset": 41366,
+    "text": "Your score at the moment is "
+  },
+  {
+    "id": 1081,
+    "offset": 41382,
+    "text": "Fergs are what you must pay me to obtain any of the wondrous items on my cart."
+  },
+  {
+    "id": 1082,
+    "offset": 41426,
+    "text": "Fergs are the unit of currency of the land of Kerovnia."
+  },
+  {
+    "id": 1083,
+    "offset": 41458,
+    "text": "What the ferg in hell are you talking about."
+  },
+  {
+    "id": 1084,
+    "offset": 41484,
+    "text": "I wouldn't vote for him if he paid me."
+  },
+  {
+    "id": 1085,
+    "offset": 41507,
+    "text": "Fergs are a symbol of the kindness of our great kings.they were the ones who gave us money and so we call the money fergs after our first and greatest king - King Randolph Ferg the Fearless."
+  },
+  {
+    "id": 1086,
+    "offset": 41613,
+    "text": "Oh,I've got lots of those at home."
+  },
+  {
+    "id": 1087,
+    "offset": 41635,
+    "text": "I have no use for them my child,they are an instrument of the devil."
+  },
+  {
+    "id": 1088,
+    "offset": 41673,
+    "text": "hmm.."
+  },
+  {
+    "id": 1089,
+    "offset": 41678,
+    "text": "yawns,not appearing interested"
+  },
+  {
+    "id": 1090,
+    "offset": 41695,
+    "text": "is getting impatient."
+  },
+  {
+    "id": 1091,
+    "offset": 41708,
+    "text": "is becoming bored."
+  },
+  {
+    "id": 1092,
+    "offset": 41720,
+    "text": "You cannot cross the line as the items you are carrying seem to hold you back."
+  },
+  {
+    "id": 1093,
+    "offset": 41763,
+    "text": "Unfortunately,there is a massive boulder in your way."
+  },
+  {
+    "id": 1094,
+    "offset": 41794,
+    "text": "There is a big pile of rocks blocking your path."
+  },
+  {
+    "id": 1095,
+    "offset": 41823,
+    "text": "There is no way into the tower from here."
+  },
+  {
+    "id": 1096,
+    "offset": 41846,
+    "text": "Your feet can't get a grip on the slippery ice."
+  },
+  {
+    "id": 1097,
+    "offset": 41873,
+    "text": "There are no more footholds for climbing in that direction."
+  },
+  {
+    "id": 1098,
+    "offset": 41906,
+    "text": ",between fits of laughter"
+  },
+  {
+    "id": 1099,
+    "offset": 41921,
+    "text": "("
+  },
+  {
+    "id": 1100,
+    "offset": 41923,
+    "text": "Dear,dear,reading someone else's mail eh? - The strong magic which created the note quickly frazzlesfieefet h u mind,reducing you (if that is possible) to an idiot.your unthinking brain continues,until it reaches the punchline..."
+  },
+  {
+    "id": 1101,
+    "offset": 42055,
+    "text": "Together the hoe and the rake are strong enough to move the boulder.using all your strength the boulder crunches slowly to one side"
+  },
+  {
+    "id": 1102,
+    "offset": 42125,
+    "text": "A dark forbidding opening is revealed leading down..."
+  },
+  {
+    "id": 1103,
+    "offset": 42157,
+    "text": ",under it you discover a wooden key."
+  },
+  {
+    "id": 1104,
+    "offset": 42178,
+    "text": "But Hank Marvin isn't here!"
+  },
+  {
+    "id": 1105,
+    "offset": 42197,
+    "text": " - revealing a path to the northwest."
+  },
+  {
+    "id": 1106,
+    "offset": 42218,
+    "text": "Your weight is too much for the wall,it tears and you find yourself falling."
+  },
+  {
+    "id": 1107,
+    "offset": 42261,
+    "text": "The wall is not very comfortable"
+  },
+  {
+    "id": 1108,
+    "offset": 42280,
+    "text": "Maybe you should open the window first..."
+  },
+  {
+    "id": 1109,
+    "offset": 42305,
+    "text": "The princess intervenes,pleading with you not to enter the cave.on reflection,you agree and turn back."
+  },
+  {
+    "id": 1110,
+    "offset": 42362,
+    "text": "\"You don't want to go in there!\" screams the princess,then drags you south."
+  },
+  {
+    "id": 1111,
+    "offset": 42406,
+    "text": "The princess won't let you."
+  },
+  {
+    "id": 1112,
+    "offset": 42423,
+    "text": "Unfortunately the lift has not yet arrived,so you step out into empty space..."
+  },
+  {
+    "id": 1113,
+    "offset": 42468,
+    "text": "As you step from the lift part of the roof collapses,"
+  },
+  {
+    "id": 1114,
+    "offset": 42498,
+    "text": " making rather a mess of your unprotected skull."
+  },
+  {
+    "id": 1115,
+    "offset": 42525,
+    "text": " fortunately your hard hat completely protects your delicate head."
+  },
+  {
+    "id": 1116,
+    "offset": 42562,
+    "text": "The shaft has collapsed"
+  },
+  {
+    "id": 1117,
+    "offset": 42576,
+    "text": "You'll have to drop everything to climb up."
+  },
+  {
+    "id": 1118,
+    "offset": 42603,
+    "text": "In the distance you hear Kronos chuckle.^the platform slowly rises,squashing you flat against the cave roof."
+  },
+  {
+    "id": 1119,
+    "offset": 42666,
+    "text": "The platform bucks as you step on it,throwing you back into the workshop."
+  },
+  {
+    "id": 1120,
+    "offset": 42709,
+    "text": "As you step on it the platform issues a mechanical groan."
+  },
+  {
+    "id": 1121,
+    "offset": 42741,
+    "text": "The platform accelerates downwards at an incredible rate,leaving your stomach battling with your tonsils and your feet wondering if gravity might return.abruptly the platform slows its descent,halts and dumps you in a disheveled heap.it then departs - whistling to itself."
+  },
+  {
+    "id": 1122,
+    "offset": 42891,
+    "text": "As you enter the light you are carrying is reflected back from every direction,forcing you to return lest you be blinded."
+  },
+  {
+    "id": 1123,
+    "offset": 42958,
+    "text": "He takes the chest,holds it at arms length and cautiously opens it.as it is opened a faint vapour flows from it,down the adventurers arm and envelops him.gradually the vapour grows denser until his grimacing face is no longer visible.when the vapour clears the adventurer's body is lying on the ground."
+  },
+  {
+    "id": 1124,
+    "offset": 43123,
+    "text": "The devil's eyes turn on you,showing a hint of gratitude mixed with a patronising condemnation of your weakness of spirit.imperceptibly,the silver wristband falls to the ground and melts into a blob of useless metal in a matter of seconds.^the devil signals you to leave the chamber,your contract fulfilled."
+  },
+  {
+    "id": 1125,
+    "offset": 43293,
+    "text": "The devil's face turns into a ferocious scowl. \"I see you have failed,mortal.\" he booms.you find yourself lifted off the ground,turned upside down and a noose placed around your ankles.the devil rises from his throne and plucks your puny body from the air in his immense hand.slowly,he puts your head into his mouth and bites into the jugular,gracefully supping at the warm blood before finally slicing through your neck.the rest of your carcass is left for the demons to fight over."
+  },
+  {
+    "id": 1126,
+    "offset": 43560,
+    "text": "Alone it is not strong enough,you give up before it breaks."
+  },
+  {
+    "id": 1127,
+    "offset": 43594,
+    "text": "^the adventurer has just left"
+  },
+  {
+    "id": 1128,
+    "offset": 43612,
+    "text": "^an adventurer has just arrived"
+  },
+  {
+    "id": 1129,
+    "offset": 43631,
+    "text": ",leading a horse"
+  },
+  {
+    "id": 1130,
+    "offset": 43641,
+    "text": ",riding a horse"
+  },
+  {
+    "id": 1131,
+    "offset": 43650,
+    "text": "Using all your strength,you just manage to shift the pedestal a little.below it you can now see a small niche."
+  },
+  {
+    "id": 1132,
+    "offset": 43712,
+    "text": "When you pick it up the snow immediately melts,dripping away through your fingers."
+  },
+  {
+    "id": 1133,
+    "offset": 43760,
+    "text": "As you enter the room the magician stares at you"
+  },
+  {
+    "id": 1134,
+    "offset": 43786,
+    "text": ",with a dismissive wave of his arm he raises his wand and reduces your being to vapour."
+  },
+  {
+    "id": 1135,
+    "offset": 43834,
+    "text": "As you open the chest,a faint vapour flows down your arms and engulfs your body,blinding and paralysing you before you asphyxiate."
+  },
+  {
+    "id": 1136,
+    "offset": 43909,
+    "text": "they crumble to nothing."
+  },
+  {
+    "id": 1137,
+    "offset": 43924,
+    "text": "In the distance you hear a faint whirring of machinery."
+  },
+  {
+    "id": 1138,
+    "offset": 43955,
+    "text": "With a great deal of groaning and grinding the lift ascends."
+  },
+  {
+    "id": 1139,
+    "offset": 43989,
+    "text": "Slowly the lift descends,making extremely unhealthy mechanical noises."
+  },
+  {
+    "id": 1140,
+    "offset": 44031,
+    "text": "The aerosoul begins to make a violent sucking noise and the adventurer's face takes on an expression of severe torture.his body twitches and a shrieking voice cries \"Leave me to rest!\" Then there is a horrible wrenching sound and peace finally returns."
+  },
+  {
+    "id": 1141,
+    "offset": 44169,
+    "text": "The aerosoul hisses,slowly sucking the soul from the adventurer's distraught body.the adventurer's skin crawls,trying to claw back the soul which is gradually being wrenched from its clutches."
+  },
+  {
+    "id": 1142,
+    "offset": 44278,
+    "text": "Kronos and his soul have now departed to set up a comfortable two-up-two-down cottage in Inferno street on the 66th plane of hell."
+  },
+  {
+    "id": 1143,
+    "offset": 44353,
+    "text": "The aerosoul quickly devours the scarred soul of the evil magician with little resistance."
+  },
+  {
+    "id": 1144,
+    "offset": 44403,
+    "text": "The aerosoul makes a strained sucking noise,but nothing else happens."
+  },
+  {
+    "id": 1145,
+    "offset": 44442,
+    "text": "The aerosoul sucks vigourously."
+  },
+  {
+    "id": 1146,
+    "offset": 44461,
+    "text": "The aerosoul sucks gently."
+  },
+  {
+    "id": 1147,
+    "offset": 44477,
+    "text": "The band refuses to be manipulated in such a way."
+  },
+  {
+    "id": 1148,
+    "offset": 44505,
+    "text": "The wall breaks easily,allowing the river water to flood into the chamber,sweeping you down the shaft with it."
+  },
+  {
+    "id": 1149,
+    "offset": 44567,
+    "text": "It works! - The book opens!"
+  },
+  {
+    "id": 1150,
+    "offset": 44586,
+    "text": "The cold gets too much.you fall into the snow and slump into unconsciousness.within a couple of minutes you die of hypothermia and exposure (not to mention the frostbite). "
+  },
+  {
+    "id": 1151,
+    "offset": 44682,
+    "text": "You are starting to feel very cold up here."
+  },
+  {
+    "id": 1152,
+    "offset": 44706,
+    "text": "Your extremities are in danger of becoming frostbitten."
+  },
+  {
+    "id": 1153,
+    "offset": 44738,
+    "text": "Your whole body is shaking with intense cold.it is becoming difficult to breathe and you feel very weary."
+  },
+  {
+    "id": 1154,
+    "offset": 44798,
+    "text": "Pointing at the silver wristband he says,"
+  },
+  {
+    "id": 1155,
+    "offset": 44822,
+    "text": "The whirring stops and there is a loud 'clunk' as the lift arrives."
+  },
+  {
+    "id": 1156,
+    "offset": 44860,
+    "text": "In the distance you hear a dull 'thud'."
+  },
+  {
+    "id": 1157,
+    "offset": 44883,
+    "text": "Kronos's body is sizzling away,the black liquid slowly devouring his flesh."
+  },
+  {
+    "id": 1158,
+    "offset": 44930,
+    "text": "The liquid is now gnawing away at Kronos's bones,the last remnants of his existence."
+  },
+  {
+    "id": 1159,
+    "offset": 44978,
+    "text": "There is nothing left of Kronos now except an ugly memory and a pile of clothes on the floor."
+  },
+  {
+    "id": 1160,
+    "offset": 45030,
+    "text": "They are deeply engrossed in an argument about where to spend the night."
+  },
+  {
+    "id": 1161,
+    "offset": 45069,
+    "text": "As you enter the room,a bunch of bleary eyed,extremely tired looking programmers literally fall out of the door.one,looking particularly harrassed,hands you a listing and says \"Fix this will you? - We're off to the pub to celebrate someone finishing this game..\" "
+  },
+  {
+    "id": 1162,
+    "offset": 45219,
+    "text": "Unfortunately it is too loud to tell what's being played"
+  },
+  {
+    "id": 1163,
+    "offset": 45251,
+    "text": "Hanging from a hook is a bright yellow hard hat."
+  },
+  {
+    "id": 1164,
+    "offset": 45280,
+    "text": "Ah,a Pink Floyd fan eh?"
+  },
+  {
+    "id": 1165,
+    "offset": 45298,
+    "text": "That certainly didn't agree with you!in great agony,you slump to the ground clutching your abdomen - to no avail however,as you soon die."
+  },
+  {
+    "id": 1166,
+    "offset": 45376,
+    "text": "You begin to feel quite poorly."
+  },
+  {
+    "id": 1167,
+    "offset": 45395,
+    "text": "Suddenly you are gripped by a terrible pain in your stomach.maybe it was something you ate?"
+  },
+  {
+    "id": 1168,
+    "offset": 45448,
+    "text": " from a possible 350."
+  },
+  {
+    "id": 1169,
+    "offset": 45465,
+    "text": "The bridge creaks whenever it sways."
+  },
+  {
+    "id": 1170,
+    "offset": 45487,
+    "text": "The Pawn - Copyright (c) 1985,1986 Magnetic Scrolls Ltd.^version 2.3^"
+  },
+  {
+    "id": 1171,
+    "offset": 45550,
+    "text": "The Pawn was created by Magnetic Scrolls,special thanks to Rob Steggles for the literary prowess,Tony Lambert for the Silly Room,and Nick for his (constructive) criticism."
+  },
+  {
+    "id": 1172,
+    "offset": 45657,
+    "text": "Have you got a photographic memory?If you have you will find the following question to be very easy.If you haven't please find your novella that came with the game called \"A tale of Kerovnia\".^please turn to Page "
+  },
+  {
+    "id": 1173,
+    "offset": 45782,
+    "text": " then find line "
+  },
+  {
+    "id": 1174,
+    "offset": 45791,
+    "text": "Thank you - now back to the plot...."
+  },
+  {
+    "id": 1175,
+    "offset": 45815,
+    "text": ".^now please enter this word.you have three chances to get it right."
+  },
+  {
+    "id": 1176,
+    "offset": 45853,
+    "text": " (please note that lines start at 1, 'chapter' lines are included,but blank lines are not.) and count to word "
+  },
+  {
+    "id": 1177,
+    "offset": 45915,
+    "text": "Please remove 'The Pawn' disk and switch off.^"
+  },
+  {
+    "id": 1178,
+    "offset": 45945,
+    "text": "^please enter word : "
+  },
+  {
+    "id": 1179,
+    "offset": 45958,
+    "text": "^sorry,please try again."
+  },
+  {
+    "id": 1180,
+    "offset": 45973,
+    "text": ""
+  }
+]

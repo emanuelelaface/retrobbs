@@ -1248,6 +1248,7 @@ def GetTerminalFeatures(conn:Connection, display = True):
                 if res['PCM'] != None:
                     bits = b[res['PCM']&3]
         conn.SendTML(f'<FORMAT>{grey}PCM audio samplerate <YELLOW>{bits}bit {conn.samplerate}Hz<BR></FORMAT>')
+    conn.QueryFeature(TT.SET_CRSR)  # Get this out of the way
     time.sleep(0.5)
 
 ###################
@@ -1339,7 +1340,7 @@ RUNNING UNDER:<BR>
                 conn.SendTML('Please use RETROTERM v0.13 or posterior<BR> For the latest version visit<BR>WWW.PASTBYTES.COM/RETROTERM<BR><WHITE>')
                 conn.connected = False
         else:
-            conn.SendTML(   '<FORMAT><BR>FOR THE BEST EXPERIENCE, THIS BBS REQUIRES A TERMINAL COMPATIBLE WITH TURBO56K 0.3 OR NEWER.<BR>'
+            conn.SendTML(   '<LOWER><FORMAT><BR>FOR THE BEST EXPERIENCE, THIS BBS REQUIRES A TERMINAL COMPATIBLE WITH TURBO56K 0.3 OR NEWER.<BR>'
                             'FOR THE LATEST VERSION VISIT<BR>WWW.PASTBYTES.COM/RETROTERM<BR><BR></FORMAT>')
             conn.Flush(1)
             encoders = []

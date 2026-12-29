@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Temporary files, caches and logs
+/tmp/*
+!/tmp/readme.txt
+/.cache.sqlite*
+/turbomodem_debug.txt
+nohup.out
+*.log
+
+# Private: user accounts, messages and saved games
+/bbsfiles/db.json*
+/bbsfiles/pawn-saves/
+
+# Copies kept by the installers
+*.pre-esspos
+*.pre-lighthouse
+*.pre-pawn
+
+# Built by accelera_pawn.py for one machine only
+/plugins/pawn/*.dll
+/plugins/pawn/*.dylib
+/plugins/pawn/*.so
+
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
