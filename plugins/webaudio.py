@@ -342,6 +342,9 @@ def plugFunction(conn:connection.Connection,url,image,title):
         conn.SendTML('<SPINNER>')
 
         #pcm_stream,skey = AStreams.new(sURL,conn.samplerate, conn.id)
+        from common import omega_sid
+        if omega_sid.offer(conn, sURL, ss):
+            return
         pcm_stream = AA.PcmStream(sURL,conn.samplerate,b'RETROTERM-M38' not in conn.TermString, ss)
         CHUNK = 1<<int(conn.samplerate*1.5).bit_length()
         t0 = time.time()

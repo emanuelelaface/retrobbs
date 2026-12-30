@@ -958,6 +958,7 @@ def EditUser(conn:Connection):
 ###################################
 def RTermSetup(conn:Connection):
 
+    from common import omega_sid
     def print_features():
         b = [1,4,8,16]
 
@@ -965,6 +966,8 @@ def RTermSetup(conn:Connection):
             client = conn.encoder.clients.get(conn.TermString.split(b' ')[0].split(b'-')[1],'Retroterm compatible')
         else:
             client = 'Retroterm 64'
+            if omega_sid.enabled(conn):
+                client = 'OmegaTerm UCI'
         conn.SendTML(f'<HLCOLOR> Client:<TXTCOLOR> {client}<BR><HLCOLOR> Turbo56K version:<TXTCOLOR> {conn.T56KVer}<BR><BR>')
         bits = 4
         if conn.QueryFeature(TT.QUERYCLIENT) < 128:    # Check client subsystems if available
@@ -1005,6 +1008,8 @@ def RTermSetup(conn:Connection):
                         elif i == 'PCM':
                             if p != None:
                                 bits = b[rval&3]
+                        if i == 'PCM' and omega_sid.enabled(conn):
+                            rval = omega_sid.LABEL
                         conn.SendTML(f'<WRNCOLOR>{i}: <TXTCOLOR>{rval}<BR>')
         conn.SendTML('<BR><KPROMPT><INKEYS><DEL n=8>')
         conn.SendTML('<WRNCOLOR> Current detected features:<BR><BR>')
@@ -1018,7 +1023,10 @@ def RTermSetup(conn:Connection):
                     if feature < 128:
                         conn.SendTML('<OKCOLOR><CHECKMARK>')
                         if cmd == TT.STREAM:
-                            conn.SendTML(f'<BR><TXTCOLOR>({bits}-bit/{conn.samplerate}Hz)')
+                            if omega_sid.enabled(conn):
+                                conn.SendTML('<BR><TXTCOLOR>(' + omega_sid.LABEL + ')')
+                            else:
+                                conn.SendTML(f'<BR><TXTCOLOR>({bits}-bit/{conn.samplerate}Hz)')
                     else:
                         conn.SendTML('<BADCOLOR>x')
                 elif cmd in TT.T56K_CMD:
@@ -1038,6 +1046,10 @@ def RTermSetup(conn:Connection):
         conn.SendTML('<KPROMPT t=x><TXTCOLOR> to exit <KPROMPT t=r><TXTCOLOR> to reescan')
         if conn.ReceiveKey(['x','r']) == 'r':
             conn.ResetFeatures()
+            if conn.QueryFeature(TT.STREAM) < 128:
+                omega_sid.negotiate(conn)
+            else:
+                conn.omega_sid_hz = 0
             conn.SendTML('<BR>Please wait')
             for cmd in TT.T56K_CMD:
                 conn.QueryFeature(cmd)
@@ -1214,6 +1226,8 @@ def UserList(conn:Connection):
 # Check terminal for some basic features on connection
 ##########################################################
 def GetTerminalFeatures(conn:Connection, display = True):
+    from common import omega_sid
+    conn.omega_sid_hz = 0
     b = [1,4,8,16]
     bits = 4
 
@@ -1247,7 +1261,10 @@ def GetTerminalFeatures(conn:Connection, display = True):
             if res != None:
                 if res['PCM'] != None:
                     bits = b[res['PCM']&3]
-        conn.SendTML(f'<FORMAT>{grey}PCM audio samplerate <YELLOW>{bits}bit {conn.samplerate}Hz<BR></FORMAT>')
+        if omega_sid.negotiate(conn):
+            conn.SendTML('<FORMAT><LTBLUE>PCM audio <YELLOW>' + omega_sid.LABEL + '<BR></FORMAT>')
+        else:
+            conn.SendTML(f'<FORMAT>{grey}PCM audio samplerate <YELLOW>{bits}bit {conn.samplerate}Hz<BR></FORMAT>')
     conn.QueryFeature(TT.SET_CRSR)  # Get this out of the way
     time.sleep(0.5)
 

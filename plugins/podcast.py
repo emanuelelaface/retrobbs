@@ -185,7 +185,9 @@ def plugFunction(conn:Connection):
                         else:
                             fullname = episodes[int(epsel)]['title']
                             conn.SendTML('<SPINNER>')
-                            AA.PlayAudio(conn, url, None)
+                            from common import omega_sid
+                            if not omega_sid.offer(conn, url):
+                                AA.PlayAudio(conn, url, None)
                             conn.SendTML(f'<NUL><CURSOR><TEXT border={ecolors["BLACK"]} background={ecolors["BLACK"]}>')
                 PodcastTitle(conn)
 
