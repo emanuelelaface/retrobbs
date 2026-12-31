@@ -39,15 +39,21 @@ TABLES = {
 }
 
 COMMAND = 0x87
+COMMAND_HIGH = 0x88
 BLOCK = 768
 WINDOW = 5
-RATES = {62: round(985248 / 62), 64: round(1022727 / 64)}
+RATES = {62: round(985248 / 62), 64: round(1022727 / 64),
+         45: round(985248 / 45), 46: round(1022727 / 46)}
 LOG = logging.getLogger(__name__)
 LABEL = 'Mahoney 16 kHz'
 
 
 def enabled(conn):
-    return getattr(conn, 'omega_sid_hz', 0) == 16000
+    return getattr(conn, 'omega_sid_hz', 0) in (16000, 22000)
+
+
+def label(conn):
+    return 'Mahoney 22 kHz' if getattr(conn, 'omega_sid_hz', 0) == 22000 else LABEL
 
 
 def negotiate(conn):
@@ -75,13 +81,23 @@ def negotiate(conn):
         if response == 1:
             conn.omega_sid_hz = 16000
             result = 'CMD87=01'
+            # The legacy profile is always retained. Only advertise 22 kHz
+            # after an independent capability query, not based on the name.
+            if os.environ.get('OMEGA_SID_MAX_HZ', '').strip() != '16000':
+                try:
+                    high = conn.QueryFeature(COMMAND_HIGH)
+                except (OSError, EOFError, IndexError, ValueError):
+                    high = None
+                if high == 1:
+                    conn.omega_sid_hz = 22000
+                    result += ', CMD88=01'
         elif isinstance(response,int):
             result = f'CMD87={response:02X}'
         else:
             result = 'nessuna risposta a CMD87'
     # Do not log stream addresses, credentials or user input.
-    selected = LABEL if enabled(conn) else 'PCM standard'
-    print(f'[SID03] {os.path.basename(sys.argv[0])} | {result} | {selected}', flush=True)
+    selected = label(conn) if enabled(conn) else 'PCM standard'
+    print(f'[SID04] {os.path.basename(sys.argv[0])} | {result} | {selected}', flush=True)
     return enabled(conn)
 
 
@@ -185,9 +201,13 @@ def _wait_for(conn, choices, timeout=8):
 
 
 def stream(conn, factory):
-    """Use only the fast mode. The reply identifies the SID and PAL/NTSC rate."""
-    _send(conn, bytes((255, COMMAND, 1)))
-    header = _wait_for(conn, (62, 64, 190, 192))
+    """Use the negotiated profile; resample to the actual PAL/NTSC clock."""
+    high = getattr(conn, 'omega_sid_hz', 0) == 22000
+    command, mode = (COMMAND_HIGH, 2) if high else (COMMAND, 1)
+    _send(conn, bytes((255, command, mode)))
+    periods = (45, 46, 173, 174) if high else (62, 64, 190, 192)
+    header = _wait_for(conn, periods)
+    window = 8 if high else WINDOW
     rate = RATES[header & 127]
     chip = '6581' if header & 128 else '8580'
     table = TABLES[chip]
@@ -200,7 +220,7 @@ def stream(conn, factory):
         while True:
             # At most WINDOW complete records can be in flight, including
             # those already buffered in the TCP stack. No wall-clock pacing.
-            answer = _receive(conn, 0.1 if outstanding >= WINDOW else 0)
+            answer = _receive(conn, 0.1 if outstanding >= window else 0)
             if answer == 255:
                 cancelled = True
                 break
@@ -210,7 +230,7 @@ def stream(conn, factory):
             if time.monotonic() - last_progress > 8:
                 error = 'Audio timeout'
                 break
-            if outstanding >= WINDOW:
+            if outstanding >= window:
                 continue
             try:
                 raw = reader.items.get(timeout=0.035)
