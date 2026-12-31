@@ -9,15 +9,16 @@ from common import turbo56k as TT
 from common import filetools as FT
 from common import audio as AA
 from common.imgcvt import cropmodes, PreProcess, gfxmodes, dithertype
-from common.helpers import crop
 from common.connection import Connection
+from plugins import webaudio
+from plugins._listview import ListView
+from plugins.c64gfx import fit
 
 import string
 import feedparser
 import requests
 import io
 from PIL import Image
-import numpy
 
 ##################
 # Plugin setup
@@ -49,6 +50,9 @@ def plugFunction(conn:Connection):
             conn.SendTML(f'<GREEN><HLINE n={conn.encoder.txt_geo[0]}>')
         conn.SendTML(f'<WINDOW top=2 bottom={lines-1}>') 	# Set Text Window
     ecolors = conn.encoder.colors
+    ui = ListView(conn,'Search internet podcasts')
+    row = lambda podcast: fit(podcast['collectionName'],ui.columns)
+    eprow = lambda episode: fit(episode.get('title',''),ui.columns)
     conn.SendTML(f'<TEXT page=0 border={ecolors["BLACK"]} background={ecolors["BLACK"]}>')
     loop = True
     while loop == True:
@@ -75,57 +79,27 @@ def plugFunction(conn:Connection):
         elif searchRes['resultCount'] == 0:
             conn.SendTML('<YELLOW>No results...<PAUSE n=2>')
             continue
-        page = 0
-        npodcasts = searchRes['resultCount']
-        pcount = lines-10
-        if 'MSX' in conn.mode:
-            grey = '<GREY>'
-        else:
-            grey = '<GREY1>'
+        pos = 0
         while True:
-            conn.SendTML('<CLR><BR>Results:<BR><BR>')
-            for i in range(pcount*page, min(pcount*(page+1),npodcasts)):
-                if i > 9:
-                    pos = str(i)
-                else:
-                    pos = " "+str(i)
-                podcastName = crop(searchRes['results'][i]['collectionName'],columns-10,conn.encoder.ellipsis).ljust(columns-10)
-                conn.SendTML(f' <BLUE>{pos} {grey}{podcastName}<BR>')
-            if npodcasts < pcount:
-                conn.SendTML(f'<BR><RED><BACK>{grey}Exit<BR>')
-                conn.SendTML(f'<RED><KPROMPT t=RETURN>{grey}Search Again<BR>')
-            else:
-                conn.SendTML(f'<BR><RED>P{grey}rev Page,')
-                conn.SendTML(f'<RED>N{grey}ext Page,')
-                conn.SendTML(f'<RED><BACK>{grey}Exit<BR>')
-                conn.SendTML(f'<KPROMPT t=RETURN>{grey}Search Again<BR>')
-            conn.SendTML('<BR>Select:')
-            sel = _dec(conn.ReceiveStr(keys, 10, False))
-            if sel.upper() == 'P':
-                page = max(0,page-1)
-            if sel.upper() == 'N':
-                page = min(npodcasts//pcount, page+1)
-            if sel == '':
-                conn.SendTML(f'<WINDOW top=0 bottom={lines}>')
+            key,pos = ui.browse('Results:',searchRes['results'],row,pos,[f'<KPROMPT t=RETURN>{ui.grey}Episodes'])
+            if key == 'BACK':
                 break
-            if sel == back:
-                conn.SendTML(f'<WINDOW top=0 bottom={lines}>')
-                return()
-            if sel.isdigit() and int(sel) < npodcasts:
-                episodes = getEpisodes(searchRes['results'][int(sel)])
+            if key == 'ENTER':
+                podcast = searchRes['results'][pos]
+                ui.message('<YELLOW>Loading...<SPINNER>')
+                episodes = getEpisodes(podcast)
                 if episodes == False:
-                    conn.SendTML('<ORANGE>Service unavailable...<PAUSE n=2>')
+                    ui.message('<ORANGE>Service unavailable...<PAUSE n=2>')
                     continue
                 elif len(episodes) == 0:
-                    conn.SendTML('<YELLOW>No episodes...<PAUSE n=2>')
+                    ui.message('<YELLOW>No episodes...<PAUSE n=2>')
                     continue
-                faviconURL = searchRes['results'][int(sel)]['artworkUrl100']
-                r = requests.get(faviconURL)
-                if r.reason == 'OK':
+                try:
+                    r = requests.get(podcast['artworkUrl100'],timeout=15)
                     newimage = Image.open(io.BytesIO(r.content))
                     newimage.thumbnail((110,110))
-                else:
-                    newimage = numpy.zeros((200,320,3), dtype=numpy.uint8)
+                except:
+                    newimage = None
                 if conn.mode == "PET64":
                     gm = gfxmodes.C64HI
                 elif conn.mode == "PET264":
@@ -133,63 +107,39 @@ def plugFunction(conn:Connection):
                 else:
                     gm = conn.encoder.def_gfxmode
 
-                favicon = FT.SendBitmap(conn,newimage, lines=12, cropmode=cropmodes.TOP ,gfxmode=gm,preproc=PreProcess(contrast=1.5,saturation=1.5),dither=dithertype.BAYER2, display=False)
-                if favicon != False:
+                # Show the image above the list, returns how many rows it takes
+                def ShowImage():
+                    if newimage == None or conn.QueryFeature(TT.SPLIT_SCR) >= 0x80:
+                        return 0
+                    favicon = FT.SendBitmap(conn,newimage, lines=12, cropmode=cropmodes.TOP ,gfxmode=gm,preproc=PreProcess(contrast=1.5,saturation=1.5),dither=dithertype.BAYER2, display=False)
+                    if favicon == False:
+                        return 0
                     conn.SendTML(f'<SPLIT row=12 mode=False bgtop={ord(favicon)} bgbottom={conn.encoder.colors.get("BLACK",0)} mode={conn.mode}>')
+                    return 12
 
-                eppage = 0
-                nepisodes = len(episodes)
-                eppcount = lines-19
-                if 'MSX' in conn.mode:
-                    grey = '<GREY>'
-                else:
-                    grey = '<GREY1>'
+                epui = ListView(conn,'Search internet podcasts',ShowImage())
+                eppos = 0
                 while True:
-                    conn.SendTML(f'<CLR><BR>{str(nepisodes)} Episodes:<BR><BR>')
-                    for i in range(eppcount*eppage, min(eppcount*(eppage+1),nepisodes)):
-                        if i > 9:
-                            eppos = str(i)
-                        else:
-                            eppos = " "+str(i)
-                        episodeName = crop(episodes[i]['title'],columns-10,conn.encoder.ellipsis).ljust(columns-10)
-                        conn.SendTML(f' <BLUE>{eppos} {grey}{episodeName}<BR>')
-                    if nepisodes < eppcount:
-                        conn.SendTML(f'<BR><RED><BACK>{grey}Exit<BR>')
-                        conn.SendTML(f'<RED><KPROMPT t=RETURN>{grey}Back to Podcasts<BR>')
-                    else:
-                        conn.SendTML(f'<BR><RED>P{grey}rev Page,')
-                        conn.SendTML(f'<RED>N{grey}ext Page,')
-                        conn.SendTML(f'<RED><BACK>{grey}Exit<BR>')
-                        conn.SendTML(f'<KPROMPT t=RETURN>{grey}Back to Podcasts<BR>')
-                    conn.SendTML('<BR>Select:')
-                    epsel = _dec(conn.ReceiveStr(keys, 10, False))
-                    if epsel.upper() == 'P':
-                        eppage = max(0,eppage-1)
-                    if epsel.upper() == 'N':
-                        eppage = min(nepisodes//eppcount, eppage+1)
-                    if epsel == '':
+                    key,eppos = epui.browse(podcast['collectionName'],episodes,eprow,eppos,[f'<KPROMPT t=RETURN>{ui.grey}Play'])
+                    if key == 'BACK':
                         conn.SendTML(tml)
-                        conn.SendTML(f'<WINDOW top=0 bottom={lines}>')
                         break
-                    if epsel == back:
-                        conn.SendTML(tml)
-                        conn.SendTML(f'<WINDOW top=0 bottom={lines}>')
-                        return()
-                    if epsel.isdigit() and int(epsel) < nepisodes:
+                    if key == 'ENTER':
                         url = None
-                        for link in episodes[int(epsel)]['links']:
-                            if 'mpeg' in link['type']:
+                        for link in episodes[eppos].get('links',[]):
+                            if 'mpeg' in link.get('type',''):
                                 url = link['href']
                         if url == None:
-                            conn.SendTML('<YELLOW>Invalid Stream...<PAUSE n=2>')
+                            epui.message('<YELLOW>Invalid Stream...<PAUSE n=2>')
                         else:
-                            fullname = episodes[int(epsel)]['title']
-                            conn.SendTML('<SPINNER>')
+                            epui.message(f'<YELLOW>Press <KPROMPT t={webaudio._stop_key(conn)}><YELLOW> and wait to stop <SPINNER>')
                             from common import omega_sid
                             if not omega_sid.offer(conn, url):
                                 AA.PlayAudio(conn, url, None)
                             conn.SendTML(f'<NUL><CURSOR><TEXT border={ecolors["BLACK"]} background={ecolors["BLACK"]}>')
-                PodcastTitle(conn)
+                            if epui.split:  # OmegaTerm turns the image off to play the audio
+                                conn.SendTML(tml)
+                                ShowImage()
 
 def searchPodcast(termino):
     baseurl = 'https://itunes.apple.com/search?entity=podcast&term='

@@ -306,6 +306,7 @@ Included plug-ins:
 - Tic-Tac-Toe (tictactoe.py): A tic-tac-toe game, takes advantage of client side drawing primitives if available.
 - Search internet radios (radio.py): Search and listen to internet radios. By __Emanuele Laface__
 - Search Podcasts (podcast.py): Search and listen to podcast. By __Emanuele Laface__
+- Search Music (music.py): Search and listen to music from *YouTube Music*.
 
 
 
@@ -340,6 +341,7 @@ Python modules:
   * wikipedia and wikipedia-api (For the Wikipedia plug-in)**
   * ymodem (x/y modem file transfers)
   * yt_dlp
+  * ytmusicapi (Optional, for *Music* plugin, requires Python 3.10)
   * HersheyFonts
   * openmeteo-requests (Rewritten weather plugin)
   * requests-cache
@@ -717,6 +719,28 @@ Search for and listen to podcasts.
 
 - Configuration file function: PODCAST
 
+### Search Music (music.py):
+Search *YouTube Music* and listen to the results through the [WebAudio](#webaudio-streamer-webaudiopy) plugin, which needs _Deno_ for *YouTube* sources.
+
+If *ytmusicapi* is not installed or *YouTube Music* refuses the search, the plugin searches *YouTube* instead. The BBS log shows the reason.
+
+The results are browsed with the cursor keys. *Search Internet Radios*, *Search Podcasts* and the *HVSC* search work in the same way, without the playlist:
+
+| key | action
+|:---:|:---
+| Up / Down | Move, also to the previous / next page
+| Left / Right | Move by a whole page
+| `RETURN` | Play
+| `←` or `DEL` | Go back, from the results to a new search
+| `SPACE` | Add the track to the playlist or remove it. The playlist is kept for the following searches
+| `P` / `S` | Play the playlist in sequence / shuffled
+| `C` | Clear the playlist
+
+On terminals without cursor keys: `K` / `J` to move, `-` / `+` to change page.
+
+- Configuration file function: MUSIC
+- To test the search and playback from the BBS directory: `python -m plugins.music -c config.ini daft punk`
+
 ### Tic-Tac-Toe (tictactoe.py):
 A simple game of Tic-Tac-Toe that uses drawing primitives when available.
 
@@ -736,6 +760,8 @@ Displays current weather and forecast for the next 2-3 days as a Hires image. On
 ### WebAudio streamer (webaudio.py):
  On the fly conversion and streaming of online audio sources (*Shoutcast*,
  *YouTube* or other sources).
+
+The key that stops the audio depends on the client: `SPACE` on *OmegaTerm*, `X` on *RetroTerm*, `STOP` on MSX.
 
 - Configuration file function: WEBAUDIO
 - Configuration file parameters:

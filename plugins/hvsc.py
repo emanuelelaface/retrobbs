@@ -12,6 +12,8 @@ from common.connection import Connection
 from common.bbsdebug import _LOG
 from common.imgcvt import cropmodes, PreProcess
 from common import audio as AA
+from plugins._listview import ListView
+from plugins.c64gfx import pair
 
 import string
 import requests
@@ -40,6 +42,8 @@ def plugFunction(conn:Connection):
             conn.SendTML('<GREEN><HLINE n=40>')
         conn.Sendall(TT.set_Window(2,24))	#Set Text Window
     ecolors = conn.encoder.colors
+    ui = ListView(conn,'Browse HVSC Database')
+    row = lambda sid: pair(sid['title'],sid['year'],ui.columns)
     conn.Sendall(TT.to_Text(0,ecolors['BLACK'],ecolors['BLACK']))
     loop = True
     while loop == True:
@@ -57,49 +61,30 @@ def plugFunction(conn:Connection):
                 return()
         conn.SendTML(' <BR><BR>Results:<BR><BR>')
         searchRes = searchHVSC(termino)
+        if searchRes == False:
+            conn.SendTML('<ORANGE>Service unavailable...<PAUSE n=2>')
+            continue
         if len(searchRes) == 0:
             continue
-        page = 0
-        nsids = len(searchRes)
+        pos = 0
         while True:
-            HVSCTitle(conn)
-            conn.SendTML(' <BR><BR>Results:<BR><BR>')
-            for i in range(15*page, min(15*(page+1),nsids)):
-                if i > 9:
-                    pos = str(i)
-                else:
-                    pos = " "+str(i)
-                sidTitle = searchRes[i]['title'][:30].ljust(30)
-                sidYear = searchRes[i]['year']
-                conn.SendTML(f'<BLACK>[<BLUE>{pos}<BLACK>]<GREY1>{sidTitle} {sidYear}<BR>')
-            if nsids < 15:
-                conn.SendTML(f'<BR><BLACK><RED><LARROW><GREY1>Exit<BR>')
-                conn.SendTML(f'<BLACK><RED><KPROMPT t=RETURN><GREY1>Search Again<BR>')
-            else:
-                conn.SendTML(f'<BR><BLACK><RED>P<GREY1>rev Page,')
-                conn.SendTML(f'<BLACK><RED>N<GREY1>ext Page,')
-                conn.SendTML(f'<BLACK><RED><LARROW><GREY1>Exit<BR>')
-                conn.SendTML(f'<BLACK><KPROMPT t=RETURN><GREY1>Search Again<BR>')
-            conn.SendTML('<BR>Select:')
-            sel = conn.ReceiveStr(bytes(keys,'ascii'), 30, False)
-            if sel == 'P':
-                page = max(0,page-1)
-            if sel == 'N':
-                page = min(nsids//15, page+1)
-            if sel == '':
-                conn.Sendall(TT.set_Window(0,25))
+            key,pos = ui.browse('Results:',searchRes,row,pos,[f'<KPROMPT t=RETURN>{ui.grey}Play'])
+            if key == 'BACK':
                 break
-            if sel == '_':
-                conn.Sendall(TT.set_Window(0,25))
-                return()
-            if sel.isdigit() and int(sel) < nsids:
-                url = searchRes[int(sel)]['url']
-                sidData = requests.get(url)
-                if sidData.ok:
+            if key == 'ENTER':
+                ui.message('<YELLOW>Loading...<SPINNER>')
+                url = searchRes[pos]['url']
+                try:
+                    sidData = requests.get(url,timeout=15)
+                except requests.RequestException:
+                    sidData = None
+                if sidData != None and sidData.ok:
                     sidFile = tempfile.NamedTemporaryFile(suffix='.sid')
                     with open(sidFile.name, "wb") as f:
                         f.write(sidData.content)
                     AA.CHIPStream(conn,sidFile.name,300,True)
+                else:
+                    ui.message('<ORANGE>Tune not available...<PAUSE n=2>')
                 conn.SendTML(f'<NUL><CURSOR><TEXT border={ecolors["BLACK"]} background={ecolors["BLACK"]}>')
 
     conn.Sendall(TT.set_Window(0,24))	#Set Text Window
@@ -107,9 +92,12 @@ def plugFunction(conn:Connection):
 def searchHVSC(termino):
     query_url = 'https://www.hvsc.c64.org/api/v1/sids?q='
     dl_url = 'https://www.hvsc.c64.org/download/sids/'
-    query = requests.get(query_url+termino)
-    if query.ok:
+    try:
+        query = requests.get(query_url+termino,timeout=15)
+        query.raise_for_status()
         query_json = query.json()
+    except (requests.RequestException,ValueError):
+        return False
 
     res = []
     for i in query_json:

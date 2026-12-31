@@ -10,6 +10,7 @@ import signal
 import math
 import asyncio
 import platform
+from html import escape
 from PIL import Image, ImageDraw
 from io import BytesIO
 
@@ -499,9 +500,10 @@ def _DisplayCHIPInfo(conn:Connection, info, save=False):
         subtune = info['startsong']
         minutes, seconds = calctime()
         S.RenderDialog(conn,13 if save else 12,info['type'])
-        tml = f'''<RVSON> Title: {H.crop(info['title'],scwidth-10)}<BR>
-<RVSON> Artist: {H.crop(info['artist'],scwidth-11)}<BR>
-<RVSON> Copyright: {H.crop(info['copyright'],scwidth-13)}<BR>
+        # Escaped: HVSC uses <?> for unknown data
+        tml = f'''<RVSON> Title: {escape(H.crop(info['title'],scwidth-10),quote=False)}<BR>
+<RVSON> Artist: {escape(H.crop(info['artist'],scwidth-11),quote=False)}<BR>
+<RVSON> Copyright: {escape(H.crop(info['copyright'],scwidth-13),quote=False)}<BR>
 <RVSON> Playtime: {minutes:0>2}:{seconds:0>2}<BR>'''
         if info['subsongs'] > 1 and play:    # Subtune
             tml += f'<RVSON><CRSRD> Subtune: <GREY2>&lt;<WHITE><RVSOFF>{subtune:0>2}<RVSON><GREY2>&gt;<GREY3><BR>'

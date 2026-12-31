@@ -6,8 +6,10 @@
 ##############################################################################
 
 from common import turbo56k as TT
-from common.helpers import crop
 from common.connection import Connection
+from plugins import webaudio
+from plugins._listview import ListView
+from plugins.c64gfx import pair
 
 import string
 from pyradios import RadioBrowser
@@ -43,6 +45,8 @@ def plugFunction(conn:Connection):
             conn.SendTML(f'<GREEN><HLINE n={conn.encoder.txt_geo[0]}>')
         conn.SendTML(f'<WINDOW top=2 bottom={lines-1}>')	#Set Text Window
     ecolors = conn.encoder.colors
+    ui = ListView(conn,'Search internet radios')
+    row = lambda radio: pair(radio['name'],radio['countrycode'],ui.columns)
     conn.SendTML(f'<TEXT page=0 border={ecolors["BLACK"]} background={ecolors["BLACK"]}>')
     loop = True
     while loop == True:
@@ -69,49 +73,19 @@ def plugFunction(conn:Connection):
         elif len(searchRes) == 0:
             conn.SendTML('<YELLOW>No results...<PAUSE n=2>')
             continue
-        page = 0
-        nradios = len(searchRes)
-        pcount = lines-10
-        if 'MSX' in conn.mode:
-            grey = '<GREY>'
-        else:
-            grey = '<GREY1>'
+        pos = 0
         while True:
-            conn.SendTML('<CLR><BR>Results:<BR><BR>')
-            for i in range(pcount*page, min(pcount*(page+1),nradios)):
-                if i > 9:
-                    pos = str(i)
-                else:
-                    pos = " "+str(i)
-                radioName = crop(searchRes[i]['name'],columns-10,conn.encoder.ellipsis).ljust(columns-10)
-                countryCode = searchRes[i]['countrycode']
-                conn.SendTML(f' <BLUE>{pos} {grey}{radioName} [{countryCode}]<BR>')
-            if nradios < pcount:
-                conn.SendTML(f'<BR><RED><BACK>{grey}Exit<BR>')
-                conn.SendTML(f'<RED><KPROMPT t=RETURN>{grey}Search Again<BR>')
-            else:
-                conn.SendTML(f'<BR><RED>P{grey}rev Page,')
-                conn.SendTML(f'<RED>N{grey}ext Page,')
-                conn.SendTML(f'<RED><BACK>{grey}Exit<BR>')
-                conn.SendTML(f'<KPROMPT t=RETURN>{grey}Search Again<BR>')
-            conn.SendTML('<BR>Select:')
-            sel = _dec(conn.ReceiveStr(keys, 10, False))
-            if sel.upper() == 'P':
-                page = max(0,page-1)
-            if sel.upper() == 'N':
-                page = min(nradios//pcount, page+1)
-            if sel == '':
-                conn.SendTML(f'<WINDOW top=0 bottom={lines}>')
+            key,pos = ui.browse('Results:',searchRes,row,pos,[f'<KPROMPT t=RETURN>{ui.grey}Play'])
+            if key == 'BACK':
                 break
-            if sel == back:
-                conn.SendTML(f'<WINDOW top=0 bottom={lines}>')
-                return()
-            if sel.isdigit() and int(sel) < nradios:
-                url = searchRes[int(sel)]['url']
-                image = searchRes[int(sel)]['favicon'] if len(searchRes[int(sel)]['favicon']) > 0 else None
-                conn.SendTML(f'<WEBAUDIO url={url} image="{image}">')
+            if key == 'ENTER':
+                ui.message('<YELLOW>Connecting...')
+                url = searchRes[pos]['url']
+                image = searchRes[pos]['favicon'] if len(searchRes[pos]['favicon']) > 0 else None
+                # Called directly: the TML parser evaluates tag parameters as Python code
+                if webaudio.plugFunction(conn,url,image,'') == False:
+                    ui.message('<ORANGE>Station not available...<PAUSE n=2>')
                 conn.SendTML(f'<NUL><CURSOR><TEXT border={ecolors["BLACK"]} background={ecolors["BLACK"]}>')
-                RadioTitle(conn)
 
     conn.SendTML(f'<WINDOW top=0 bottom={lines}>')	# Set Text Window
 

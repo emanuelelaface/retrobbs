@@ -21,6 +21,7 @@ from common import connection
 from common.helpers import formatX, crop
 from common import helpers as H
 from common import audio as AA
+from common import omega_sid
 from common.imgcvt import GFX_MODES, convert_To, cropmodes, PreProcess, gfxmodes, dithertype, get_ColorIndex
 from common.filetools import SendBitmap
 import common.turbo56k as TT
@@ -155,6 +156,13 @@ def _disable_split_preview(conn:connection.Connection):
     if conn.T56KVer > 0 and conn.QueryFeature(TT.SPLIT_SCR) < 0x80:
         conn.SendTML(f'<NUL n=2><SPLIT row=0 multi=False bgtop=0 bgbottom=0 mode={conn.mode}><CURSOR>')
 
+
+# Name of the key that stops the audio on this client
+def _stop_key(conn:connection.Connection):
+    if omega_sid.enabled(conn):
+        return 'SPACE'
+    return 'STOP' if 'MSX' in conn.mode else 'X'
+
 #####################
 # Plugin function
 #####################
@@ -163,6 +171,7 @@ def plugFunction(conn:connection.Connection,url,image,title):
     bnoise = b'\x10\x01\x11'
     conn.SendTML('<PAUSE n=1><SPINNER>')
     split_active = False
+    stop = _stop_key(conn)
 
     # Streaming mode
     binario = b'\xFF\x83'
@@ -183,7 +192,7 @@ def plugFunction(conn:connection.Connection,url,image,title):
             req_data = urllib.request.urlopen(req)
             if req_data.msg != 'OK':
                 _LOG("WebAudio -"+bcolors.FAIL+" ERROR"+bcolors.ENDC,id=conn.id,v=1)
-                return
+                return False
             sURL = url
             _LOG("WebAudio - Now streaming from Icecast/Shoutcast: "+req_data.getheader('icy-name'),id=conn.id,v=3)
             sTitle = formatX(title+'Shoutcast Stream: '+req_data.getheader('icy-name'),conn.encoder.txt_geo[0])
@@ -218,13 +227,13 @@ def plugFunction(conn:connection.Connection,url,image,title):
                         break
             except:
                 _LOG("WebAudio -"+bcolors.FAIL+" ERROR"+bcolors.ENDC,id=conn.id,v=1)
-                return
+                return False
         else:
             _LOG("WebAudio -"+bcolors.FAIL+" ERROR"+bcolors.ENDC,id=conn.id,v=1)
-            return
+            return False
     if sURL == None:
         _LOG("WebAudio -"+bcolors.FAIL+" ERROR"+bcolors.ENDC,id=conn.id,v=1)
-        return
+        return False
     # try to open image if any
     img = None
     gm = _choose_gfxmode(conn)
@@ -276,13 +285,13 @@ def plugFunction(conn:connection.Connection,url,image,title):
                 conn.SendTML(f'Press <KPROMPT t=STOP><YELLOW> and wait to stop<BR>')
                 conn.SendTML(f'Press <KPROMPT t=X><YELLOW> to cancel<BR>')
             else:
-                conn.SendTML(f'Press <KPROMPT t=X><YELLOW> and wait to stop or cancel<BR>')
+                conn.SendTML(f'Press <KPROMPT t={stop}><YELLOW> and wait to stop/cancel<BR>')
         else:
             conn.SendTML(f'<TEXT border={conn.encoder.colors.get("BLUE",0)} background={conn.encoder.colors.get("BLUE",0)}><CLR><YELLOW>')
             for l in sTitle:
                 conn.SendTML(l)
             conn.SendTML(f'<BR><BR>Press <KPROMPT t=RETURN><YELLOW> to start<BR>')
-            conn.SendTML(f'<BR>Press <KPROMPT t=X><YELLOW> to stop/cancel<BR>')
+            conn.SendTML(f'<BR>Press <KPROMPT t={stop}><YELLOW> to stop/cancel<BR>')
     elif img != None and sChapters == None:
         c_black = (0,0,0)
         c_white = (0xff,0xff,0xff)
@@ -304,7 +313,7 @@ def plugFunction(conn:connection.Connection,url,image,title):
             draw.text((pwidth//2,pheight-20),"Press <STOP> and wait to stop",c_yellow,font=H.font_text,anchor='mt')
             draw.text((pwidth//2,pheight-8),"Press <X> to cancel",c_yellow,font=H.font_text,anchor='mt')
         else:
-            draw.text((pwidth//2,pheight-20),"Press <X> and wait to stop or cancel",c_yellow,font=H.font_text,anchor='mt')
+            draw.text((pwidth//2,pheight-20),f"Press <{stop}> and wait to stop or cancel",c_yellow,font=H.font_text,anchor='mt')
         SendBitmap(conn,img[0],gfxmode=gm,preproc=PreProcess(),dither=dithertype.NONE)
     else:
         conn.SendTML(f'<TEXT border={conn.encoder.colors.get("BLUE",0)} background={conn.encoder.colors.get("BLUE",0)}><CLR><YELLOW>')
@@ -313,7 +322,7 @@ def plugFunction(conn:connection.Connection,url,image,title):
         if sChapters != None:
             conn.SendTML('<BR>')
             for i, chap in enumerate(sChapters):
-                conn.SendTML(f'<KPROMPT t={str(i+1)}> <YELLOW>{crop(chap["title"], conn.encoder.txt_geo[0], conn.encoder.ellipsis)}<BR>')
+                conn.SendTML(f'<KPROMPT t={str(i+1)}> <YELLOW>{escape(crop(chap["title"], conn.encoder.txt_geo[0], conn.encoder.ellipsis),quote=False)}<BR>')
             conn.SendTML('<BR><FORMAT>Select chapter or <KPROMPT t=return><YELLOW> to cancel:</FORMAT>')
             entry = conn.ReceiveInt(0,len(sChapters),0)
             if entry == 0:
@@ -323,16 +332,16 @@ def plugFunction(conn:connection.Connection,url,image,title):
             if 'MSX' in conn.mode:
                 conn.SendTML(f'<BR>Press <KPROMPT t=STOP><YELLOW> to stop<BR><KPROMPT t=X><YELLOW> to cancel<BR>')
             else:
-                conn.SendTML(f'<BR>Press <KPROMPT t=X><YELLOW> to stop/cancel<BR>')
+                conn.SendTML(f'<BR>Press <KPROMPT t={stop}><YELLOW> to stop/cancel<BR>')
         else:
             conn.SendTML(f'<BR><BR>Press <KPROMPT t=RETURN><YELLOW> to start<BR>')
             if 'MSX' in conn.mode:
                 conn.SendTML(f'<BR>Press <KPROMPT t=STOP><YELLOW> to stop<BR><KPROMPT t=X><YELLOW> to cancel<BR>')
             else:
-                conn.SendTML(f'<BR>Press <KPROMPT t=X><YELLOW> to stop/cancel<BR>')
+                conn.SendTML(f'<BR>Press <KPROMPT t={stop}><YELLOW> to stop/cancel<BR>')
 
     try:
-        if conn.ReceiveKey('\rx') == 'x':
+        if conn.ReceiveKey('\rx ') in ['x',' ']:
             return
 
         if conn.QueryFeature(TT.STREAM) >= 0x80:

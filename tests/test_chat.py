@@ -95,13 +95,13 @@ class ChatTests(unittest.TestCase):
         section = cfg['MAINMENUSECTION1']
         entries = {section[f'entry{i}key']: section[f'entry{i}func']
                    for i in range(1, section.getint('entries') + 1)}
-        self.assertEqual(len(entries), 13)
+        self.assertEqual(len(entries), 14)
         self.assertEqual(entries['s'], 'ESSPOS')
         self.assertEqual(entries['g'], 'C64GFX')
         self.assertEqual(entries['v'], 'CERN')
         self.assertEqual(entries['c'], 'CHAT')
         self.assertEqual(set(entries.values()),
-                         {'RADIO', 'PODCAST', 'HVSC', 'CERN', 'ARTEMIS', 'CHAT', 'C64GFX', 'MUCSUFLI',
+                         {'RADIO', 'PODCAST', 'MUSIC', 'HVSC', 'CERN', 'ARTEMIS', 'CHAT', 'C64GFX', 'MUCSUFLI',
                           'APODHIRES', 'LIGHTHOUSE', 'PAWN', 'ESSPOS', 'EXIT'})
         self.assertEqual(cfg['MAIN'].getint('lines'), 5)
 

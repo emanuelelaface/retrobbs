@@ -1009,7 +1009,7 @@ def RTermSetup(conn:Connection):
                             if p != None:
                                 bits = b[rval&3]
                         if i == 'PCM' and omega_sid.enabled(conn):
-                            rval = omega_sid.LABEL
+                            rval = omega_sid.label(conn)
                         conn.SendTML(f'<WRNCOLOR>{i}: <TXTCOLOR>{rval}<BR>')
         conn.SendTML('<BR><KPROMPT><INKEYS><DEL n=8>')
         conn.SendTML('<WRNCOLOR> Current detected features:<BR><BR>')
@@ -1024,7 +1024,7 @@ def RTermSetup(conn:Connection):
                         conn.SendTML('<OKCOLOR><CHECKMARK>')
                         if cmd == TT.STREAM:
                             if omega_sid.enabled(conn):
-                                conn.SendTML('<BR><TXTCOLOR>(' + omega_sid.LABEL + ')')
+                                conn.SendTML('<BR><TXTCOLOR>(' + omega_sid.label(conn) + ')')
                             else:
                                 conn.SendTML(f'<BR><TXTCOLOR>({bits}-bit/{conn.samplerate}Hz)')
                     else:
@@ -1262,7 +1262,7 @@ def GetTerminalFeatures(conn:Connection, display = True):
                 if res['PCM'] != None:
                     bits = b[res['PCM']&3]
         if omega_sid.negotiate(conn):
-            conn.SendTML('<FORMAT><LTBLUE>PCM audio <YELLOW>' + omega_sid.LABEL + '<BR></FORMAT>')
+            conn.SendTML('<FORMAT><LTBLUE>PCM audio <YELLOW>' + omega_sid.label(conn) + '<BR></FORMAT>')
         else:
             conn.SendTML(f'<FORMAT>{grey}PCM audio samplerate <YELLOW>{bits}bit {conn.samplerate}Hz<BR></FORMAT>')
     conn.QueryFeature(TT.SET_CRSR)  # Get this out of the way
