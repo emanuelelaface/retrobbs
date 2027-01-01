@@ -50,17 +50,17 @@ def plugFunction(conn:Connection):
         HVSCTitle(conn)
         conn.SendTML('<BR>Search: <BR>(<LARROW> to exit)<CRSRU><CRSRL n=3>')
         keys = string.ascii_letters + string.digits + ' +-_,.$%&'
-        termino = ''
+        term = ''
         #Receive search term
-        while termino == '':
-            termino = conn.ReceiveStr(bytes(keys,'ascii'), 30, False)
+        while term == '':
+            term = conn.ReceiveStr(bytes(keys,'ascii'), 30, False)
             if conn.connected == False :
                 return()
-            if termino == '_':
+            if term == '_':
                 conn.Sendall(TT.set_Window(0,25))
                 return()
         conn.SendTML(' <BR><BR>Results:<BR><BR>')
-        searchRes = searchHVSC(termino)
+        searchRes = searchHVSC(term)
         if searchRes == False:
             conn.SendTML('<ORANGE>Service unavailable...<PAUSE n=2>')
             continue
@@ -89,11 +89,11 @@ def plugFunction(conn:Connection):
 
     conn.Sendall(TT.set_Window(0,24))	#Set Text Window
 
-def searchHVSC(termino):
+def searchHVSC(term):
     query_url = 'https://www.hvsc.c64.org/api/v1/sids?q='
     dl_url = 'https://www.hvsc.c64.org/download/sids/'
     try:
-        query = requests.get(query_url+termino,timeout=15)
+        query = requests.get(query_url+term,timeout=15)
         query.raise_for_status()
         query_json = query.json()
     except (requests.RequestException,ValueError):

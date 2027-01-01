@@ -40,22 +40,22 @@ class Palette(hitherdither.palette.Palette):
     def image_closest_colour(self, image, order=2):
         return np.argmin(self.image_distance(image, order=order), axis=2)
 
+    def create_PIL_png_from_closest_colour(self, cc):
+        """Create a ``P`` PIL image with this palette.
+        Avoids the PIL dithering in favour of our own.
+        :param :class:`numpy.ndarray` cc: A ``[M x N]`` array with integer
+            values representing palette colour indices to build image from.
+        :return: A :class:`PIL.Image.Image` image of mode ``P``.
+        """
+        im = Image.fromarray(np.array(cc, "uint8"))
+        im.putpalette(self.colours.flatten().tolist())  # Also turns the image into mode P
+        return im
+
     def create_PIL_png_from_rgb_array(self, img_array):
         """Create a ``P`` PIL image from a RGB image with this palette.
-        Avoids the PIL dithering in favour of our own.
-        Reference: http://stackoverflow.com/a/29438149
         :param :class:`numpy.ndarray` img_array: A ``[M x N x 3]`` uint8
             array representing RGB colours.
         :return: A :class:`PIL.Image.Image` image of mode ``P`` with colours
             available in this palette.
         """
-        cc = self.image_closest_colour(img_array, order=2)
-        pa_image = Image.new("P", cc.shape[::-1])
-        pa_image.putpalette(self.colours.flatten().tolist())
-        im = Image.fromarray(np.array(cc, "uint8")).im.convert("P", 0, pa_image.im)
-        try:
-            # Pillow >= 4
-            return pa_image._new(im)
-        except AttributeError:
-            # Pillow < 4
-            return pa_image._makeself(im)
+        return self.create_PIL_png_from_closest_colour(self.image_closest_colour(img_array, order=2))

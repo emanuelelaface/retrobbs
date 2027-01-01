@@ -42,7 +42,7 @@ def helptext(guest):
 def hint_text(cmd):
     # Index only until the player explicitly requests a clue.
     import json
-    items = json.loads((HERE/'data'/'indizi.json').read_text('utf8'))
+    items = json.loads((HERE/'data'/'hints.json').read_text('utf8'))
     args = cmd.split()
     if len(args) == 1:
         return 'Hints from disk 3. Use /HINT 1\n' + '\n'.join(
@@ -257,7 +257,7 @@ class Session:
                 self.display(message, clear=True, pause=more, title='The Pawn' if more else None)
 
     def local(self, cmd):
-        if cmd in ('?', '/HELP', '/AIUTO'):
+        if cmd in ('?', '/HELP'):
             self.display(helptext(self.game.slots.path is None), clear=True)
         elif cmd.split(' ',1)[0] in ('/HINT','/HINTS'):
             self.display(hint_text(cmd), clear=True)
@@ -289,7 +289,7 @@ class Session:
         self.show(opening)
         while self.conn.connected:
             cmd = self.command()
-            if cmd in ('/EXIT','/ESCI','/BBS'):
+            if cmd in ('/EXIT','/BBS'):
                 return
             if self.local(cmd):
                 continue

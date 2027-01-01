@@ -2,11 +2,11 @@
 TURBOMODEM - Ultra-Fast Transfer Protocol
 ==========================================
 
-10-20x schneller als XModem durch:
-- Große Blocks (4 KB)
-- Sliding Window (8 Blocks ohne ACK)
-- CRC-32 Checksumme
-- Einfaches Error Recovery
+10-20x faster than XModem thanks to:
+- Large blocks (4 KB)
+- Sliding window (8 blocks without ACK)
+- CRC-32 checksum
+- Simple error recovery
 
 Performance:
 - XModem: ~30-250 KB/s
@@ -59,13 +59,13 @@ class TurboModem:
         }
     
     def log(self, msg):
-        """Debug logging - nur zu File, kein print()!"""
+        """Debug logging - to a file only, no print()!"""
         if self.debug:
             import datetime
             timestamp = datetime.datetime.now().strftime("%H:%M:%S.%f")[:-3]
             log_msg = f"[{timestamp}] {msg}"
             self.debug_log.append(log_msg)
-            # KEIN print() - würde Terminal blockieren!
+            # NO print() - it would block the terminal!
     
     def save_debug_log(self, filepath="turbomodem_debug.txt"):
         """Save debug log to file"""
@@ -76,7 +76,7 @@ class TurboModem:
                     f.write(f"\n\n===== LOG SAVED AT {datetime.datetime.now()} =====\n")
                 self.log(f"Debug log saved to {filepath}")
             except Exception as e:
-                # Fallback - versuche im temp dir
+                # Fallback - try the temp dir
                 try:
                     import tempfile
                     temp_path = tempfile.gettempdir() + "/turbomodem_debug.txt"
@@ -87,7 +87,7 @@ class TurboModem:
                     pass
     
     def __del__(self):
-        """Destruktor - speichere Log automatisch"""
+        """Destructor - save the log automatically"""
         if self.debug and self.debug_log:
             self.save_debug_log()
     
@@ -105,21 +105,21 @@ class TurboModem:
     
     def _recv_exact(self, size, timeout=3.0):
         """
-        Empfängt exakt 'size' Bytes
+        Receive exactly 'size' bytes
         
         Returns:
-            bytes oder None bei Timeout/Error
+            bytes, or None on timeout/error
         """
         import time
         
-        # Nur bei großen Requests loggen (Block-Daten)
+        # Only log large requests (block data)
         if size > 100:
             self.log(f"_recv_exact: Requesting {size} bytes, timeout={timeout}s")
         
-        # Nutze unsere Connection get_received_data_raw
+        # Use our connection's get_received_data_raw
         if hasattr(self.conn, 'get_received_data_raw'):
-            # WICHTIG: get_received_data_raw könnte weniger zurückgeben!
-            # Wir müssen in Loop sammeln bis wir exakt size Bytes haben
+            # IMPORTANT: get_received_data_raw may return less!
+            # Collect in a loop until we have exactly size bytes
             data = bytearray()
             end_time = time.time() + timeout
             loop_count = 0
@@ -135,27 +135,27 @@ class TurboModem:
                 loop_count += 1
                 
                 if not chunk:
-                    # Kurz warten und retry
+                    # Wait briefly and retry
                     time.sleep(0.001)
                     continue
                 
-                # Nur bei Problemen loggen (mehr als 3 loops)
+                # Only log when there are problems (more than 3 loops)
                 if loop_count > 3 and size > 100:
                     self.log(f"_recv_exact: Loop {loop_count}: Got {len(chunk)} bytes, total {len(data)+len(chunk)}/{size}")
                 
                 data.extend(chunk)
             
-            # Nur bei Problemen loggen (mehr als 2 loops)
+            # Only log when there are problems (more than 2 loops)
             if loop_count > 2 and size > 100:
                 self.log(f"_recv_exact: Took {loop_count} loops to get {len(data)} bytes")
             
             return bytes(data)
         else:
-            # Fallback für direkte Socket
+            # Fallback for a plain socket
             data = bytearray()
             end_time = time.time() + timeout
             
-            # WICHTIG: Setze Socket-Timeout!
+            # IMPORTANT: set the socket timeout!
             old_timeout = None
             try:
                 if hasattr(self.conn, 'gettimeout'):
@@ -174,7 +174,7 @@ class TurboModem:
                         if remaining_time <= 0:
                             return None
                         
-                        # Update timeout für verbleibende Zeit
+                        # Update timeout for the remaining time
                         if hasattr(self.conn, 'settimeout'):
                             self.conn.settimeout(max(0.1, remaining_time))
                         
@@ -183,13 +183,13 @@ class TurboModem:
                             return None
                         data.extend(chunk)
                     except Exception as e:
-                        # Timeout oder anderer Error
+                        # Timeout or another error
                         if time.time() > end_time:
                             return None
-                        # Kurz warten und retry
+                        # Wait briefly and retry
                         time.sleep(0.001)
             finally:
-                # Stelle alten Timeout wieder her
+                # Restore the previous timeout
                 if old_timeout is not None:
                     try:
                         self.conn.settimeout(old_timeout)
@@ -200,20 +200,20 @@ class TurboModem:
     
     def send_block(self, block_num, data):
         """
-        Sendet einen TurboBlock
+        Send one TurboBlock
         
         Format:
         [MAGIC: 2B][Block#: 4B][Size: 2B][Data: N][CRC-32: 4B]
         
-        Size im Header ist immer BLOCK_SIZE (4096) für konsistentes Empfangen.
-        Das Trimmen auf die tatsächliche Dateigröße erfolgt beim Empfänger
-        basierend auf der filesize aus dem initialen Header.
+        Size in the header is always BLOCK_SIZE (4096), so that receiving is consistent.
+        The receiver trims the file to its actual size,
+        based on the filesize of the initial header.
         """
         # Pad data to BLOCK_SIZE if needed
         if len(data) < BLOCK_SIZE:
             data = data + b'\x00' * (BLOCK_SIZE - len(data))
         
-        # Build header - Size ist IMMER die gepaddete Größe für konsistentes Empfangen
+        # Build header - Size is ALWAYS the padded size, so that receiving is consistent
         header = MAGIC + struct.pack('>I', block_num) + struct.pack('>H', BLOCK_SIZE)
         
         # Calculate CRC-32 over padded data
@@ -222,26 +222,26 @@ class TurboModem:
         # Send complete block
         block = header + data + struct.pack('>I', crc)
         
-        # Nutze send_raw wenn verfügbar (BBSTelnetClient), sonst sendall (Socket)
+        # Use send_raw if available (BBSTelnetClient), otherwise sendall (Socket)
         if hasattr(self.conn, 'send_raw'):
             self.conn.send_raw(block)
         elif hasattr(self.conn, 'sendall'):
             self._send(block)
         else:
-            # Fallback: Versuche direkt zu senden
+            # Fallback: try to send directly
             self.conn.send(block)
         
         self.stats['blocks_sent'] += 1
     
     def receive_block(self, timeout=3.0):
         """
-        Empfängt einen TurboBlock
+        Receive one TurboBlock
         
         Format:
         [MAGIC: 2B][Block#: 4B][Size: 2B][Data: N][CRC-32: 4B]
         
         Returns:
-            (block_num, data) oder None bei Error
+            (block_num, data), or None on error
         """
         # Read header
         header = self._recv_exact(8, timeout)
@@ -254,15 +254,15 @@ class TurboModem:
             self.log(f"receive_block: Invalid magic: {magic} (expected {MAGIC})")
             return None
         
-        # Block size sollte immer BLOCK_SIZE sein, aber akzeptiere auch andere Werte
-        # für Abwärtskompatibilität
+        # Block size should always be BLOCK_SIZE, but accept other values too
+        # for backward compatibility
         actual_recv_size = block_size if block_size > 0 else BLOCK_SIZE
         
-        # Nur alle 10 Blocks loggen (zu viel Output sonst!)
+        # Only log every 10 blocks (too much output otherwise!)
         if block_num % 10 == 0:
             self.log(f"receive_block: Block #{block_num}, header_size={block_size}, recv_size={actual_recv_size}")
         
-        # Read data - empfange die angegebene Größe
+        # Read data - receive the given size
         data = self._recv_exact(actual_recv_size, timeout)
         if not data:
             self.log(f"receive_block: Failed to receive data for block #{block_num}")
@@ -287,14 +287,14 @@ class TurboModem:
     
     def send_file(self, filepath, callback=None):
         """
-        Sendet Datei mit TurboModem Protokoll (Client → BBS)
+        Send a file with the TurboModem protocol (client → BBS)
         
         Args:
-            filepath: Path zur Datei
+            filepath: Path of the file
             callback: Progress callback(bytes_sent, total_bytes, status)
             
         Returns:
-            True bei Erfolg, False bei Fehler
+            True on success, False on failure
         """
         import os
         
@@ -302,9 +302,9 @@ class TurboModem:
         self.stats['start_time'] = time.time()
         filesize = os.path.getsize(filepath)
         
-        # Extrahiere Dateinamen MIT Extension
+        # Extract the file name WITH extension
         basename = os.path.basename(filepath)
-        filename_to_send = basename  # Kompletter Name inkl. Extension!
+        filename_to_send = basename  # Complete name, extension included!
         self.log(f"Original filename: {basename}")
         self.log(f"Sending as: {filename_to_send} (with extension)")
         self.log(f"Filesize: {filesize:,} bytes ({filesize // BLOCK_SIZE + 1} blocks)")
@@ -316,7 +316,7 @@ class TurboModem:
             self.log(f"ERROR: Expected REQUEST, got {req}")
             return False
         
-        # Send OK + Filesize + Filename (MIT Extension!)
+        # Send OK + Filesize + Filename (WITH extension!)
         self.log("Sending OK + Filesize + Filename...")
         filename_bytes = filename_to_send.encode('utf-8')
         filename_len = len(filename_bytes)
@@ -358,7 +358,7 @@ class TurboModem:
                 # Send all blocks in window
                 for bn, data in window:
                     self.send_block(bn, data)
-                    if bn % 100 == 0:  # Nur alle 100 Blocks loggen
+                    if bn % 100 == 0:  # Only log every 100 blocks
                         self.log(f"Sent block #{bn}")
                 
                 # Wait for ACK
@@ -446,36 +446,36 @@ class TurboModem:
     
     def receive_file(self, filepath, callback=None):
         """
-        Empfängt Datei mit TurboModem Protokoll (BBS → Client)
+        Receive a file with the TurboModem protocol (BBS → client)
         
         Args:
-            filepath: Ziel - kann Verzeichnis oder Temp-Dateiname sein
+            filepath: Destination - can be a directory or a temporary file name
             callback: Progress callback(bytes_received, total_bytes, status, filename)
             
         Returns:
-            (success, actual_filepath) - True/False und tatsächlicher Dateipfad
+            (success, actual_filepath) - True/False and the actual file path
         """
         import os
         
-        # Pfad normalisieren (/ -> \ auf Windows)
+        # Normalize the path (/ -> \ on Windows)
         filepath = os.path.normpath(filepath).replace('/', os.sep)
         
         self.log(f"===== RECEIVE FILE START =====")
         self.log(f"Input filepath: {filepath}")
         
-        # Bestimme Ziel-Verzeichnis
+        # Determine the target directory
         if os.path.isdir(filepath):
-            # filepath IST ein Verzeichnis
+            # filepath IS a directory
             target_dir = filepath
             self.log(f"Input is existing directory")
         elif os.path.isfile(filepath):
-            # filepath IST eine Datei - verwende ihr Verzeichnis
+            # filepath IS a file - use its directory
             target_dir = os.path.dirname(filepath)
             self.log(f"Input is existing file - using directory")
         else:
-            # filepath existiert nicht
-            # Wenn es eine Extension hat (.bin, .prg) -> es ist ein Temp-File
-            # Verwende nur das Verzeichnis-Teil
+            # filepath does not exist
+            # If it has an extension (.bin, .prg) -> it is a temp file
+            # Use only the directory part
             if '.' in os.path.basename(filepath):
                 target_dir = os.path.dirname(filepath)
                 self.log(f"Input looks like temp file (has extension) - using directory part")
@@ -483,7 +483,7 @@ class TurboModem:
                 target_dir = filepath
                 self.log(f"Input looks like directory")
         
-        # Erstelle Verzeichnis falls nötig
+        # Create the directory if needed
         if not os.path.exists(target_dir):
             try:
                 os.makedirs(target_dir, exist_ok=True)
@@ -495,17 +495,17 @@ class TurboModem:
         self.log(f"Target directory: {target_dir}")
         self.stats['start_time'] = time.time()
         
-        # WICHTIG: Bei Upload (Server empfängt) muss gewartet werden bis Client bereit ist
-        # Aber nur wenn wir wirklich der Empfänger sind (nicht bei Download!)
-        # Der Client braucht Zeit um Upload-Dialog zu öffnen und send_file() aufzurufen
+        # IMPORTANT: on upload (server receives) we must wait until the client is ready
+        # But only if we really are the receiver (not on download!)
+        # The client needs time to open its upload dialog and call send_file()
         
-        # Versuche zu erkennen: Gibt es schon Daten im Buffer?
-        # Wenn ja -> Client hat schon gesendet, kein Delay nötig
-        # Wenn nein -> Client ist noch nicht bereit, warte 3 Sekunden
+        # Try to detect: is there already data in the buffer?
+        # If so -> the client has already sent, no delay needed
+        # If not -> the client is not ready yet, wait 3 seconds
         try:
-            # Prüfe ob Daten verfügbar sind (non-blocking)
+            # Check whether data is available (non-blocking)
             if hasattr(self.conn, 'recv'):
-                # Socket: Nutze MSG_PEEK um zu schauen ohne zu konsumieren
+                # Socket: use MSG_PEEK to look without consuming
                 import socket
                 old_timeout = self.conn.gettimeout()
                 self.conn.settimeout(0.1)  # 100ms non-blocking check
@@ -517,48 +517,48 @@ class TurboModem:
                         self.log("No data yet - waiting 3 seconds for client...")
                         time.sleep(3.0)
                 except socket.timeout:
-                    # Kein Timeout-Error = keine Daten
+                    # No timeout error = no data
                     self.log("No data in buffer - waiting 3 seconds for client...")
                     time.sleep(3.0)
                 except:
-                    # Fallback: Warte sicherheitshalber
+                    # Fallback: wait to be safe
                     self.log("Cannot check buffer - waiting 3 seconds...")
                     time.sleep(3.0)
                 finally:
                     self.conn.settimeout(old_timeout)
             else:
-                # Kein recv verfügbar - warte sicherheitshalber
+                # No recv available - wait to be safe
                 self.log("Unknown connection type - waiting 3 seconds...")
                 time.sleep(3.0)
         except:
-            # Bei Fehler: Warte sicherheitshalber
+            # On error: wait to be safe
             self.log("Error checking buffer - waiting 3 seconds...")
             time.sleep(3.0)
         
-        # Send REQUEST (mehrmals bei Upload, einmal bei Download)
-        # Bei Upload: Server wartet auf Client → viele Retries nötig
-        # Bei Download: Client wartet auf Server → kein Retry nötig
+        # Send REQUEST (several times on upload, once on download)
+        # Upload: server waits for client → many retries needed
+        # Download: client waits for server → no retry needed
         
-        # Versuche zu erkennen: Sind wir Upload-Empfänger oder Download-Empfänger?
-        # Heuristik: Bei Upload wurde schon 3 Sekunden gewartet (siehe oben)
-        # Bei Download wird nicht gewartet (Client sendet sofort REQUEST)
+        # Try to detect: are we receiving an upload or a download?
+        # Heuristic: on upload we have already waited 3 seconds (see above)
+        # On download there is no wait (client sends REQUEST at once)
         
-        # Einfache Lösung: Sende REQUEST mit kurzem Timeout
-        # Wenn OK kommt → gut!
-        # Wenn nicht → retry (maximal 30× für Upload)
+        # Simple solution: send REQUEST with a short timeout
+        # If OK arrives → good!
+        # If not → retry (30× at most for upload)
         
         self.log("Sending REQUEST...")
         
-        max_retries = 30  # Maximal 30 Versuche
-        retry_delay = 1.0  # 1 Sekunde zwischen Versuchen
-        first_timeout = 10.0  # Erster Versuch: 10 Sekunden (für Download)
+        max_retries = 30  # 30 attempts at most
+        retry_delay = 1.0  # 1 second between attempts
+        first_timeout = 10.0  # First attempt: 10 seconds (for download)
         
         for attempt in range(max_retries):
             if attempt == 0:
-                # Erster Versuch: Längerer Timeout (Download könnte sofort antworten)
+                # First attempt: longer timeout (a download may answer at once)
                 timeout = first_timeout
             else:
-                # Weitere Versuche: Kurzer Timeout (Upload-Retries)
+                # Further attempts: short timeout (upload retries)
                 timeout = retry_delay
             
             self._send(CMD_REQUEST)
@@ -568,7 +568,7 @@ class TurboModem:
             else:
                 self.log(f"Sent REQUEST (attempt {attempt + 1}/{max_retries})...")
             
-            # Warte auf Antwort
+            # Wait for the answer
             try:
                 ok = self._recv_exact(4, timeout=timeout)
                 
@@ -581,7 +581,7 @@ class TurboModem:
                 else:
                     # Timeout
                     if attempt == 0:
-                        # Nach erstem Timeout: Switch zu Retry-Modus
+                        # After the first timeout: switch to retry mode
                         self.log(f"No response after {timeout}s, switching to retry mode...")
                     else:
                         self.log(f"No response yet, retrying...")
@@ -591,11 +591,11 @@ class TurboModem:
                 self.log(f"Exception during REQUEST: {e}, retrying...")
                 continue
         else:
-            # Alle Versuche fehlgeschlagen
+            # All attempts failed
             self.log(f"ERROR: Sender did not respond after {max_retries} attempts")
             return (False, None)
         
-        # OK empfangen - jetzt Filesize + Filename empfangen
+        # OK received - now receive Filesize + Filename
         self.log("Waiting for Filesize + Filename...")
         
         # Receive filesize (8 bytes)
@@ -621,8 +621,8 @@ class TurboModem:
         filename = filename_bytes.decode('utf-8', errors='replace')
         self.log(f"Server filename: {filename}")
         
-        # Server sendet jetzt kompletten Filename MIT Extension
-        # (Früher wurde Extension entfernt, jetzt nicht mehr)
+        # The server now sends the complete file name WITH extension
+        # (The extension used to be removed, not any more)
         
         # Build ACTUAL filepath using target_dir + server filename
         actual_filepath = os.path.join(target_dir, filename)
@@ -632,7 +632,7 @@ class TurboModem:
         if callback:
             callback(0, filesize, "Starting TurboModem receive...", filename)
         
-        # KRITISCH: Öffne actual_filepath (NICHT filepath!)
+        # CRITICAL: open actual_filepath (NOT filepath!)
         with open(actual_filepath, 'wb') as f:
             expected_block = 1
             window_received = {}  # {block_num: data}
@@ -643,7 +643,7 @@ class TurboModem:
             while bytes_received < filesize:
                 window_num += 1
                 
-                # Berechne wie viele Blöcke noch fehlen
+                # Work out how many blocks are still missing
                 bytes_remaining = filesize - bytes_received
                 blocks_remaining = (bytes_remaining + BLOCK_SIZE - 1) // BLOCK_SIZE
                 expected_blocks_in_window = min(WINDOW_SIZE, blocks_remaining)
@@ -663,28 +663,28 @@ class TurboModem:
                         timeout_count += 1
                         self.log(f"receive_block returned None (timeout #{timeout_count})")
                         
-                        # Wenn wir schon einige Blöcke haben und ein Timeout kommt,
-                        # könnte der Transfer fertig sein
+                        # If we already have some blocks and a timeout occurs,
+                        # the transfer may be complete
                         if blocks_in_window > 0 and bytes_received + (blocks_in_window * BLOCK_SIZE) >= filesize:
                             self.log(f"Received enough data ({bytes_received + blocks_in_window * BLOCK_SIZE} >= {filesize}), assuming transfer complete")
                             break
                         
-                        # Bei 3 Timeouts -> raus aus der Block-Loop
+                        # After 3 timeouts -> leave the block loop
                         if timeout_count >= 3:
                             self.log(f"3 consecutive timeouts, breaking block receive loop")
                             break
                         continue
                     
-                    # Reset timeout counter bei erfolgreichem Empfang
+                    # Reset timeout counter after a successful reception
                     timeout_count = 0
                     
                     block_num, data = block_result
                     window_received[block_num] = data
                     blocks_in_window += 1
                     
-                    # Check if we got all EXPECTED blocks (nicht alle WINDOW_SIZE!)
+                    # Check if we got all EXPECTED blocks (not all of WINDOW_SIZE!)
                     all_received = True
-                    for i in range(expected_blocks_in_window):  # Nur erwartete Blöcke!
+                    for i in range(expected_blocks_in_window):  # Only expected blocks!
                         if (expected_block + i) not in window_received:
                             all_received = False
                             break
@@ -693,7 +693,7 @@ class TurboModem:
                         self.log(f"All {expected_blocks_in_window} expected blocks received!")
                         break
                 
-                # Build ACK bitmap - nur für erwartete Blöcke!
+                # Build ACK bitmap - for expected blocks only!
                 bitmap = 0xFF
                 for i in range(expected_blocks_in_window):
                     if (expected_block + i) not in window_received:
@@ -706,18 +706,18 @@ class TurboModem:
                 self.log(f"Sent ACK with bitmap {bitmap:02x}")
                 
                 if bitmap != 0xFF:
-                    # Some blocks missing - aber prüfe ob wir schon genug Bytes haben
+                    # Some blocks missing - but check whether we already have enough bytes
                     if bytes_received >= filesize:
                         self.log(f"Bitmap incomplete ({bitmap:02x}) but we have all bytes ({bytes_received} >= {filesize})")
                         self.log(f"Transfer appears complete, ignoring missing blocks")
-                        break  # Raus aus der while-Schleife
+                        break  # Leave the while loop
                     
-                    # Noch nicht genug Bytes - retry
+                    # Not enough bytes yet - retry
                     self.log(f"Missing blocks! Bitmap={bitmap:02x}, retry#{retries}")
                     self.stats['blocks_retried'] += 1
                     retries += 1
                     if retries > MAX_RETRIES:
-                        # Letzter Check: Haben wir genug Bytes trotz Retries?
+                        # Last check: do we have enough bytes despite the retries?
                         if bytes_received >= filesize:
                             self.log(f"MAX RETRIES but we have all bytes - considering success")
                             break
@@ -761,10 +761,10 @@ class TurboModem:
                 
                 retries = 0
         
-        # Loop beendet - sende finalen Progress Update SOFORT!
+        # Loop finished - send the final progress update AT ONCE!
         self.log(f"Main loop exited. bytes_received={bytes_received}, filesize={filesize}")
         
-        # WICHTIG: Prüfe und korrigiere die tatsächliche Dateigröße
+        # IMPORTANT: check and correct the actual file size
         try:
             actual_size = os.path.getsize(actual_filepath)
             self.log(f"Actual file size on disk: {actual_size}, expected: {filesize}")
@@ -783,7 +783,7 @@ class TurboModem:
         if callback:
             callback(bytes_received, filesize, "Finishing transfer...", filename)
         
-        # Wait for EOT (kürzerer Timeout wenn wir schon alle Bytes haben)
+        # Wait for EOT (shorter timeout if we already have all bytes)
         eot_timeout = 3.0 if bytes_received >= filesize else 10.0
         self.log(f"Waiting for EOT (timeout={eot_timeout}s)...")
         eot = self._recv_exact(5, timeout=eot_timeout)
@@ -793,7 +793,7 @@ class TurboModem:
             self._send(CMD_ACK)
         elif eot:
             self.log(f"✗ Expected EOT (TBEOT), got: {eot.hex() if len(eot) > 0 else 'timeout'}")
-            # Wenn wir alle Bytes haben, sende ACK trotzdem
+            # If we have all bytes, send ACK anyway
             if bytes_received >= filesize:
                 self.log("All bytes received, sending ACK anyway")
                 self._send(CMD_ACK)
@@ -831,7 +831,7 @@ class TurboModem:
     
     def get_speed(self):
         """
-        Berechnet Transfer-Geschwindigkeit
+        Compute the transfer speed
         
         Returns:
             (bytes_per_second, duration)
@@ -843,7 +843,7 @@ class TurboModem:
         return (0, 0)
     
     def print_stats(self):
-        """Gibt Transfer-Statistiken aus"""
+        """Print transfer statistics"""
         bps, duration = self.get_speed()
         print(f"\n[TurboModem Statistics]")
         print(f"  Duration: {duration:.2f} seconds")

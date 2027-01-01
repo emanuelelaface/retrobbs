@@ -116,7 +116,7 @@ _run = True
 _tout = 60.0*5
 
 # Configuration file
-config_file = 'config.ini'
+config_file = 'omega.ini'
 
 ##############################
 # Reads Configuration file
@@ -530,22 +530,6 @@ def WaitRETURN(conn:Connection,timeout = 60.0):
             pass
     _LOG(bcolors.OKBLUE+str(tecla)+bcolors.ENDC,id=conn.id,v=4)
 
-#################################################
-# Wait 1 minute for the user to press any key
-#################################################
-def WaitKey(conn:Connection):
-    _LOG('Waiting for the user to press a key...',id=conn.id,v=4)
-    tecla = b''
-    conn.socket.settimeout(60.0)
-    tecla = conn.Receive(1)
-    if tecla == b'':
-        conn.connected = False
-        try:
-            conn.socket.sendall(b'TIMEOUT - DISCONNECTED ')
-        except socket.error:
-            pass
-    conn.socket.settimeout(_tout)
-
 ############
 # Logoff
 ############
@@ -684,107 +668,6 @@ def Stats(conn:Connection):
             text += [f'<CYAN>Total Upload/Download: <WHITE>{tup}<YELLOW>/<WHITE>{tdwn}<BR>']
     More(conn,text,scheight-3)
     conn.SendTML(f'<WINDOW top=0 bottom={scheight-1}>')
-
-###################
-# SignIn/SignUp
-###################
-def SignIn(conn:Connection):
-    _dec = conn.encoder.decode
-    st = conn.style
-    keys = string.ascii_letters + string.digits + ' +-_,.$%&'
-    conn.SendTML('<CYAN>Username:')
-    Done = False
-    while not Done:
-        name = conn.ReceiveStr(keys, 16, False)
-        if not conn.connected:
-            return
-        while len(name) > 0 and len(name) < 6:
-            conn.SendTML('<BR>Username must be 6 to 16 characters<BR>long, try again:')
-            name = conn.ReceiveStr(keys, 16, False)
-            if not conn.connected:
-                return
-        if len(name) > 0 and _dec(name) != '_guest_':
-            uentry = conn.bbs.database.chkUser(_dec(name))
-            if uentry != None:
-                retries = 3
-                if uentry['online'] == 1:
-                    Done = True
-                    conn.SendTML('<BR>User already logged in<BR>>')
-                while (not Done) and (retries > 0):
-                    conn.SendTML('<BR>Password:')
-                    if conn.bbs.database.chkPW(uentry, _dec(conn.ReceiveStr(keys, 16, True))):
-                        conn.SendTML(f'<INK c={conn.style.OKTxtColor}><BR>Login successful<BELL><CHECKMARK><PAUSE n=1>')
-                        conn.username = _dec(name)
-                        conn.userid = uentry.doc_id
-                        conn.userclass = uentry['uclass']
-                        conn.user_prefs.update(uentry.get('preferences',{}))
-                        Done = True
-                    else:
-                        retries -= 1
-                        conn.SendTML(f'<INK c={conn.style.BADTxtColor}><BR>Password incorrect<CYAN><PAUSE n=1>')
-                if retries == 0:
-                    Done = True
-                if not conn.connected:
-                    return
-            else:
-                conn.SendTML('<BR>User not found, register (Y/N)?')
-                if conn.ReceiveKey('yn') == 'y':
-                    datestr = date_strings[conn.bbs.dateformat][0]
-                    dout = date_strings[conn.bbs.dateformat][1]
-                    if not conn.connected:
-                        return
-                    if conn.QueryFeature(179) < 0x80:
-                        lines = 13
-                    else:
-                        lines = conn.encoder.txt_geo[1]
-                    FT.SendText(conn,conn.bbs.Paths['bbsfiles']+'terms/rules.txt','',lines)
-                    conn.SendTML(f'<BR>Registering user {_dec(name)}<BR>Insert your password:')
-                    pw = conn.ReceiveStr(keys, 16, True)
-                    if not conn.connected:
-                        return
-                    while len(pw) < 6:
-                        conn.SendTML('<BR>Password must be 6 to 16 characters long<BR>Insert your password:')
-                        pw = conn.ReceiveStr(keys, 16, True)
-                        if not conn.connected:
-                            return
-                    conn.SendTML('<BR>First name:')
-                    fname = conn.ReceiveStr(keys, 16)
-                    if not conn.connected:
-                        return
-                    conn.SendTML('<BR>Last name:')
-                    lname = conn.ReceiveStr(keys, 16)
-                    if not conn.connected:
-                        return
-                    conn.SendTML('<BR>Country:')
-                    country = conn.ReceiveStr(keys, 16)
-                    if not conn.connected:
-                        return
-                    bday = conn.ReceiveDate('<BR>bIRTHDATE: ',datetime.date(1900,1,1),datetime.date.today(),datetime.date(1970,1,1))
-                    conn.username = _dec(name)
-                    conn.userid = conn.bbs.database.newUser(_dec(name), _dec(pw), _dec(fname), _dec(lname), bday.strftime("%d/%m/%Y"), _dec(country))
-                    _LOG('NEW USER: '+name,v=3)
-                    conn.userclass = 1
-                    conn.SendTML(f'<BR>Registration complete, welcome!<PAUSE n=1>'
-                                f'<INK c={st.WRNTxtColor}><BR>Your user data:<BR><INK c={st.OKTxtColor}><HLINE n=14><BR>'
-                                f'<INK c={st.HlColor}>User name: <INK c={st.TxtColor}>{_dec(name)}<BR>'
-                                f'<INK c={st.HlColor}>Password: <INK c={st.TxtColor}>{"*"*len(pw)}<BR>'
-                                f'<INK c={st.HlColor}>First name: <INK c={st.TxtColor}>{_dec(fname)}<BR>'
-                                f'<INK c={st.HlColor}>Last name: <INK c={st.TxtColor}>{_dec(lname)}<BR>'
-                                f'<INK c={st.HlColor}>Birthdate: <INK c={st.TxtColor}>{bday.strftime(datestr)}<BR>'
-                                f'<INK c={st.HlColor}>Country: <INK c={st.TxtColor}>{_dec(country)}<BR><PAUSE n=1>'
-                                f'<BR><YELLOW>Do you want to edit your data (Y/N)?')
-                    if conn.ReceiveKey('yn') == 'y':
-                        if not conn.connected:
-                            return
-                        # Edit user data
-                        EditUser(conn)
-                    Done = True
-                else:
-                    Done = True
-                if not conn.connected:
-                    return
-        else:
-            Done = True
 
 #########################################################################
 # Edit logged in user
@@ -1490,7 +1373,7 @@ def ConnTask():
 # Initialize variables
 parser = argparse.ArgumentParser(description='Python BBS server for Turbo56K enabled terminals')
 parser.add_argument('-v', dest='verb', type=int, choices=range(1,5),nargs='?', const=1, default=1, help='Verbosity level (1-4): 1 = Errors only | 4 = All logs')
-parser.add_argument('-c', dest='config', type=str, nargs='?', const='config.ini', default='config.ini', help='Path to the configuration file to be used')
+parser.add_argument('-c', dest='config', type=str, nargs='?', const='omega.ini', default='omega.ini', help='Path to the configuration file to be used')
 
 if AA.wavs != True:
     _LOG('Audio fileformats not available!', v=2)

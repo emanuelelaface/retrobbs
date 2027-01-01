@@ -22,7 +22,7 @@ t_block = {}
 def RegisterTMLtags():
     global t_mono
     for module in os.listdir(os.path.dirname(__file__)):
-        if module in ['__init__.py','parser.py','extensions.py','petscii.py'] or module[-3:] != '.py':
+        if module in ['__init__.py','parser.py','extensions.py'] or module[-3:] != '.py':
             continue
         m = importlib.import_module('common.'+module[:-3])
         tags = False

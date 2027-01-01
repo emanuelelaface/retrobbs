@@ -703,7 +703,7 @@ def inbox(conn:Connection, board):
         else:
             return  # abort if not logged in
     else:
-        title = conn.bbs.BoardOptions.get('board'+str(board),'bOARD '+str(board))  # Replace with board title from config.ini
+        title = conn.bbs.BoardOptions.get('board'+str(board),'bOARD '+str(board))  # Replace with board title from omega.ini
     table = db.db.table('MESSAGES')
     dbQ = Query()
     page = 0

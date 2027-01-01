@@ -33,8 +33,8 @@ class Slide:
 # Plugin setup
 ###############
 def setup():
-    fname = "CERN"  # UPPERCASE function name for config.ini
-    parpairs = []   # config.ini Parameter pairs (name,defaultvalue)
+    fname = "CERN"  # UPPERCASE function name for omega.ini
+    parpairs = []   # omega.ini Parameter pairs (name,defaultvalue)
     return (fname, parpairs)
 
 

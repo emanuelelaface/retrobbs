@@ -286,14 +286,6 @@ def _input_line(draft, columns, offset=0):
     return ('< ' if offset else '> ') + draft[offset:], offset
 
 
-def _screen(member, users, messages, target, draft, status, columns, height):
-    """Full TML view, useful for previews and geometry checks."""
-    panels = _panels(member, users, messages, target, status, columns, height)
-    frame = tuple(''.join(cell.tml() for cell in row) for row in panels)
-    line, _ = _input_line(draft, columns)
-    return frame + (Cell(line, columns - 1, member.color).tml(),), len(line)
-
-
 class Screen:
     def __init__(self, conn):
         self.conn = conn

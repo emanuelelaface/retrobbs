@@ -351,7 +351,7 @@ def PlayAudio(conn:Connection,filename, length = 60.0, dialog=False, save=False)
         conn.SendTML('<SPINNER>')
     #Streaming mode
     _LOG('Sending audio: '+filename,id=conn.id,v=3)
-    binario = b'\xFF\x83'
+    binary = b'\xFF\x83'
     pcm_stream = PcmStream(filename,conn.samplerate)    #,b'RETROTERM-M138' not in conn.TermString)
     t0 = time.time()
     streaming = True
@@ -375,9 +375,9 @@ def PlayAudio(conn:Connection,filename, length = 60.0, dialog=False, save=False)
                 hnibble = int(audio[b+1])
             else:
                 hnibble = 0
-            binario += (lnibble+(16*hnibble)).to_bytes(1,'big')
+            binary += (lnibble+(16*hnibble)).to_bytes(1,'big')
 
-            conn.Sendallbin(re.sub(b'\\x00', lambda x:bnoise[random.randint(0,3)].to_bytes(1,'little'), binario))
+            conn.Sendallbin(re.sub(b'\\x00', lambda x:bnoise[random.randint(0,3)].to_bytes(1,'little'), binary))
             streaming = conn.connected
             sys.stderr.flush()
             # Check for terminal cancelation
@@ -385,7 +385,7 @@ def PlayAudio(conn:Connection,filename, length = 60.0, dialog=False, save=False)
             try:
                 hs = conn.socket.recv(1)
                 if hs == b'\xff':
-                    binario = b''
+                    binary = b''
                     _LOG('USER CANCEL',id=conn.id,v=3)
                     abort = True
                     streaming = False
@@ -400,15 +400,15 @@ def PlayAudio(conn:Connection,filename, length = 60.0, dialog=False, save=False)
             except:
                 pass
             conn.socket.setblocking(1)
-            binario = b''
+            binary = b''
         c_samples += a_len
         ts = ((CHUNK/conn.samplerate)-(time.time()-t1))*0.95
         time.sleep(ts if ts>=0 else 0)
-    binario += b'\x00\x00\x00\x00\x00\x00\xFE'
+    binary += b'\x00\x00\x00\x00\x00\x00\xFE'
     t = time.time() - t0
     pcm_stream.stop()
     _LOG('Stream completed in '+bcolors.OKGREEN+str(round(t,2))+bcolors.ENDC+' seconds',id=conn.id,v=4)
-    conn.Sendallbin(binario)
+    conn.Sendallbin(binary)
     time.sleep(1)
     conn.socket.settimeout(conn.bbs.TOut)
     conn.SendTML('<CURSOR>')

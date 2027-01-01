@@ -1,9 +1,5 @@
-"""Small instruction-level 6510 for this exact PRG. Native acceleration is optional."""
+"""Small instruction-level 6510 for this exact PRG."""
 import ctypes as ct
-from functools import lru_cache
-import os
-from pathlib import Path
-import sys
 
 
 class MachineError(RuntimeError):
@@ -16,37 +12,15 @@ class Core(ct.Structure):
                 *((n, ct.c_uint8) for n in 'axyps')]
 
 
-LIBNAME = 'pawn6510' + ('.dll' if os.name == 'nt' else (
-    '.dylib' if sys.platform == 'darwin' else '.so'))
-
-
-@lru_cache(maxsize=1)
-def native():
-    if os.environ.get('PAWN_PYTHON') != '1':
-        path = Path(__file__).resolve().with_name(LIBNAME)
-        if path.is_file():
-            try:
-                f = ct.CDLL(str(path)).execute
-                f.argtypes = [ct.POINTER(Core), ct.c_uint32]
-                f.restype = ct.c_int
-                return f
-            except (OSError, AttributeError):
-                pass
-    return None
-
-
 class Machine:
-    def __init__(self, state=None, python=False):
+    def __init__(self, state=None):
         self.mem = bytearray(ct.sizeof(Core)) if state is None else bytearray(state)
         self.cpu = Core.from_buffer(self.mem)
         self.ram = memoryview(self.mem)[:65536]
         self.io = memoryview(self.mem)[65536:69632]
         self.stop = memoryview(self.mem)[69632:135168]
-        self.impl = None if python else native()
 
     def run(self, limit):
-        if self.impl is not None:
-            return self.impl(ct.byref(self.cpu), limit)
         return interpret(self, limit)
 
     def back(self):

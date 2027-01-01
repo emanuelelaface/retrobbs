@@ -121,8 +121,8 @@ slsession = None
 ##################
 def setup():
     global slsession
-    fname = "WEBAUDIO" #UPPERCASE function name for config.ini
-    parpairs = [('url',"http://relay4.slayradio.org:8000/"),('image',''),('title','')] #config.ini Parameter pairs (name,defaultvalue)
+    fname = "WEBAUDIO" #UPPERCASE function name for omega.ini
+    parpairs = [('url',"http://relay4.slayradio.org:8000/"),('image',''),('title','')] #omega.ini Parameter pairs (name,defaultvalue)
     slsession = streamlink.Streamlink()
     return(fname,parpairs)
 
@@ -174,7 +174,7 @@ def plugFunction(conn:connection.Connection,url,image,title):
     stop = _stop_key(conn)
 
     # Streaming mode
-    binario = b'\xFF\x83'
+    binary = b'\xFF\x83'
 
     if title != '':
         title += '\n'
@@ -376,8 +376,8 @@ def plugFunction(conn:connection.Connection,url,image,title):
                     hnibble = int(audio[b+1])
                 else:
                     hnibble = 0
-                binario += (lnibble+(16*hnibble)).to_bytes(1,'big')
-                conn.Sendallbin(re.sub(b'\\x00', lambda x:bnoise[random.randint(0,2)].to_bytes(1,'little'), binario))
+                binary += (lnibble+(16*hnibble)).to_bytes(1,'big')
+                conn.Sendallbin(re.sub(b'\\x00', lambda x:bnoise[random.randint(0,2)].to_bytes(1,'little'), binary))
                 streaming = conn.connected
                 sys.stderr.flush()
                 # Check for user cancellation
@@ -385,7 +385,7 @@ def plugFunction(conn:connection.Connection,url,image,title):
                 try:
                     hs = conn.socket.recv(1)
                     if hs == b'\xff':
-                        binario = b''
+                        binary = b''
                         try:
                             t3 = time.time()
                             while time.time()-t3 < 1:   # Flush receive buffer for 1 second
@@ -399,15 +399,15 @@ def plugFunction(conn:connection.Connection,url,image,title):
                 except:
                     pass
                 conn.socket.setblocking(1)
-                binario = b''
+                binary = b''
             ts = ((CHUNK/conn.samplerate)-(time.time()-t1))*0.95
             time.sleep(ts if ts>=0 else 0)
-        binario += b'\x00\x00\x00\x00\x00\x00\xFE'
+        binary += b'\x00\x00\x00\x00\x00\x00\xFE'
         t = time.time() - t0
         pcm_stream.stop()
         #AStreams.delete(skey,conn.id)
         _LOG('Stream completed in '+bcolors.OKGREEN+str(round(t,2))+bcolors.ENDC+' seconds',id=conn.id,v=4)
-        conn.Sendallbin(binario)
+        conn.Sendallbin(binary)
         time.sleep(1)
         conn.socket.settimeout(conn.bbs.TOut)
     finally:

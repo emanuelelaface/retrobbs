@@ -79,14 +79,14 @@ def plugFunction(conn:Connection):
     while conn.connected:
         MusicTitle()
         conn.SendTML('<BR>Search: <BR>(<BACK> to exit)<CRSRU><CRSRL n=3>')
-        termino = ''
+        term = ''
         # Receive search term
-        while termino == '' and conn.connected:
-            termino = _dec(conn.ReceiveStr(keys, columns-10, False)).strip()
-        if termino in ['',back]:
+        while term == '' and conn.connected:
+            term = _dec(conn.ReceiveStr(keys, columns-10, False)).strip()
+        if term in ['',back]:
             break
         conn.SendTML('<BR><BR>Searching...<SPINNER>')
-        source,tracks = searchMusic(termino)
+        source,tracks = searchMusic(term)
         if source == None:
             conn.SendTML('<ORANGE>Service unavailable...<PAUSE n=2>')
             continue
@@ -246,13 +246,13 @@ def StreamTrack(conn:Connection, url):
 # Returns the source and its list of tracks
 # The source is None if neither of them could be used
 ##################################################################
-def searchMusic(termino):
+def searchMusic(term):
     global ytm
     reached = None
     for source,search in [('YouTube Music',searchYTMusic),('YouTube',searchYouTube)]:
         tracks = {}
         try:
-            for id,title,artist,duration,image in search(termino):
+            for id,title,artist,duration,image in search(term):
                 tracks.setdefault(id,{'id':id,
                                       'title':plain(title or '').strip(' -') or '???',
                                       'artist':plain(artist or ''),
@@ -267,7 +267,7 @@ def searchMusic(termino):
     return reached,[]
 
 # Songs first, then videos
-def searchYTMusic(termino):
+def searchYTMusic(term):
     global ytm
     from ytmusicapi import YTMusic  # Imported here so the BBS starts without it
     client = ytm
@@ -276,15 +276,15 @@ def searchYTMusic(termino):
         session.request = partial(session.request,timeout=10)
         client = ytm = YTMusic(requests_session=session)
     for kind in ['songs','videos']:
-        for i in client.search(termino,filter=kind):
+        for i in client.search(term,filter=kind):
             if i.get('videoId') and i.get('isAvailable',True):
                 artist = ', '.join(a['name'] for a in i.get('artists') or [])
                 images = i.get('thumbnails') or [{'url':''}]
                 yield i['videoId'],i['title'],artist,i.get('duration'),images[-1]['url']
 
-def searchYouTube(termino):
+def searchYouTube(term):
     with yt_dlp.YoutubeDL({'quiet':True, 'extract_flat':True, 'socket_timeout':15}) as ydl:
-        for i in ydl.extract_info('ytsearch30:'+termino,download=False)['entries']:
+        for i in ydl.extract_info('ytsearch30:'+term,download=False)['entries']:
             if i.get('ie_key') == 'Youtube':    # Skip channels and playlists
                 artist = (i.get('channel') or '').removesuffix(' - Topic')
                 minutes,seconds = divmod(int(i.get('duration') or 0),60)

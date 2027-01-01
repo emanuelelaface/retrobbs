@@ -56,17 +56,17 @@ def plugFunction(conn:Connection):
         back = conn.encoder.decode(conn.encoder.back)
         if back not in keys:
             keys += back
-        termino = ''
+        term = ''
         # Receive search term
-        while termino == '':
-            termino = _dec(conn.ReceiveStr(keys, columns-10, False))
+        while term == '':
+            term = _dec(conn.ReceiveStr(keys, columns-10, False))
             if conn.connected == False :
                 return()
-            if termino == back:
+            if term == back:
                 conn.SendTML(f'<WINDOW top=0 bottom={lines}>')
                 return()
         conn.SendTML('<BR><BR>Searching...<SPINNER>')
-        searchRes = searchRadio(termino)
+        searchRes = searchRadio(term)
         if searchRes == False:
             conn.SendTML('<ORANGE>Service unavailable...<PAUSE n=2>')
             continue
@@ -89,11 +89,11 @@ def plugFunction(conn:Connection):
 
     conn.SendTML(f'<WINDOW top=0 bottom={lines}>')	# Set Text Window
 
-def searchRadio(termino):
+def searchRadio(term):
     urls = []
     res = []
     try:
-        query = rb.search(name=termino, name_exact=False)
+        query = rb.search(name=term, name_exact=False)
         for i in query:
             if i['url'] not in urls:
                 res.append(i)

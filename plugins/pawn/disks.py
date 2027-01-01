@@ -7,14 +7,13 @@ HERE = Path(__file__).resolve().parent
 DIGESTS = (
     "2401bdd320c1c90a6f428ff2bf4b130fc5fb553124b6fbb4145b38336388324e",
     "bc2109f3471b2ee9c455f644a1e9d33f98556ac82a06aa1d20ba832a6dcead3f",
-    "50ee25081560ef7a746130e3b028e7815c8cbdeb7e1d10224d4603bc4244f961",
 )
 WIDTHS = (21,) * 17 + (19,) * 7 + (18,) * 6 + (17,) * 5
 
 
 def validated(disk, number):
     if hashlib.sha256(disk).hexdigest() != DIGESTS[number]:
-        raise ValueError(f'PAWN{number}.D64 non corrisponde alla versione C64 prevista.')
+        raise ValueError(f'PAWN{number}.D64 is not the expected C64 version.')
     return disk
 
 
@@ -56,9 +55,6 @@ class Disks:
         if len(data) != 256:
             raise ValueError('Short D64 sector')
         return data
-
-    def resource(self, entry):
-        return b''.join(self.sector(entry, j) for j in range(self.catalog[entry][2]))
 
     def page(self, group, index):
         # The drive addresses pages relative to a base. The 6510 pager also

@@ -68,11 +68,11 @@ def negotiate(conn):
     if not name or name[0] not in (b'OMEGATERM', b'RTOMEGATERM'):
         return False
     if len(name) < 3 or name[-1] != b'UCI':
-        result = 'client senza identificativo UCI'
+        result = 'client without UCI identifier'
     elif getattr(conn, 'T56KVer', 0) < 0.8:
-        result = 'versione Turbo56K precedente a 0.8'
+        result = 'Turbo56K version below 0.8'
     elif not shutil.which('ffmpeg'):
-        result = 'FFmpeg non trovato nel PATH del server'
+        result = 'FFmpeg not found in the server PATH'
     else:
         try:
             response = conn.QueryFeature(COMMAND)
@@ -94,9 +94,9 @@ def negotiate(conn):
         elif isinstance(response,int):
             result = f'CMD87={response:02X}'
         else:
-            result = 'nessuna risposta a CMD87'
+            result = 'no reply to CMD87'
     # Do not log stream addresses, credentials or user input.
-    selected = label(conn) if enabled(conn) else 'PCM standard'
+    selected = label(conn) if enabled(conn) else 'standard PCM'
     print(f'[SID04] {os.path.basename(sys.argv[0])} | {result} | {selected}', flush=True)
     return enabled(conn)
 

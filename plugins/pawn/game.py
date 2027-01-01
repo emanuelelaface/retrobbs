@@ -28,8 +28,6 @@ class Slots:
 
     @classmethod
     def for_user(cls, conn):
-        if hasattr(conn, 'local_saves'):
-            return cls(conn.local_saves)
         uid = getattr(conn, 'userid', 0)
         if not isinstance(uid, int) or uid <= 0 or getattr(conn, 'userclass', 0) <= 0:
             # Re-entering from the same Omega guest connection preserves saves.
@@ -115,8 +113,8 @@ def tidy(raw):
     return '\n'.join(lines).strip(), default
 
 
-def boot(d, python=False):
-    m = Machine(python=python)
+def boot(d):
+    m = Machine()
     r, c = m.ram, m.cpu
     c.pc, c.s, c.p = 2061, 0xf6, 32
     r[0], r[1], r[0xba] = 47, 0x37, 8
@@ -124,7 +122,7 @@ def boot(d, python=False):
     r[2049:2049+len(d.program)-2] = d.program[2:]
     m.stop[INTRO] = 1
     if m.run(4_000_000) != 1 or c.pc != INTRO:
-        raise MachineError('Avvio C64 non riuscito')
+        raise MachineError('The C64 program did not start')
     # The distributor splash waits for a joystick interrupt. Resume at
     # its normal handoff after screen/keyboard initialisation.
     m.stop[INTRO] = 0
@@ -133,7 +131,7 @@ def boot(d, python=False):
     r[0x314:0x316] = b'\x31\xea'
     m.stop[DEVICE] = 1
     if m.run(500_000) != 1 or c.pc != DEVICE:
-        raise MachineError('Inizializzazione C64 non riuscita')
+        raise MachineError('The C64 program did not initialize')
     m.stop[DEVICE] = 0
     m.back()  # A read-only virtual drive is already attached.
     for pc in (READ, BYTE, STATUS, PRINT, KEY, MORE, PICTURE, LOAD, SAVE, EXIT):
@@ -164,17 +162,16 @@ class Drive:
 
 
 class Game:
-    def __init__(self, slots=None, python=False):
+    def __init__(self, slots=None):
         self.slots = slots or Slots()
         self.drive = Drive(disks())
         self.title, self.score, self.image = 'The Pawn', '', None
-        self.python = python
         self.m = None
         self.ended = False
 
     def start(self):
-        state, reply = initial(self.python)
-        self.m = Machine(state, self.python)
+        state, reply = initial()
+        self.m = Machine(state)
         self.title, self.score, self.image = reply.title, reply.score, reply.image
         self.ended = False
         return reply
@@ -287,10 +284,10 @@ class Game:
                      self.ended, default)
 
 
-@lru_cache(maxsize=2)
-def initial(python=False):
+@lru_cache(maxsize=1)
+def initial():
     # Only the immutable fresh state is shared. Each player gets a deep copy.
-    g = Game(python=python)
-    g.m = boot(g.drive.d, python)
+    g = Game()
+    g.m = boot(g.drive.d)
     first = g.advance()
     return bytes(g.m.mem), first

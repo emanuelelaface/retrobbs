@@ -16,16 +16,6 @@ nohup.out
 /bbsfiles/db.json*
 /bbsfiles/pawn-saves/
 
-# Copies kept by the installers
-*.pre-esspos
-*.pre-lighthouse
-*.pre-pawn
-
-# Built by accelera_pawn.py for one machine only
-/plugins/pawn/*.dll
-/plugins/pawn/*.dylib
-/plugins/pawn/*.so
-
 # Operating systems and editors
 .DS_Store
 Thumbs.db

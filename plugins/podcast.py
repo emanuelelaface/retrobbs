@@ -62,17 +62,17 @@ def plugFunction(conn:Connection):
         back = conn.encoder.decode(conn.encoder.back)
         if back not in keys:
             keys += back
-        termino = ''
+        term = ''
         # Receive search term
-        while termino == '':
-            termino = _dec(conn.ReceiveStr(keys, columns-10, False))
+        while term == '':
+            term = _dec(conn.ReceiveStr(keys, columns-10, False))
             if conn.connected == False :
                 return()
-            if termino == back:
+            if term == back:
                 conn.SendTML(f'<WINDOW top=0 bottom={lines}>')
                 return()
         conn.SendTML('<BR><BR>Searching...<SPINNER>')
-        searchRes = searchPodcast(termino)
+        searchRes = searchPodcast(term)
         if searchRes == False:
             conn.SendTML('<ORANGE>Service unavailable...<PAUSE n=2>')
             continue
@@ -141,10 +141,10 @@ def plugFunction(conn:Connection):
                                 conn.SendTML(tml)
                                 ShowImage()
 
-def searchPodcast(termino):
+def searchPodcast(term):
     baseurl = 'https://itunes.apple.com/search?entity=podcast&term='
     try:
-        query = requests.get(baseurl+termino.replace(' ','+'))
+        query = requests.get(baseurl+term.replace(' ','+'))
     except:
         return False
     if (query.reason == 'OK'):
