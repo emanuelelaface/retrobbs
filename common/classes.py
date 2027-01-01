@@ -20,7 +20,6 @@ class BBS:
         self.ip = ip
         self.port = port
         self.lines = 5			#Number of simultaneous incoming connections
-        self.status = ''		#Address of the status page
         self.lang = 'en'
         self.MenuList = None
         self.WMess = ''			#Welcome Message
@@ -37,6 +36,7 @@ class BBS:
         self.version = 0		#BBS version
         self.runtime = 0		#Timestamp this BBS session started
         self.visits = 0			#Number of visits in this session
+        self.allvisits = 0		#Number of visits in all the sessions
         self.cfgmts = 0			#Config file modification timestamp
         self.plugins = {}		#Plugins
         self.encoders = {}		#Encoders

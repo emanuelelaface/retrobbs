@@ -83,10 +83,9 @@ import datetime
 import signal
 import string
 import configparser #INI file parser
-import json
+import select
 import threading
 from html import unescape
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import random
 
 from common import extensions as EX
@@ -255,7 +254,6 @@ def ConfigRead():
     bbs_instance.ip = config['MAIN']['ip']
     bbs_instance.port = config['MAIN'].getint('port')
     bbs_instance.lines = config['MAIN'].getint('lines', fallback= 5)
-    bbs_instance.status = config['MAIN'].get('status', fallback='127.0.0.1:16401')
     bbs_instance.lang = config['MAIN']['language']
     bbs_instance.WMess = config['MAIN'].get('welcome', fallback='Welcome!')
     bbs_instance.GBMess = config['MAIN'].get('goodbye', fallback='Goodbye!')
@@ -425,9 +423,6 @@ def Gallery(conn:Connection,title,speech,logtext,path,ffilter,fhandler,transfer=
 def SendMenu(conn:Connection):
     if conn.menu < 0:
         return()
-    # Get screen dimensions
-    scwidth = conn.encoder.txt_geo[0]
-    scheight = conn.encoder.txt_geo[1]
     conn.SendTML(f'<SETOUTPUT><TEXT border={conn.style.BoColor} background={conn.style.BgColor}><CLR><CURSOR>')
     tmenu = conn.bbs.MenuList[conn.menu]	# Change to simply tmenu = conn.MenuDefs
     _LOG("Sending menu: "+tmenu['title'],id=conn.id,v=4)
@@ -440,7 +435,45 @@ def SendMenu(conn:Connection):
             conn.SendTML(conn.templates.GetTemplate('main/menusection1col',**parms))
         elif s['columns'] == 2:
             conn.SendTML(conn.templates.GetTemplate('main/menusection2col',**parms))
-    conn.SendTML(f'<AT x=0 y={scheight-1}><WHITE> {tmenu["prompt"]} ')
+    SendPrompt(conn)
+
+############################################################
+# Callers online, and visits since the BBS exists
+############################################################
+def Counters():
+    return sum(c.online and c.connected for _, c in list(conlist.values())), bbs_instance.allvisits
+
+############################################################
+# Display the menu prompt. The main menu has the counters
+# above it, if the screen has room for them
+############################################################
+def SendPrompt(conn:Connection):
+    columns, lines = conn.encoder.txt_geo
+    bottom = lines-1
+    conn.counters = None
+    tml = '<CURSOR enable=False>'
+    if conn.menu == 0 and columns >= 32 and lines >= 20:
+        conn.counters = online, visits = Counters()
+        text, high = f'<INK c={conn.style.TxtColor}>', f'<INK c={conn.style.HlColor}>'
+        tml += f'<AT x=0 y={bottom-2}>{text} Online now: {high}{online:<4}{text}Visits: {high}{visits:,}'
+        if not conn.encoder.tml_mono.get('AT', True):   # Plain ASCII can't move the cursor
+            tml += '<BR>'
+    conn.SendTML(f'{tml}<AT x=0 y={bottom}><WHITE> {conn.bbs.MenuList[conn.menu]["prompt"]} <CURSOR>')
+
+############################################################
+# Wait for a key in a menu. Meanwhile display the counters
+# again each time they change
+############################################################
+def MenuKey(conn:Connection):
+    live = conn.counters != None and conn.encoder.tml_mono.get('AT', True)
+    limit = time.time() + conn.bbs.TOut
+    while _run and time.time() < limit:
+        if select.select([conn.socket], [], [], 1)[0]:
+            return conn.Receive(1)
+        if live and Counters() != conn.counters:
+            SendPrompt(conn)
+    conn.connected = False
+    return b''
 
 ################################################################
 # Sequentially display all matching files inside a directory
@@ -1279,6 +1312,7 @@ RUNNING UNDER:<BR>
 
             # Increment visit counters
             conn.bbs.visits += 1                        # Session counter
+            conn.bbs.allvisits += 1
             conn.bbs.database.newVisit(conn.username)   # Total counter
             conn.online = True
             # Execute session startup TML
@@ -1291,7 +1325,7 @@ RUNNING UNDER:<BR>
             conn.MenuDefs = GetKeybindings(conn,0)
             SendMenu(conn)
             while conn.connected == True and _run == True:
-                data = conn.Receive(1)
+                data = MenuKey(conn)
                 _LOG('received "'+bcolors.OKBLUE+str(data)+bcolors.ENDC+'"',id=conn.id,v=4)
                 if data != b'' and conn.connected == True:
                     data = conn.encoder.decode(data.decode('latin1'))
@@ -1326,27 +1360,6 @@ RUNNING UNDER:<BR>
         # Clean up the connection
         conn.socket.close()
         _LOG('Disconnected',id=conn.id,v=3)
-
-######################################################
-# Status page
-# Callers online and total visits as JSON, for web pages.
-# The numbers are in memory: reading the database while a
-# caller writes to it could damage it
-######################################################
-class StatusPage(BaseHTTPRequestHandler):
-    timeout = 5
-
-    def do_GET(self):
-        online = sum(conn.online and conn.connected for _, conn in list(conlist.values()))
-        page = json.dumps({'name': bbs_instance.name, 'online': online, 'visits': old_visits + bbs_instance.visits}).encode()
-        self.send_response(200)
-        self.send_header('Content-Type', 'application/json')
-        self.send_header('Content-Length', str(len(page)))
-        self.end_headers()
-        self.wfile.write(page)
-
-    def log_message(self, *args):
-        pass
 
 ######################################################
 # Connection management thread
@@ -1442,6 +1455,7 @@ EX.RegisterTMLtags()
 ConfigRead()
 
 bbs_instance.start()
+bbs_instance.allvisits = (bbs_instance.database.bbsStats() or {}).get('visits') or 0
 
 # Register CTRL-C handler
 signal.signal(signal.SIGINT, signal_handler)
@@ -1458,15 +1472,6 @@ sock.listen(2)
 conlist = {}
 conthread = threading.Thread(target = ConnTask, args = ())
 conthread.start()
-# Visits before this session. Those of this session are in bbs_instance.visits
-old_visits = (bbs_instance.database.bbsStats() or {}).get('visits') or 0
-if bbs_instance.status:
-    try:
-        status_ip, _, status_port = bbs_instance.status.rpartition(':')
-        status_page = ThreadingHTTPServer((status_ip, int(status_port)), StatusPage)
-        threading.Thread(target = status_page.serve_forever, daemon = True).start()
-    except (OSError, ValueError, OverflowError) as e:
-        _LOG(f'No status page on {bbs_instance.status}: {e}', v=1)
 _LOG('READY.',v=1)
 while True:
     # Wait for a connection

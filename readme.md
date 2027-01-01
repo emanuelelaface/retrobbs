@@ -24,6 +24,8 @@ Omega64 BBS is built on [RetroBBS](https://github.com/retrocomputacion/retrobbs)
 | `PAWN` | `pawn/` | The Pawn 2.3, run from its original C64 disks |
 | `CHAT` | `chat.py` | Chat between the callers |
 
+The main menu also shows how many callers are online and how many visits the BBS has had. Both numbers change on the screen while the caller looks at them.
+
 Files in `plugins/` that start with an underscore are helpers of the others. `webaudio.py` plays the audio of radios, podcasts and music.
 
 ## Install
@@ -63,8 +65,6 @@ The user of the service must be able to write to `bbsfiles/` and `tmp/`.
 ## Configure
 
 Everything is in [omega.ini](omega.ini). Set `ip` and `port` to the address where the BBS listens, and `lines` to the number of simultaneous callers. When nobody is connected the BBS reloads the file by itself after a change. A new address or port needs a restart.
-
-For web pages on the same machine, `http://127.0.0.1:16401/` answers with the callers online and the total of visits, as JSON. [OmegaTerm](https://github.com/emanuelelaface/omegaterm/blob/main/web/README.md#show-your-callers) shows them in its list of BBSes. `status` in the `[MAIN]` section changes that address, and an empty `status` turns it off.
 
 To add a menu entry, use the next number and raise `entries`:
 

@@ -49,6 +49,7 @@ class Connection:
         self.userid	= 0
         self.userclass = 0			# 0 = Guest
         self.online = False			# True once the terminal is known and the visit counted
+        self.counters = None		# Callers online and visits shown in the main menu
 
         self.stime = time.time()	# Session start timestamp
 
