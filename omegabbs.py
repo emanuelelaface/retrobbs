@@ -83,8 +83,10 @@ import datetime
 import signal
 import string
 import configparser #INI file parser
+import json
 import threading
 from html import unescape
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import random
 
 from common import extensions as EX
@@ -253,6 +255,7 @@ def ConfigRead():
     bbs_instance.ip = config['MAIN']['ip']
     bbs_instance.port = config['MAIN'].getint('port')
     bbs_instance.lines = config['MAIN'].getint('lines', fallback= 5)
+    bbs_instance.status = config['MAIN'].get('status', fallback='127.0.0.1:16401')
     bbs_instance.lang = config['MAIN']['language']
     bbs_instance.WMess = config['MAIN'].get('welcome', fallback='Welcome!')
     bbs_instance.GBMess = config['MAIN'].get('goodbye', fallback='Goodbye!')
@@ -1277,6 +1280,7 @@ RUNNING UNDER:<BR>
             # Increment visit counters
             conn.bbs.visits += 1                        # Session counter
             conn.bbs.database.newVisit(conn.username)   # Total counter
+            conn.online = True
             # Execute session startup TML
             if exists(conn.bbs.Paths['bbsfiles']+'newsession.tml'):
                 with open(conn.bbs.Paths['bbsfiles']+'newsession.tml','r') as slide:
@@ -1322,6 +1326,27 @@ RUNNING UNDER:<BR>
         # Clean up the connection
         conn.socket.close()
         _LOG('Disconnected',id=conn.id,v=3)
+
+######################################################
+# Status page
+# Callers online and total visits as JSON, for web pages.
+# The numbers are in memory: reading the database while a
+# caller writes to it could damage it
+######################################################
+class StatusPage(BaseHTTPRequestHandler):
+    timeout = 5
+
+    def do_GET(self):
+        online = sum(conn.online and conn.connected for _, conn in list(conlist.values()))
+        page = json.dumps({'name': bbs_instance.name, 'online': online, 'visits': old_visits + bbs_instance.visits}).encode()
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(page)))
+        self.end_headers()
+        self.wfile.write(page)
+
+    def log_message(self, *args):
+        pass
 
 ######################################################
 # Connection management thread
@@ -1433,6 +1458,15 @@ sock.listen(2)
 conlist = {}
 conthread = threading.Thread(target = ConnTask, args = ())
 conthread.start()
+# Visits before this session. Those of this session are in bbs_instance.visits
+old_visits = (bbs_instance.database.bbsStats() or {}).get('visits') or 0
+if bbs_instance.status:
+    try:
+        status_ip, _, status_port = bbs_instance.status.rpartition(':')
+        status_page = ThreadingHTTPServer((status_ip, int(status_port)), StatusPage)
+        threading.Thread(target = status_page.serve_forever, daemon = True).start()
+    except (OSError, ValueError, OverflowError) as e:
+        _LOG(f'No status page on {bbs_instance.status}: {e}', v=1)
 _LOG('READY.',v=1)
 while True:
     # Wait for a connection

@@ -64,6 +64,8 @@ The user of the service must be able to write to `bbsfiles/` and `tmp/`.
 
 Everything is in [omega.ini](omega.ini). Set `ip` and `port` to the address where the BBS listens, and `lines` to the number of simultaneous callers. When nobody is connected the BBS reloads the file by itself after a change. A new address or port needs a restart.
 
+For web pages on the same machine, `http://127.0.0.1:16401/` answers with the callers online and the total of visits, as JSON. [OmegaTerm](https://github.com/emanuelelaface/omegaterm/blob/main/web/README.md#show-your-callers) shows them in its list of BBSes. `status` in the `[MAIN]` section changes that address, and an empty `status` turns it off.
+
 To add a menu entry, use the next number and raise `entries`:
 
 ```ini

@@ -20,6 +20,7 @@ class BBS:
         self.ip = ip
         self.port = port
         self.lines = 5			#Number of simultaneous incoming connections
+        self.status = ''		#Address of the status page
         self.lang = 'en'
         self.MenuList = None
         self.WMess = ''			#Welcome Message
