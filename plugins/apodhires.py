@@ -260,19 +260,22 @@ def plugFunction(conn):
             entries = FEED.get(folder)
         except (OSError, ValueError):
             return _notice(ui, 'NASA is not answering. Try later.')
-        prefer_muc, index, view, help_open = advanced, 0, 0, True
+        prefer_muc, index, view = advanced, 0, 0
+        help_open, picture_open = True, False
         guide(ui, entries, index, advanced, can_koa, advanced, view)
         while conn.connected:
             key = ui.key()
             extended = advanced and (prefer_muc or not can_koa)
             if key in ('BACK', 'DEL', 'q'):
-                return
+                if not picture_open:
+                    return
+                key = 'i'  # from a picture, back to the guide first
             if key == 'i' or (help_open and key in ('UP', 'DOWN')):
                 if key != 'i':
                     step = 1 if key == 'DOWN' else -1
                     index = ((index // 4 + step) % ((len(entries) + 3) // 4)) * 4
                 guide(ui, entries, index, advanced, can_koa, extended, view)
-                help_open = True
+                help_open, picture_open = True, False
                 continue
             changed = True
             if key in ('1', '2', '3', '4'):
@@ -303,10 +306,10 @@ def plugFunction(conn):
             except (OSError, ValueError, ImportError) as exc:
                 LOG.warning('Cannot show APOD %s: %s', entries[index].date, exc)
                 guide(ui, entries, index, advanced, can_koa, extended, view, error=True)
-                help_open = False  # SPACE skips a missing picture
+                help_open = picture_open = False  # SPACE skips a missing picture
                 continue
             conn.Sendallbin(buf)
-            help_open = False
+            help_open, picture_open = False, True
     except EndSession:
         pass
     finally:

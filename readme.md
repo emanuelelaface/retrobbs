@@ -125,7 +125,7 @@ Copy JPG or PNG files into `plugins/muc4_data/`. They appear the next time someb
 | M | Switch between MUCSUFLI and Koala |
 | V | Change the view of a MUCSUFLI picture. Choose a single field if it flickers |
 | I | Show the guide |
-| Q, DEL or ← | Leave |
+| Q, DEL or ← | Go back, from a picture to the guide and from the guide to the main menu |
 
 NASA APOD works in the same way. Its pictures stay in `tmp/apod/` as long as they are in the list.
 

@@ -187,18 +187,21 @@ def plugFunction(conn):
             return _notice(ui, 'Check plugins/muc4_data.')
         if not slides:
             return _notice(ui, 'No compatible images in muc4_data.')
-        prefer_muc, index, view, help_open = advanced, 0, 0, True
+        prefer_muc, index, view = advanced, 0, 0
+        help_open, picture_open = True, False
         guide(ui, slides, index, advanced, can_koa, prefer_muc, view)
         while conn.connected:
             key = ui.key()
             if key in ('BACK', 'DEL', 'q'):
-                return
+                if not picture_open:
+                    return
+                key = 'i'  # from a picture, back to the guide first
             if key == 'i' or (help_open and len(slides) > 4 and key in ('UP', 'DOWN')):
                 if key != 'i':
                     step = 1 if key == 'DOWN' else -1
                     index = ((index // 4 + step) % ((len(slides) + 3) // 4)) * 4
                 guide(ui, slides, index, advanced, can_koa, prefer_muc, view)
-                help_open = True
+                help_open, picture_open = True, False
                 continue
             if key in ('1', '2', '3', '4'):
                 target = index // 4 * 4 + int(key) - 1
@@ -225,10 +228,10 @@ def plugFunction(conn):
             except (OSError, ValueError, ImportError) as exc:
                 LOG.warning('Cannot show %r: %s', slides[index].title, exc)
                 guide(ui, slides, index, advanced, can_koa, prefer_muc, view, error=True)
-                help_open = False  # SPACE skips a damaged file
+                help_open = picture_open = False  # SPACE skips a damaged file
                 continue
             conn.Sendallbin(buf)
-            help_open = False
+            help_open, picture_open = False, True
     except EndSession:
         pass
     finally:
