@@ -84,7 +84,9 @@ Options for the `[PLUGINS]` section, all of them optional:
 | `esspos_url` | Address of a local copy of the ESS page |
 | `ytcookies` | Path of a `cookies.txt` file for YouTube |
 
-`entryNurl` in the Artemis entry replaces the address of its data. The environment variable `OMEGA_SID_MAX_HZ=16000` limits the audio for OmegaTerm to 16 kHz.
+`entryNurl` in the Artemis entry replaces the address of its data.
+
+OmegaTerm plays radio, podcasts and music at 31 kHz. When the connection of a caller cannot keep up, the BBS starts again at 16 kHz by itself. The environment variable `OMEGA_SID_MAX_HZ=16000` sets this limit for everybody. After each stream at 31 kHz a `[SID05]` line in the log tells how many times the sound has stopped.
 
 To add a plug-in, put a Python file in `plugins/` with a `setup()` that returns its function name and parameters, and a `plugFunction(conn)`. It is loaded at the next start.
 
