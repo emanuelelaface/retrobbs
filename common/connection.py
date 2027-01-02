@@ -16,9 +16,14 @@ from common.parser import TMLParser
 import errno
 import string
 from itertools import cycle
+from threading import RLock
 
 # Dictionary of client variant -> Encoder
 clients = {'default':'PET64', 'SL':'PET64', 'SLU':'PET64', 'P4':'PET264', 'M1':'MSX1'}
+
+# After a pause, a WiFi modem that reads RTS in software (Zimodem on the ESP8266) sends the
+# first bytes together and many terminals lose some of them. NULs are harmless in text mode
+SYNC = bytes(6)
 
 ########### Connection class ###########
 class Connection:
@@ -42,6 +47,8 @@ class Connection:
 
         self.samplerate = 11520		# PCM audio stream samplerate 
 
+        self.modem = False			# The terminal uses a modem, see SYNC
+        self.lastsend = 0			# Time of the last transmission
         self.outbytes = 0			# Total bytes sent
         self.inbytes = 0			# Total bytes received
 
@@ -69,6 +76,7 @@ class Connection:
         self.user_prefs = {'datef':bbs.dateformat}
         self.spinner = None                                 # Spinner cycle iterator
         self.on_hold = False                                # Is spinner on display?
+        self.holdlock = RLock()                             # Another thread updates it
 
         _LOG('Incoming connection from', addr,id=id,v=3)
     
@@ -105,6 +113,8 @@ class Connection:
                 self.mode = tmp.name
             # Reinit Terminal features
             self.TermFt[0xb7] = None	# Maybe reinit the whole dictionary in the future?
+            # The network client for the Ultimate and the web terminal don't need a modem
+            self.modem = t56kver > 0 and not idstring.rstrip().endswith(b'UCI') and b'-SLU' not in idstring
             if self.T56KCmd != None:
                 del(self.T56KCmd)
             self.T56KCmd = TT.Turbo56K(self)
@@ -145,10 +155,11 @@ class Connection:
                 if self.T56KVer < 0.7:	#Try to avoid retroterm 0.14 bug
                     self.Flush(0.5)
                     time.sleep(0.5)
-                self.Sendall(chr(TT.CMDON))
-                self.Sendall(chr(TT.QUERYCMD)+chr(cmd))
-                self.Sendall(chr(TT.CMDOFF))
-                tmp = self.NBReceive(1)
+                for _ in range(2 if self.modem else 1):	# The modem may have spoiled the question
+                    self.SendQuery(TT.QUERYCMD,cmd)
+                    tmp = self.NBReceive(1)
+                    if len(tmp) > 0 and tmp[0] < 0x80:
+                        break
                 if len(tmp) > 0:
                     self.TermFt[cmd] = tmp[0] 	# Store as int
                 else:
@@ -169,8 +180,11 @@ class Connection:
         if self.QueryFeature(TT.QUERYCMD) < 128:
             if subsystem < 7:
                 if None in self.ClientSetup[subsystem][1].values():
-                    self.Sendall(chr(TT.CMDON)+chr(TT.QUERYCLIENT)+chr(subsystem)+chr(TT.CMDOFF))
-                    count = self.NBReceive(1)
+                    for _ in range(2 if self.modem else 1):
+                        self.SendQuery(TT.QUERYCLIENT,subsystem)
+                        count = self.NBReceive(1)
+                        if len(count) > 0:
+                            break
                     if len(count) < 1:
                         return None
                     if count[0] >= self.ClientSetup[subsystem][0]:
@@ -241,30 +255,66 @@ class Connection:
     # Clear the hold mode (stop displaying the spinner)
     #######################################################
     def ClearHold(self):
-        if self.on_hold:
-            self.on_hold = False
-            self.SendTML(self.encoder.spinner['stop'])
-            if self.encoder.spinner['loop'] != None:
-                self.spinner = cycle(self.encoder.spinner['loop'])  # Make a new iterator so it starts always on the same place
+        with self.holdlock:
+            if self.on_hold:
+                self.on_hold = False
+                self.SendTML(self.encoder.spinner['stop'])
+                if self.encoder.spinner['loop'] != None:
+                    self.spinner = cycle(self.encoder.spinner['loop'])  # Make a new iterator so it starts always on the same place
 
     ########################################################################################
     # Update spinner state
-    # No safety checks, this method is only called from the connection management thread
+    # This method is only called from the connection management thread
     ########################################################################################
     def _HoldUpdate(self):
-        self.on_hold = False
-        self.SendTML(next(self.spinner))
-        self.on_hold = True
+        if self.holdlock.acquire(blocking=False):   # It must not end up in the middle of an audio stream
+            try:
+                if self.on_hold:
+                    self.on_hold = False
+                    self.SendTML(next(self.spinner))
+                    self.on_hold = True
+            finally:
+                self.holdlock.release()
+
+    #####################################################
+    # Set a TCP option, if the system has it
+    #####################################################
+    def _SockOption(self, name, value):
+        try:
+            self.socket.setsockopt(socket.IPPROTO_TCP, getattr(socket, name), value)
+        except (AttributeError, OSError):
+            pass
+
+    ########################################################################################
+    # A modem should get a text or a question in one go. Don't let TCP keep the end of it
+    # until the client has confirmed what came before. Audio must not use this: it is sent
+    # one byte at a time and every byte would become a packet
+    ########################################################################################
+    def _Push(self):
+        if self.modem and not self.p_running:
+            self._SockOption('TCP_NODELAY', 1)
+            self._SockOption('TCP_NODELAY', 0)
+
+    #####################################################
+    # What to put before the data after a pause
+    #####################################################
+    def _Sync(self):
+        return SYNC if self.modem and time.monotonic()-self.lastsend > 0.01 else b''
 
     ##############################################################
     # Converts string to binary string and sends it via socket
+    # Not for the second part of a command, see _Sync()
     ##############################################################
     def Sendall(self, _string):
         self.ClearHold()
         if self.connected == True:
             _bytes = bytes(_string,'latin1')
+            if _bytes:
+                _bytes = self._Sync() + _bytes
             try:
                 self.socket.sendall(_bytes)
+                self._Push()
+                self.lastsend = time.monotonic()
                 self.outbytes += len(_bytes)
             except socket.error:
                 self.connected = False
@@ -278,11 +328,26 @@ class Connection:
         if self.connected == True:
             try:
                 self.socket.sendall(_string)
+                self.lastsend = time.monotonic()
                 self.outbytes += len(_string)
             except socket.error:
                 #if e == errno.EPIPE:
                 _LOG(bcolors.WARNING+'Remote disconnect/timeout detected - Sendallbin'+bcolors.ENDC, id=self.id,v=2)
                 self.connected = False
+
+    #############################################################################
+    # Send a binary stream that starts with a Turbo56K command, like a picture
+    #############################################################################
+    def SendStream(self, data:bytes):
+        self.ClearHold()
+        self.Sendallbin(self._Sync() + data)
+
+    ##################################################################
+    # Send a Turbo56K query, also to a terminal that is still unknown
+    ##################################################################
+    def SendQuery(self, *command:int):
+        self.Sendallbin(SYNC + bytes([TT.CMDON,*command,TT.CMDOFF]))
+        self._Push()
 
     ############################################
     # Flush receive buffer for ftime seconds
@@ -734,8 +799,13 @@ class Connection:
             del(parser)					# Delete aditional parser after use
         else:							# Use original parser if this is the first call, this is faster than just creating a new object every time
             self.p_running = True
+            if self.modem:				# Send everything together, so that the modem has no pause in the middle
+                self._SockOption('TCP_CORK', 1)
             ret = self.parser.process(data,registers)
             self.p_running = False
+            if self.modem:
+                self._SockOption('TCP_CORK', 0)
+                self._Push()
         return ret
 
 #################################################

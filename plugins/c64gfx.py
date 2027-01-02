@@ -504,7 +504,7 @@ class Pictures:
                 blocks, globals_, bytes([globals_[0]]), mode, 25, True)
             if not stream:
                 raise Unavailable('Unsupported terminal')
-            self.conn.Sendallbin(stream)
+            self.conn.SendStream(stream)
         else:
             from common.filetools import SendBitmap
             if SendBitmap(self.conn, rgb) is False:

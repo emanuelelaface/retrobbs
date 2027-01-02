@@ -230,7 +230,7 @@ def plugFunction(conn):
                 guide(ui, slides, index, advanced, can_koa, prefer_muc, view, error=True)
                 help_open = picture_open = False  # SPACE skips a damaged file
                 continue
-            conn.Sendallbin(buf)
+            conn.SendStream(buf)
             help_open, picture_open = False, True
     except EndSession:
         pass

@@ -146,7 +146,7 @@ def _show_hires(conn: Connection, ui: Terminal, slides):
                  21: ui.line('Left/right for the previous/next one'),
                  22: ui.line('Q, DEL or back arrow to exit')})
         # View 1: Desktop leaves out its PAL filter, which would soften the text
-        conn.Sendallbin(transfer(screen(slide.image), 1))
+        conn.SendStream(transfer(screen(slide.image), 1))
         key = ui.key()
         if key in ('BACK', 'DEL', 'q'):
             return

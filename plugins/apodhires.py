@@ -308,7 +308,7 @@ def plugFunction(conn):
                 guide(ui, entries, index, advanced, can_koa, extended, view, error=True)
                 help_open = picture_open = False  # SPACE skips a missing picture
                 continue
-            conn.Sendallbin(buf)
+            conn.SendStream(buf)
             help_open, picture_open = False, True
     except EndSession:
         pass

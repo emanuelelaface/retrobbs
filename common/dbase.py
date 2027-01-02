@@ -4,12 +4,14 @@
 ##################################
 
 from tinydb import TinyDB, Query, where
+from tinydb.storages import JSONStorage
 from tinydb.operations import increment
 import hashlib
 import os
 import time
 import re
 from collections import deque
+from threading import RLock
 
 # Dictionary of user editable fields, for some future use?
 #  [field name, field type, [field length range]]
@@ -20,6 +22,21 @@ from collections import deque
 User_Fields = {'User name':['uname',0,[6,15]], 'Password':['pass',1,[6,15]], 'First name':['fname',0,[1,15]], 'Last name':['lname',0,[1,15]],
                 'Birthdate':['bday',2,[10,10]], 'Country':['country',0,[2,15]]}
 
+######### Database file #########
+# Every caller has its own thread: nobody can read the file while somebody else is writing it
+class SharedStorage(JSONStorage):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.lock = RLock()
+
+    def read(self):
+        with self.lock:
+            return super().read()
+
+    def write(self, data):
+        with self.lock:
+            super().write(data)
+
 ######### DBase class #########
 class DBase:
     ###################
@@ -27,7 +44,7 @@ class DBase:
     ###################
     def __init__(self,path):
         # Only the main script should call this
-        self.db = TinyDB(path+'db.json',sort_keys=True, indent=4)
+        self.db = TinyDB(path+'db.json',storage=SharedStorage,sort_keys=True, indent=4)
         table = self.db.table('USERS')
         table.update({'online':0})  #Logoff any stray user from last time the BBS was run
 
@@ -163,22 +180,23 @@ class DBase:
     # Increment visitor count
     #############################
     def newVisit(self, uname='-Guest-'):
-        table = self.db
-        dbQ = Query()
-        if table.get(dbQ.record == 'bbs_stats') == None:
-            table.insert({'record':'bbs_stats','visits':1,'latest':[uname]})
-        else:
-            ut = table.get(dbQ.record == 'bbs_stats')
-            lu = ut.get('latest')
-            if lu == None:
-                lu = []
-            v = ut.get('visits')
-            if v == None:
-                table.update({'visits':0},dbQ.record == 'bbs_stats')
-            lu = deque(lu,10)
-            lu.appendleft(uname)
-            table.update_multiple([(increment('visits'), where('record') == 'bbs_stats'),({'latest':list(lu)}, where('record') == 'bbs_stats')])
-    
+        with self.db.storage.lock:      # Two callers can come in together
+            table = self.db
+            dbQ = Query()
+            if table.get(dbQ.record == 'bbs_stats') == None:
+                table.insert({'record':'bbs_stats','visits':1,'latest':[uname]})
+            else:
+                ut = table.get(dbQ.record == 'bbs_stats')
+                lu = ut.get('latest')
+                if lu == None:
+                    lu = []
+                v = ut.get('visits')
+                if v == None:
+                    table.update({'visits':0},dbQ.record == 'bbs_stats')
+                lu = deque(lu,10)
+                lu.appendleft(uname)
+                table.update_multiple([(increment('visits'), where('record') == 'bbs_stats'),({'latest':list(lu)}, where('record') == 'bbs_stats')])
+
     ####################################
     # Return the BBS stats db record
     ####################################

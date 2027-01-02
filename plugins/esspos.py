@@ -617,7 +617,7 @@ def show_image(conn, blob):
             return False
         img.load()
         if hires:
-            conn.Sendallbin(transfer(paint(hires_frame(img))))
+            conn.SendStream(transfer(paint(hires_frame(img))))
             return True
         if conn.mode == "PET64" and conn.T56KVer > 0 and conn.encoder.txt_geo == (40, 25):
             planes = c64_frame(img)
@@ -625,7 +625,7 @@ def show_image(conn, blob):
                                                     gfxmodes.C64MULTI, 25, True)
             if not stream:
                 return False
-            conn.Sendallbin(stream)
+            conn.SendStream(stream)
             return True
         from common.filetools import SendBitmap
         mode = gfxmodes.C64MULTI if "PET64" in conn.mode else conn.encoder.def_gfxmode

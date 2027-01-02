@@ -115,7 +115,7 @@ class Session:
         self.reset()
         self.send('<YELLOW>LOADING - PLEASE WAIT...<BR><WHITE>'
                   'SPACE after the picture<BR><BACK> Return to BBS')
-        self.conn.Sendallbin(stream)
+        self.conn.SendStream(stream)
         self.wait()
         if self.split:
             # Switch the raster split only. The upper 104 scanlines are already

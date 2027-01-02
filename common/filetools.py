@@ -557,7 +557,7 @@ def SendBitmap(conn:Connection, filename, dialog = False, save = False, lines = 
                 conn.socket.settimeout(60.0*10)  # A dynamic value would be even better            
         if display:
             conn.SendTML('<CURSOR enable=False>')	# Disable cursor blink
-        conn.Sendallbin(binaryout)
+        conn.SendStream(binaryout)
         if conn.T56KVer == 0:
             conn.socket.settimeout(conn.bbs.TOut) # Restore socket timeout            
 
@@ -842,7 +842,7 @@ def SendProgram(conn:Connection,filename):
         # Exit command mode
         binaryout += b'\xFE'
         # Send the data
-        conn.Sendallbin(binaryout)
+        conn.SendStream(binaryout)
         if 'PET' in conn.mode:
             conn.SendTML(   f'<CLR><RVSOFF><ORANGE>Program file transferred to ${staddr:0{4}x}-${endaddr:0{4}x}<BR>'
                             f'To execute this program, <YELLOW><RVSON>L<RVSOFF><ORANGE>og off from<BR>'
@@ -890,7 +890,7 @@ def TransferFile(conn:Connection, file, savename = None, seq=False):
         else:
             basename = os.path.splitext(basename)[0]
         time.sleep(0.1)
-        conn.Sendall(basename+chr(0))
+        conn.Sendallbin(bytes(basename,'latin1')+b'\x00')
         repeats = 0
         b_crc = Calculator(Configuration(width=16, polynomial=0x1021, init_value=0xffff, final_xor_value=0, reverse_input=False, reverse_output=False))
         if conn.ReceiveKey(b'\x81\x42\xAA') == b'\x81':
@@ -1054,7 +1054,7 @@ def SendRAWFile(conn:Connection,filename, wait=True):
 
     with open(filename,'rb') as rf:
         binary=rf.read()
-        conn.Sendallbin(binary)
+        conn.SendStream(binary)
     # Wait for the user to press RETURN
     if wait == True:
         conn.ReceiveKey()
@@ -1127,7 +1127,7 @@ def SendCPetscii(conn:Connection,filename,pause=0):
                     binary += int(c).to_bytes(1,'big')
                     i+=1
         binary+= b'\xfe'
-        conn.Sendallbin(binary)
+        conn.SendStream(binary)
         conn.SendTML(cs)
         if pause > 0:
             time.sleep(pause)
@@ -1152,7 +1152,7 @@ def SendPETPetscii(conn:Connection,filename):
     binary += b'\x81\x20\x82\xe8\x03'
     binary += pet[1005:]
     binary += b'\xfe'
-    conn.Sendallbin(binary)
+    conn.SendStream(binary)
     if pet[4] == 1:
         conn.SendTML('<UPPER>')
     else:

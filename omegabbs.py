@@ -517,7 +517,7 @@ def SlideShow(conn:Connection,title,path,delay = 1, waitkey = True, shuffle = Fa
         elif ext in bin_e and turbo:
             with open(path+p,'rb') as slide:
                 binary = slide.read()
-                conn.Sendallbin(binary)
+                conn.SendStream(binary)
         elif ext in text_e:
             w = FT.SendText(conn,path+p,title)
         elif ext == pet_e[0] and turbo:
@@ -1236,9 +1236,12 @@ RUNNING UNDER:<BR>
 
         # Ask for ID and supported TURBO56K version
         time.sleep(1)
-        datos = b""
-        conn.Sendall(chr(TT.CMDON) + chr(TT.VERSION) + chr(TT.CMDOFF))
-        datos = conn.NBReceive(2,5)
+        conn.SendQuery(TT.VERSION)
+        datos = conn.NBReceive(2,3)
+        again = datos == b"" and conn.connected
+        if again:   # The modem may have lost the question
+            conn.SendQuery(TT.VERSION)
+            datos = conn.NBReceive(2,3)
         _LOG('ID:', datos[0:2],id=conn.id,v=4)
         if datos[0:2] == b"RT":
             datos = datos[2:]
@@ -1246,6 +1249,8 @@ RUNNING UNDER:<BR>
             _LOG('Terminal: ['+ bcolors.OKGREEN + str(datos) + bcolors.ENDC + ']',id=conn.id,v=4)
             dato1 = conn.Receive(1)
             dato2 = conn.Receive(1)
+            if again:
+                conn.Flush(1)   # A late answer to the first question
             _LOG('TURBO56K version: '+ bcolors.OKGREEN + str(ord(dato1)) + '.' + str(ord(dato2)) + bcolors.ENDC,id=conn.id,v=4) 
             t56kver = ord(dato1)+((ord(dato2))/10)
             if t56kver > 0.4:
@@ -1486,8 +1491,9 @@ while True:
         if r not in conlist:
             newid = r
             newconn = Connection(c,c_addr,bbs_instance,newid)
-            conlist[newid] = [threading.Thread(target = BBSLoop, args=(newconn,)),newconn]
-            conlist[newid][0].start()
+            newthread = threading.Thread(target = BBSLoop, args=(newconn,))
+            newthread.start()   # First of all: ConnTask hangs up on the callers without a running thread
+            conlist[newid] = [newthread,newconn]
             break
     else:   # No free slot, refuse connection
         c.sendall(bytes(bbs_instance.BSYMess,'latin1'))

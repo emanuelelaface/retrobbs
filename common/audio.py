@@ -539,7 +539,7 @@ def _DisplayCHIPInfo(conn:Connection, info, save=False):
     else:   # .MUS file
         subtune = 1
         conn.SendTML('<CLR><CBMSHIFT-E><UPPER>')
-        conn.Sendallbin(info)
+        conn.SendStream(info)
         if play:
             tml = '<YELLOW><BR>press return to play<BR><BR>any key to stop<BR>'
         else:
